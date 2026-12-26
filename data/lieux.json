@@ -2837,12 +2837,8 @@
 "lat": 47.866,
 "labels": [
 "pcc",
-"pbd",
-"vpf"
-],
-"vpf": {
-"year": 2026
-}
+"pbd"
+]
 },
 {
 "id": "pont-croix--finistere",
@@ -3112,12 +3108,8 @@
 "lon": 1.5,
 "lat": 47.649,
 "labels": [
-"pcc",
-"vpf"
-],
-"vpf": {
-"year": 2024
-}
+"pcc"
+]
 },
 {
 "id": "sainte-severe-sur-indre--indre",
@@ -4387,12 +4379,8 @@
 "lon": -2.485,
 "lat": 47.286,
 "labels": [
-"pcc",
-"vpf"
-],
-"vpf": {
-"year": 2026
-}
+"pcc"
+]
 },
 {
 "id": "bauge--maine-et-loire",
@@ -9673,97 +9661,6 @@
 "vpf": {
 "year": 2023,
 "win": 2023
-}
-},
-{
-"id": "cleron--doubs",
-"name": "Cléron",
-"dep": "Doubs",
-"lon": 6.071,
-"lat": 47.076,
-"labels": [
-"vpf"
-],
-"vpf": {
-"year": 2024
-}
-},
-{
-"id": "ry--seine-maritime",
-"name": "Ry",
-"dep": "Seine-Maritime",
-"lon": 1.332,
-"lat": 49.473,
-"labels": [
-"vpf"
-],
-"vpf": {
-"year": 2024
-}
-},
-{
-"id": "rochefort-en-yvelines--yvelines",
-"name": "Rochefort-en-Yvelines",
-"dep": "Yvelines",
-"lon": 1.979,
-"lat": 48.594,
-"labels": [
-"vpf"
-],
-"vpf": {
-"year": 2025
-}
-},
-{
-"id": "dambach-la-ville--bas-rhin",
-"name": "Dambach-la-Ville",
-"dep": "Bas-Rhin",
-"lon": 7.424,
-"lat": 48.321,
-"labels": [
-"vpf"
-],
-"vpf": {
-"year": 2026
-}
-},
-{
-"id": "locquirec--finistere",
-"name": "Locquirec",
-"dep": "Finistère",
-"lon": -3.668,
-"lat": 48.68,
-"labels": [
-"vpf"
-],
-"vpf": {
-"year": 2026
-}
-},
-{
-"id": "chablis--yonne",
-"name": "Chablis",
-"dep": "Yonne",
-"lon": 3.797,
-"lat": 47.809,
-"labels": [
-"vpf"
-],
-"vpf": {
-"year": 2026
-}
-},
-{
-"id": "giverny--eure",
-"name": "Giverny",
-"dep": "Eure",
-"lon": 1.531,
-"lat": 49.084,
-"labels": [
-"vpf"
-],
-"vpf": {
-"year": 2026
 }
 }
 ]
