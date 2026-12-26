@@ -1,0 +1,52 @@
+{
+  "_note": "Descriptifs rédigés à la main à partir de Wikipédia, de la fiche de l'association et de sites touristiques. Champ test : premiers essais, marqués comme visités une seule fois à l'ouverture de l'app.",
+  "saint-quirin--moselle": {
+    "test": true,
+    "why": "Un village-rue des Vosges mosellanes, au fond d'un vallon boisé, qui s'est construit autour d'un prieuré et d'un pèlerinage. On s'y arrête pour une église baroque très inattendue en Lorraine et pour la petite montée pavée vers la Haute-Chapelle, d'où l'on embrasse le village et les crêtes vosgiennes.",
+    "see": [
+      "L'église priorale du XVIIIe siècle et ses clochers à bulbes (deux à triple bulbe), avec un orgue de Jean-André Silbermann de 1746, restauré en 1969 ; concerts en juillet-août.",
+      "La Haute-Chapelle romane du XIIe siècle, sur la butte à l'ouest : la tradition dit que la mule qui portait les reliques de saint Quirin s'y arrêta en 1049.",
+      "La grande rue bordée de maisons en rang et de leurs « usoirs », ces avant-cours publiques typiques de la Lorraine rurale.",
+      "Aux alentours : l'ancienne verrerie royale de Lettenbach et le site gallo-romain de la Croix-Guillaume ; le circuit pédestre des « 7 Roses » relie chapelles et églises."
+    ],
+    "tip": "Garez-vous dans le bas du village et montez à pied à la Haute-Chapelle : 10 minutes, la meilleure vue. Village préféré des Français : en lice en 2013.",
+    "sources": [
+      { "title": "Les Plus Beaux Villages de France – Saint-Quirin", "url": "https://www.les-plus-beaux-villages-de-france.org/en/our-villages/saint-quirin/" },
+      { "title": "Wikipédia – Saint-Quirin", "url": "https://fr.wikipedia.org/wiki/Saint-Quirin" },
+      { "title": "Routes touristiques – Saint-Quirin", "url": "https://www.routes-touristiques.com/tourisme/visiter-nos-regions/lorraine/moselle/visites-et-a-voir/villes-cites-et-villages/saint-quirin-plus-beaux-villages.html" }
+    ]
+  },
+  "candes-saint-martin--indre-et-loire": {
+    "test": true,
+    "why": "Un ancien port de mariniers en tuffeau blanc et ardoise, posé sur le coteau exactement là où la Vienne rejoint la Loire. C'est l'arrêt parfait en fin de journée : on grimpe derrière la collégiale et la confluence s'ouvre sous vos pieds, avec Montsoreau à un kilomètre.",
+    "see": [
+      "La collégiale Saint-Martin (XIIe-XIIIe siècles, gothique angevin), élevée là où saint Martin serait mort en 397, puis fortifiée au XVe siècle ; son porche est peuplé de statues médiévales.",
+      "Le sentier qui monte au-dessus du bourg, pour le panorama sur la confluence Loire-Vienne.",
+      "Une balade en bateau traditionnel de Loire au départ du petit port, pour voir le village depuis le fleuve.",
+      "Le Street Art Parc dans le domaine du château, une soixantaine d'œuvres monumentales en plein air."
+    ],
+    "tip": "Combinez avec Montsoreau (1 km, autre Plus Beau Village) et l'abbaye de Fontevraud (4 km). Le village est sur l'itinéraire La Loire à Vélo. Village préféré des Français : en lice en 2016.",
+    "sources": [
+      { "title": "Les Plus Beaux Villages de France – Candes-Saint-Martin", "url": "https://www.les-plus-beaux-villages-de-france.org/fr/nos-villages/candes-saint-martin/" },
+      { "title": "Wikipédia – Candes-Saint-Martin", "url": "https://fr.wikipedia.org/wiki/Candes-Saint-Martin" },
+      { "title": "Touraine Val de Loire – Candes-Saint-Martin", "url": "https://www.tourainevaldeloire.com/en/discover/towns-and-villages/the-most-beautiful-villages-in-france/candes-saint-martin/" }
+    ]
+  },
+  "mauleon--deux-sevres": {
+    "test": true,
+    "why": "Une petite ville du Bocage, aux portes de la Vendée, qui a gardé les traces de sa place forte médiévale malgré les guerres de Religion et les guerres de Vendée. Bonne halte pratique (label Village étape : commerces, restaurants, stationnement) avec une vraie visite au bout.",
+    "see": [
+      "Le château fort reconstruit au début du XIIIe siècle, sa porte et ce qui reste des remparts (rasés en partie sur ordre de Richelieu), et la sénéchaussée du XVIIIe sur l'esplanade.",
+      "L'abbaye de la Trinité (fondée vers 1089), devenue musée de l'Abbaye : 3 000 ans d'histoire du Bocage, des roches gravées aux guerres de Vendée et à l'industrie du XIXe ; entrée gratuite.",
+      "La motte féodale et, à Saint-Aubin-de-Baubigné, le château de la Durbelière, marqué par les guerres de Vendée.",
+      "Le nom : la ville s'est appelée Châtillon-sur-Sèvre jusqu'en 1965, quand elle a repris le nom de Mauléon."
+    ],
+    "tip": "Petite Cité de Caractère et départ de la route touristique des cités de caractère des Deux-Sèvres ; le Puy du Fou est à une demi-heure.",
+    "sources": [
+      { "title": "Wikipédia – Mauléon (Deux-Sèvres)", "url": "https://fr.wikipedia.org/wiki/Maul%C3%A9on_(Deux-S%C3%A8vres)" },
+      { "title": "Village étape – Mauléon", "url": "https://village-etape.fr/village-etape/mauleon/" },
+      { "title": "Mauléon, circuit découverte (Deux-Sèvres tourisme)", "url": "https://cdt79.media.tourinsoft.eu/upload/mauleon-circuit-decouverte-2008-3.pdf" },
+      { "title": "Monumentum – Château de Mauléon", "url": "https://monumentum.fr/monument-historique/pa00135591/mauleon-chateau" }
+    ]
+  }
+}

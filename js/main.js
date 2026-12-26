@@ -1,6 +1,6 @@
 // Interface : navigation entre les modes, formulaires, listes, fiche d'un lieu.
 import { $, $$, esc, km, hm, debounce, toast, hav } from './util.js';
-import { LABELS, DEPS, loadPlaces, loadCommunes, activePlaces, allPlaces, placeById, searchCommunes, placeLabel, interest, nearestCommune } from './data.js';
+import { LABELS, DEPS, labelLink, labelText, loadDescriptions, ownDesc, testIds, loadPlaces, loadCommunes, activePlaces, allPlaces, placeById, searchCommunes, placeLabel, interest, nearestCommune } from './data.js';
 import * as store from './store.js';
 import * as ors from './ors.js';
 import * as mapx from './map.js';
@@ -8,7 +8,7 @@ import { planRoute, aroundMe, proposeLoops, exactTrip, estSpeed } from './planne
 import { describe } from './wiki.js';
 import { googleLinks, googleTo, googlePlace, wazeLink, printRoadbook } from './export.js';
 
-export const VERSION = '2026-12-26 · 6';
+export const VERSION = '2026-12-26 · 7';
 
 const state = {
   view: 'route',
@@ -230,7 +230,7 @@ function bindTrip(root, trip, { onAlt, onSaved, onBack } = {}) {
       guard(async () => {
         busy(true, 'Préparation du road book…');
         const desc = {};
-        await Promise.all(trip.stops.filter(s => s.placeId).map(async s => { desc[s.placeId] = await describe(s).catch(() => null); }));
+        await Promise.all(trip.stops.filter(s => s.placeId).map(async s => { const d = await describe(s).catch(() => null); const o = ownDesc(s.placeId); desc[s.placeId] = o ? { ...(d || {}), text: o.why, own: true } : d; }));
         await printRoadbook(trip, desc);
       });
     } else if (act === 'reset') { state.route.overrides = {}; runRoute(); }
@@ -605,7 +605,7 @@ function viewSettings() {
     </section>
     <section class="card">
       <h2>Sources</h2>
-      <p class="hint">${Object.values(LABELS).filter((v, i, a) => a.findIndex(x => x.url === v.url) === i).map(v => `<a href="${v.url}" target="_blank" rel="noopener">${esc(v.name.replace(' (en projet)', ''))}</a>`).join(' · ')}. Listes 2026 ; points au centre des communes ; outre-mer non couvert. Fond de carte © contributeurs OpenStreetMap. Itinéraires : OpenRouteService. Photos et textes : Wikipédia et Wikimedia Commons.</p>
+      <p class="hint">${Object.values(LABELS).filter((v, i, a) => a.findIndex(x => x.url === v.url) === i).map(v => `<a href="${v.url}" target="_blank" rel="noopener">${esc(v.name.replace(' (en projet)', ''))}</a>`).join(' · ')}. Listes 2026 (Villages étapes, Villes d'art et d'histoire, Grands Sites Occitanie, Patrimoine rural de Bretagne et Village préféré des Français reconstitués depuis Wikipédia et des guides) ; points au centre des communes ; outre-mer non couvert. Toucher un label dans une fiche ouvre la page du village sur le site du réseau. Fond de carte © contributeurs OpenStreetMap. Itinéraires : OpenRouteService. Photos et textes : Wikipédia et Wikimedia Commons.</p>
       <p class="hint">Version ${VERSION}</p>
     </section>`;
   $('#key').value = s.orsKey;
@@ -641,6 +641,7 @@ async function openPlace(p, opts = {}) {
   const id = pl?.id;
   const from = opts.from;
   const goHref = from ? googleLinks([from, p])[0] : googleTo(p);
+  const own = ownDesc(id);
   const render = d => {
     const photos = d?.photos || [];
     $('#place-body').innerHTML = `
@@ -650,11 +651,15 @@ async function openPlace(p, opts = {}) {
       <div class="pb">
         <h2>${esc(p.me ? 'Ma position' : p.name)}</h2>
         <p class="meta">${esc(p.me ? '' : placeLabel(p))}</p>
-        ${pl ? `<div class="tags">${pl.labels.map(l => `<a class="tag" style="--c:${LABELS[l].color}" href="${LABELS[l].url}" target="_blank" rel="noopener">${esc(LABELS[l].short)}</a>`).join('')}</div>` : p.free ? '<p class="hint">Arrêt libre : commune la plus proche du point idéal de pause, sans label.</p>' : ''}
+        ${pl ? `<div class="tags">${pl.labels.map(l => `<a class="tag" style="--c:${LABELS[l].color}" href="${esc(labelLink(pl, l))}" target="_blank" rel="noopener" title="Voir la page sur le site ${esc(LABELS[l].name)}">${esc(labelText(pl, l))} ↗</a>`).join('')}</div>` : p.free ? '<p class="hint">Arrêt libre : commune la plus proche du point idéal de pause, sans label.</p>' : ''}
         ${controls(id)}
         ${opts.choose ? '<button type="button" class="btn primary wide" data-choose>Choisir cet arrêt</button>' : ''}
-        <p class="desc">${d?.text ? esc(d.text) : d === undefined ? '' : 'Pas de description trouvée sur Wikipédia.'}</p>
-        ${d?.url ? `<p><a href="${esc(d.url)}" target="_blank" rel="noopener">Lire la suite sur Wikipédia</a></p>` : ''}
+        ${own ? `<div class="own"><h3>Pourquoi s'y arrêter</h3><p class="desc">${esc(own.why)}</p>
+          ${own.see?.length ? `<h3>À voir</h3><ul>${own.see.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+          ${own.tip ? `<p class="tip">${esc(own.tip)}</p>` : ''}
+          <p class="src">Sources : ${own.sources.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>`).join(' · ')}</p></div>`
+        : `<p class="desc">${d?.text ? esc(d.text) : d === undefined ? '' : 'Pas de description trouvée sur Wikipédia.'}</p>`}
+        ${d?.url ? `<p><a href="${esc(d.url)}" target="_blank" rel="noopener">${own ? 'Article Wikipédia' : 'Lire la suite sur Wikipédia'}</a></p>` : ''}
         <div class="acts">
           <a class="btn" href="${googlePlace(p)}" target="_blank" rel="noopener">Photos et avis sur Google Maps</a>
           <a class="btn" href="${goHref}" target="_blank" rel="noopener">Itinéraire${from ? ` depuis ${esc(from.me ? 'ma position' : from.name)}` : ''}</a>
@@ -723,10 +728,12 @@ async function boot() {
   document.addEventListener('change', onControl, true);
   $('#place').addEventListener('click', e => { if (e.target.id === 'place' || e.target.closest('[data-close]')) $('#place').close(); });
   window.addEventListener('hashchange', () => go(location.hash.slice(1)));
-  await loadPlaces();
+  await Promise.all([loadPlaces(), loadDescriptions()]);
   loadCommunes();
+  const seeded = store.seedVisited('desc-test-1', testIds().filter(id => placeById(id)));
   go(location.hash.slice(1) || 'route');
-  if (!store.settings().orsKey) toast('Bienvenue ! Ajoutez votre clé OpenRouteService dans les réglages (⚙) pour calculer les itinéraires.', 7000);
+  if (seeded) toast(`Nouveaux descriptifs à tester : ${testIds().map(id => placeById(id)?.name).filter(Boolean).join(', ')}. Ils sont dans Carnet › Villages visités (décochez « Visité » ensuite si vous voulez).`, 9000);
+  else if (!store.settings().orsKey) toast('Bienvenue ! Ajoutez votre clé OpenRouteService dans les réglages (⚙) pour calculer les itinéraires.', 7000);
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').then(r => r.update()).catch(() => {});
 }
 

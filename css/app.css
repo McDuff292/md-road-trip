@@ -230,3 +230,11 @@ dialog#place::backdrop { background: rgb(10 15 20 / .5); }
 .gal { scrollbar-width: none; }
 .gal img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .gal-n { position: absolute; right: 10px; bottom: 10px; background: rgb(0 0 0 / .6); color: #fff; font-size: 12px; padding: 2px 8px; border-radius: 999px; }
+
+/* Nos descriptifs dans la fiche */
+.own h3 { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 14px 0 4px; }
+.own ul { margin: 0 0 8px; padding-left: 1.1em; }
+.own li { margin: 3px 0; line-height: 1.4; }
+.own .tip { background: var(--panel); border-left: 3px solid var(--brass); padding: 8px 10px; border-radius: 4px; font-size: .92rem; }
+.own .src { font-size: .78rem; opacity: .8; }
+.pb .tags a.tag { text-decoration: none; }

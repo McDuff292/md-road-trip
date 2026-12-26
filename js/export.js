@@ -126,7 +126,7 @@ export async function printRoadbook(trip, descriptions = {}) {
           <h3>${esc(p.me ? 'Ma position' : p.name)}</h3>
           <p class="rb-meta">${esc(p.me ? '' : placeLabel(p))}${p.free ? ' · arrêt libre' : ''}</p>
           ${tags ? `<div class="rb-tags">${tags}</div>` : ''}
-          ${d?.text ? `<p class="rb-desc">${esc(trimIntro(d.text))}</p>` : ''}
+          ${d?.text ? `<p class="rb-desc">${esc(d.own ? d.text : trimIntro(d.text))}</p>` : ''}
           ${end ? '' : '<p class="rb-check">☐ Visité &nbsp;&nbsp; Ma note : ☆ ☆ ☆ ☆ ☆</p>'}
         </div>
         ${img ? `<img class="rb-img" src="${esc(img)}" alt="">` : ''}

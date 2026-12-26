@@ -3,12 +3,35 @@ import { norm, hav } from './util.js';
 import * as store from './store.js';
 
 export const LABELS = {
-  pbv: { name: 'Plus Beaux Villages de France', short: 'Plus Beaux Villages', color: '#2a5d9f', url: 'https://www.les-plus-beaux-villages-de-france.org/' },
-  pcc: { name: 'Petites Cités de Caractère', short: 'Petites Cités de Caractère', color: '#c4622d', url: 'https://www.petitescitesdecaractere.com/' },
-  pbd: { name: 'Plus Beaux Détours de France', short: 'Plus Beaux Détours', color: '#2e8b7a', url: 'https://www.plusbeauxdetours.com/' },
-  gsf: { name: 'Grand Site de France', short: 'Grand Site de France', color: '#6b4fa0', url: 'https://www.grandsitedefrance.com/' },
-  'gsf-projet': { name: 'Grand Site (en projet)', short: 'Grand Site en projet', color: '#9b86c4', url: 'https://www.grandsitedefrance.com/' }
+  pbv: { name: 'Plus Beaux Villages de France', short: 'Plus Beaux Villages', color: '#2a5d9f', w: 10, url: 'https://www.les-plus-beaux-villages-de-france.org/', page: p => `https://www.les-plus-beaux-villages-de-france.org/fr/nos-villages/${slug(p.name)}/` },
+  pcc: { name: 'Petites Cités de Caractère', short: 'Petites Cités de Caractère', color: '#c4622d', w: 10, url: 'https://www.petitescitesdecaractere.com/', site: 'petitescitesdecaractere.com' },
+  pbd: { name: 'Plus Beaux Détours de France', short: 'Plus Beaux Détours', color: '#2e8b7a', w: 9, url: 'https://www.plusbeauxdetours.com/', site: 'plusbeauxdetours.com' },
+  gsf: { name: 'Grand Site de France', short: 'Grand Site de France', color: '#6b4fa0', w: 9, url: 'https://www.grandsitedefrance.com/', site: 'grandsitedefrance.com' },
+  'gsf-projet': { name: 'Grand Site (en projet)', short: 'Grand Site en projet', color: '#9b86c4', w: 6, url: 'https://www.grandsitedefrance.com/', site: 'grandsitedefrance.com' },
+  ccbfc: { name: 'Cités de caractère de Bourgogne-Franche-Comté', short: 'Cité de caractère BFC', color: '#a8482a', w: 9, url: 'https://cites-de-caractere.fr/', site: 'cites-de-caractere.fr' },
+  cprb: { name: 'Communes du patrimoine rural de Bretagne', short: 'Patrimoine rural de Bretagne', color: '#5d7a3a', w: 8, url: 'https://fr.wikipedia.org/wiki/Communes_du_patrimoine_rural_de_Bretagne', q: 'commune du patrimoine rural de Bretagne' },
+  vah: { name: "Villes d'art et d'histoire", short: "Ville d'art et d'histoire", color: '#7a2e4a', w: 7, url: 'https://www.culture.gouv.fr/Thematiques/Architecture/Villes-et-pays-d-art-et-d-histoire', q: "ville d'art et d'histoire" },
+  gso: { name: 'Grands Sites Occitanie', short: 'Grand Site Occitanie', color: '#b8462e', w: 7, url: 'https://www.tourisme-occitanie.com/', site: 'tourisme-occitanie.com', q: 'Grand Site Occitanie' },
+  vpf: { name: 'Village préféré des Français (émission)', short: 'Village préféré', color: '#c08a1e', w: 4, url: 'https://fr.wikipedia.org/wiki/Le_Village_pr%C3%A9f%C3%A9r%C3%A9_des_Fran%C3%A7ais', page: () => 'https://fr.wikipedia.org/wiki/Le_Village_pr%C3%A9f%C3%A9r%C3%A9_des_Fran%C3%A7ais' },
+  ve: { name: 'Villages étapes (pause près des grands axes)', short: 'Village étape', color: '#4b6b84', w: 4, url: 'https://village-etape.fr/', page: p => `https://village-etape.fr/village-etape/${slug(p.name)}/`, off: true }
 };
+
+const slug = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+/** Page du lieu sur le site du réseau ; à défaut, une recherche ciblée sur ce site. */
+export function labelLink(p, l) {
+  const L = LABELS[l];
+  if (L.page) return L.page(p);
+  const q = L.site ? `site:${L.site} ${p.name}` : `"${p.name}" ${L.q || L.name}`;
+  return `https://www.google.com/search?q=${encodeURIComponent(q)}`;
+}
+
+/** Texte de l'étiquette dans la fiche : précise l'année pour l'émission, le nom du Grand Site. */
+export function labelText(p, l) {
+  if (l === 'vpf' && p.vpf) return p.vpf.win ? `Village préféré des Français ${p.vpf.win}` : `Village préféré · en lice ${p.vpf.year}`;
+  if (l === 'gso' && p.site && p.site !== p.name) return `Grand Site Occitanie · ${p.site}`;
+  return LABELS[l].short;
+}
 
 let places = [], byId = new Map(), communes = [];
 
@@ -28,6 +51,15 @@ export async function loadCommunes() {
   return communes;
 }
 
+let descs = {};
+/** Nos propres descriptifs (data/descriptions.json), prioritaires sur Wikipédia. */
+export async function loadDescriptions() {
+  try { const r = await fetch('data/descriptions.json'); descs = await r.json(); } catch { descs = {}; }
+  return descs;
+}
+export const ownDesc = id => (id && id[0] !== '_' && descs[id]) || null;
+export const testIds = () => Object.entries(descs).filter(([k, v]) => k[0] !== '_' && v.test).map(([k]) => k);
+
 export const allPlaces = () => places;
 export const placeById = id => byId.get(id);
 
@@ -43,8 +75,9 @@ export function activePlaces() {
  */
 export function interest(p) {
   let s = 0;
-  for (const l of p.labels) s += l === 'gsf-projet' ? 6 : 10;
-  if (p.labels.length > 1) s += 6 * (p.labels.length - 1);
+  for (const l of p.labels) s += LABELS[l]?.w ?? 8;
+  if (p.vpf?.win) s += 4;
+  if (p.labels.length > 1) s += 5 * (p.labels.length - 1);
   const r = store.rating(p.id);
   if (r) s += (r - 3) * 5;
   const v = store.visitedAt(p.id);

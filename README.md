@@ -64,7 +64,26 @@ sw.js, manifest       PWA
 
 ### Données des labels
 
-Listes 2026 : dossier de presse des Plus Beaux Villages de France, carte des Petites Cités de Caractère (communes en cours d'homologation comprises), Plus Beaux Détours de France, liste des Grands Sites de France du ministère (1er janvier 2026). Points au centre des communes, outre-mer non couvert.
+911 lieux dans `data/lieux.json`, un champ `labels` par lieu :
+
+| Clé | Réseau | Lieux | Source de la liste |
+|---|---|---|---|
+| `pbv` | Plus Beaux Villages de France | 185 | dossier de presse 2026 |
+| `pcc` | Petites Cités de Caractère | 267 | carte nationale (homologables compris) |
+| `pbd` | Plus Beaux Détours de France | 103 | site du réseau |
+| `gsf`, `gsf-projet` | Grands Sites de France (labellisés / en projet) | 24 + 27 | ministère, 1er janvier 2026 |
+| `ccbfc` | Cités de caractère de Bourgogne-Franche-Comté | 58 | site du réseau et liste des communes membres |
+| `cprb` | Communes du patrimoine rural de Bretagne | 48 | Wikipédia |
+| `vah` | Villes d'art et d'histoire (hors Pays et métropoles) | 115 | Wikipédia |
+| `gso` | Grands Sites Occitanie, chaque site rattaché à sa ville principale (`site`) | 41 | Wikipédia et Tourisme Occitanie |
+| `vpf` | Village préféré des Français (émission), candidats 2012-2018 et lauréats (`vpf.year`, `vpf.win`) | 141 | Wikipédia, TheTVDB |
+| `ve` | Villages étapes (désactivé par défaut) | 80 | france-voyage.com |
+
+Points au centre des communes, outre-mer non couvert. Le poids de chaque réseau dans l'intérêt d'un lieu est `w` dans `LABELS` (`js/data.js`) ; `labelLink()` donne la page du lieu sur le site du réseau, ou une recherche ciblée quand le site n'a pas d'adresse prévisible.
+
+### Descriptifs maison
+
+`data/descriptions.json` : « pourquoi s'y arrêter », « à voir », un conseil et les sources, rédigés à partir de Wikipédia, de la fiche de l'association et de sites touristiques. Ils passent avant l'extrait Wikipédia dans la fiche et le road book. Les premiers essais portent `test: true` et sont ajoutés une seule fois aux villages visités.
 
 ## Pistes pour la suite
 
@@ -72,4 +91,5 @@ Listes 2026 : dossier de presse des Plus Beaux Villages de France, carte des Pet
 - Relais pour cacher la clé ORS si l'app est partagée (Cloudflare Worker).
 - Application iOS / Android : empaqueter la PWA avec Capacitor, sans réécrire l'interface.
 - Hébergements et restaurants près des étapes du soir.
-- Autres réseaux de sites, points d'intérêt à l'intérieur des villages.
+- Jardins remarquables, sites UNESCO, points d'intérêt à l'intérieur des villages.
+- Descriptifs maison pour tous les lieux.

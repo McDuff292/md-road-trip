@@ -6,7 +6,7 @@ const KEY = 'md-road-trip-v1';
 const DEFAULTS = {
   settings: {
     orsKey: '',
-    labels: { pbv: true, pcc: true, pbd: true, gsf: true, 'gsf-projet': true },
+    labels: { pbv: true, pcc: true, pbd: true, gsf: true, 'gsf-projet': true, ccbfc: true, cprb: true, vah: true, gso: true, vpf: true, ve: false },
     avoid: { highways: true, tollways: false, ferries: false },
     slowFactor: 1.1,      // vieille voiture : durées ORS × 1,1
     detourKm: 20,         // écart max. entre la route et un arrêt
@@ -15,7 +15,8 @@ const DEFAULTS = {
   trips: [],              // itinéraires enregistrés
   visited: {},            // id du lieu -> date ISO de visite
   ratings: {},            // id du lieu -> note 1..5
-  lastRoute: null         // dernier formulaire d'itinéraire
+  lastRoute: null,        // dernier formulaire d'itinéraire
+  seeds: []               // ajouts automatiques déjà faits une fois (ex. villages test)
 };
 
 let data = load();
@@ -50,6 +51,13 @@ export function setVisited(id, on = true) { if (on) data.visited[id] = new Date(
 export const visitedIds = () => Object.keys(data.visited);
 
 export const rating = id => data.ratings[id] || 0;
+/** Ajoute une seule fois des lieux aux visités (marque tag). Renvoie true si c'est fait maintenant. */
+export function seedVisited(tag, ids) {
+  if ((data.seeds || []).includes(tag)) return false;
+  const now = new Date().toISOString();
+  ids.forEach(id => { if (!data.visited[id]) data.visited[id] = now; });
+  data.seeds = [...(data.seeds || []), tag]; save(); return true;
+}
 export function setRating(id, n) { if (n) data.ratings[id] = n; else delete data.ratings[id]; save(); }
 
 export const trips = () => data.trips;

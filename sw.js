@@ -1,9 +1,9 @@
 // Service worker : l'app s'ouvre même sans réseau (les calculs ORS, eux, demandent une connexion).
-const VERSION = 'mdrt-v6';
+const VERSION = 'mdrt-v7';
 const CORE = [
   './', 'index.html', 'css/app.css', 'manifest.webmanifest',
   'js/main.js', 'js/util.js', 'js/store.js', 'js/data.js', 'js/ors.js', 'js/planner.js', 'js/map.js', 'js/wiki.js', 'js/export.js',
-  'data/lieux.json', 'icons/icon-192.png', 'icons/icon-512.png'
+  'data/lieux.json', 'data/descriptions.json', 'icons/icon-192.png', 'icons/icon-512.png'
 ];
 
 self.addEventListener('install', e => {
