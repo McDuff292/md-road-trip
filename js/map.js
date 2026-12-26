@@ -3,7 +3,10 @@
 import { LABELS } from './data.js';
 import * as store from './store.js';
 
-let map, placesLayer, routeLayer, meLayer, onPlaceClick = () => {}, onMapPick = null;
+export const GREEN = '#0f4d2f';
+export const TRIP_COLORS = ['#0f4d2f', '#8c1f2b', '#1f4e79', '#b07a1a'];   // vert anglais, bordeaux, bleu marine, laiton
+
+let map, placesLayer, routeLayer, meLayer, hiLayer, onPlaceClick = () => {}, onMapPick = null;
 
 export function initMap(el) {
   map = L.map(el, { zoomControl: true, attributionControl: true }).setView([46.6, 2.4], 5.6);
@@ -14,6 +17,7 @@ export function initMap(el) {
   placesLayer = L.layerGroup().addTo(map);
   routeLayer = L.layerGroup().addTo(map);
   meLayer = L.layerGroup().addTo(map);
+  hiLayer = L.layerGroup().addTo(map);
   map.on('click', e => { if (onMapPick) { const f = onMapPick; onMapPick = null; el.classList.remove('picking'); f({ lat: e.latlng.lat, lon: e.latlng.lng }); } });
   return map;
 }
@@ -22,61 +26,107 @@ export const setPlaceClick = fn => { onPlaceClick = fn; };
 export function pickOnMap(fn) { onMapPick = fn; map.getContainer().classList.add('picking'); }
 export const invalidate = () => setTimeout(() => map.invalidateSize(), 50);
 
-function dot(p, highlight) {
+function dot(p) {
   const l = p.labels[0];
   const c = LABELS[l]?.color || '#555';
   const visited = store.isVisited(p.id);
   const hollow = l === 'gsf-projet';
   return L.circleMarker([p.lat, p.lon], {
-    radius: highlight ? 7 : (p.labels.length > 1 ? 5.5 : 4.5),
-    color: visited ? '#777' : '#fff', weight: hollow ? 2 : 1,
-    fillColor: visited ? '#9aa' : c, fillOpacity: highlight ? 1 : 0.85,
-    ...(hollow ? { color: c, fillColor: '#fff' } : {})
+    radius: p.labels.length > 1 ? 5.5 : 4.5,
+    color: hollow ? c : '#fffaf0', weight: hollow ? 2 : 1,
+    fillColor: visited ? '#9b9a92' : hollow ? '#fffaf0' : c, fillOpacity: 0.9
   });
 }
 
 export function showPlaces(list, faded = false) {
   placesLayer.clearLayers();
   list.forEach(p => {
-    const m = dot(p, false).addTo(placesLayer);
-    if (faded) m.setStyle({ fillOpacity: 0.35, opacity: 0.5 });
+    const m = dot(p).addTo(placesLayer);
+    if (faded) m.setStyle({ fillOpacity: 0.35, opacity: 0.45 });
     m.bindTooltip(p.name, { direction: 'top', offset: [0, -4] });
     m.on('click', () => onPlaceClick(p));
   });
 }
 
-function numIcon(label, kind) {
-  return L.divIcon({ className: '', html: `<div class="pin pin-${kind}">${label}</div>`, iconSize: [28, 28], iconAnchor: [14, 14] });
+function numIcon(label, kind, color) {
+  return L.divIcon({ className: '', html: `<div class="pin pin-${kind}" style="${color && kind === 'stop' ? `background:${color}` : ''}">${label}</div>`, iconSize: [28, 28], iconAnchor: [14, 14] });
 }
 
-/** Trace un trajet (ligne ORS si dispo, sinon segments droits) avec ses arrêts numérotés. */
-export function showTrip(trip, { fit = true, onStopClick } = {}) {
-  routeLayer.clearLayers();
-  if (!trip) return;
+function tripLine(trip) {
   const pts = [trip.A, ...trip.stops, trip.B];
-  const line = trip.coords?.length ? trip.coords.map(([lon, lat]) => [lat, lon]) : pts.map(p => [p.lat, p.lon]);
-  L.polyline(line, { color: '#c8321f', weight: 5, opacity: 0.85, dashArray: trip.coords?.length ? null : '6 8' }).addTo(routeLayer);
+  return trip.coords?.length ? trip.coords.map(([lon, lat]) => [lat, lon]) : smooth(pts.map(p => [p.lat, p.lon]));
+}
+
+/** Sans tracé réel : courbe douce passant par les points (Catmull-Rom), plutôt qu'un polygone. */
+function smooth(pts) {
+  if (pts.length < 3) return pts;
+  const out = [];
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+    for (let t = 0; t < 1; t += 0.1) {
+      const t2 = t * t, t3 = t2 * t;
+      out.push([0, 1].map(k => 0.5 * (2 * p1[k] + (-p0[k] + p2[k]) * t + (2 * p0[k] - 5 * p1[k] + 4 * p2[k] - p3[k]) * t2 + (-p0[k] + 3 * p1[k] - 3 * p2[k] + p3[k]) * t3)));
+    }
+  }
+  out.push(pts[pts.length - 1]);
+  return out;
+}
+
+function drawTrip(trip, { color = GREEN, weight = 5, opacity = 0.9, markers = true, onStopClick, onLineClick } = {}) {
+  const line = tripLine(trip);
+  L.polyline(line, { color: '#fffaf0', weight: weight + 3, opacity: opacity * 0.9 }).addTo(routeLayer);
+  const pl = L.polyline(line, { color, weight, opacity, dashArray: trip.coords?.length ? null : '2 9', lineCap: 'round' }).addTo(routeLayer);
+  if (onLineClick) pl.on('click', onLineClick);
+  if (!markers) return line;
+  const pts = [trip.A, ...trip.stops, trip.B];
+  const same = trip.A.lat === trip.B.lat && trip.A.lon === trip.B.lon;
   pts.forEach((p, i) => {
     const end = i === 0 || i === pts.length - 1;
-    const same = trip.A.lat === trip.B.lat && trip.A.lon === trip.B.lon;
     if (same && i === pts.length - 1) return;
     const lab = i === 0 ? (same ? '⌂' : 'D') : end ? 'A' : String(i);
-    const m = L.marker([p.lat, p.lon], { icon: numIcon(lab, end ? 'end' : p.night ? 'night' : p.free ? 'free' : 'stop'), zIndexOffset: 1000 }).addTo(routeLayer);
+    const kind = end ? 'end' : p.night ? 'night' : p.free ? 'free' : 'stop';
+    const m = L.marker([p.lat, p.lon], { icon: numIcon(lab, kind, color), zIndexOffset: 1000 }).addTo(routeLayer);
     m.bindTooltip(p.name, { direction: 'top', offset: [0, -12] });
     if (onStopClick) m.on('click', () => onStopClick(p, i));
   });
+  return line;
+}
+
+/** Trace un itinéraire avec ses arrêts numérotés. */
+export function showTrip(trip, { fit = true, onStopClick, color } = {}) {
+  routeLayer.clearLayers(); hiLayer.clearLayers();
+  if (!trip) return;
+  const line = drawTrip(trip, { onStopClick, color });
   if (fit) map.fitBounds(L.latLngBounds(line), { padding: [30, 30] });
 }
 
-export function showMe(pos, radiusKm) {
-  meLayer.clearLayers();
+/** Plusieurs propositions à la fois, une couleur chacune ; celle choisie passe au premier plan. */
+export function showTrips(trips, { selected = -1, fit = true, onPick, onStopClick } = {}) {
+  routeLayer.clearLayers(); hiLayer.clearLayers();
+  const bounds = [];
+  trips.forEach((t, i) => { if (i !== selected) bounds.push(...drawTrip(t, { color: TRIP_COLORS[i % 4], weight: selected < 0 ? 4 : 3, opacity: selected < 0 ? 0.85 : 0.35, markers: false, onLineClick: () => onPick?.(i) })); });
+  if (selected >= 0) bounds.push(...drawTrip(trips[selected], { color: TRIP_COLORS[selected % 4], weight: 5, onStopClick }));
+  if (fit && bounds.length) map.fitBounds(L.latLngBounds(bounds), { padding: [24, 24] });
+}
+
+export function showMe(pos, radiusKm, { fit = true } = {}) {
+  meLayer.clearLayers(); hiLayer.clearLayers();
   if (!pos) return;
-  L.circleMarker([pos.lat, pos.lon], { radius: 8, color: '#fff', weight: 3, fillColor: '#1a73e8', fillOpacity: 1 }).addTo(meLayer);
+  L.circleMarker([pos.lat, pos.lon], { radius: 8, color: '#fffaf0', weight: 3, fillColor: GREEN, fillOpacity: 1 }).addTo(meLayer).bindTooltip(pos.me ? 'Ma position' : pos.name);
   if (radiusKm) {
-    const c = L.circle([pos.lat, pos.lon], { radius: radiusKm * 1000, color: '#1a73e8', weight: 1, fillOpacity: 0.04 }).addTo(meLayer);
-    map.fitBounds(c.getBounds(), { padding: [10, 10] });
-  } else map.setView([pos.lat, pos.lon], 9);
+    const c = L.circle([pos.lat, pos.lon], { radius: radiusKm * 1000, color: GREEN, weight: 1.5, dashArray: '4 6', fillColor: GREEN, fillOpacity: 0.05 }).addTo(meLayer);
+    if (fit) map.fitBounds(c.getBounds(), { padding: [10, 10] });
+  } else if (fit) map.setView([pos.lat, pos.lon], 9);
+}
+
+/** Met un lieu en évidence sans bouger la carte, avec un trait depuis le point de départ. */
+export function highlight(p, from) {
+  hiLayer.clearLayers();
+  if (!p) return;
+  if (from) L.polyline([[from.lat, from.lon], [p.lat, p.lon]], { color: GREEN, weight: 2.5, dashArray: '6 6', opacity: 0.9 }).addTo(hiLayer);
+  L.circleMarker([p.lat, p.lon], { radius: 13, color: GREEN, weight: 3, fillColor: '#f2b632', fillOpacity: 0.9 }).addTo(hiLayer).bindTooltip(p.name, { permanent: true, direction: 'top', offset: [0, -12], className: 'hi-tip' });
+  if (!map.getBounds().contains([p.lat, p.lon])) map.panTo([p.lat, p.lon]);
 }
 
 export function focus(p, z = 11) { map.setView([p.lat, p.lon], Math.max(map.getZoom(), z)); }
-export function clearTrip() { routeLayer.clearLayers(); }
+export function clearTrip() { routeLayer.clearLayers(); hiLayer.clearLayers(); }

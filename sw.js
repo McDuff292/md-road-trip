@@ -1,5 +1,5 @@
 // Service worker : l'app s'ouvre même sans réseau (les calculs ORS, eux, demandent une connexion).
-const VERSION = 'mdrt-v4';
+const VERSION = 'mdrt-v5';
 const CORE = [
   './', 'index.html', 'css/app.css', 'manifest.webmanifest',
   'js/main.js', 'js/util.js', 'js/store.js', 'js/data.js', 'js/ors.js', 'js/planner.js', 'js/map.js', 'js/wiki.js', 'js/export.js',

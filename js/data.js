@@ -3,11 +3,11 @@ import { norm, hav } from './util.js';
 import * as store from './store.js';
 
 export const LABELS = {
-  pbv: { name: 'Plus Beaux Villages de France', short: 'Plus Beaux Villages', color: '#2f6fdb', url: 'https://www.les-plus-beaux-villages-de-france.org/' },
-  pcc: { name: 'Petites Cités de Caractère', short: 'Petites Cités de Caractère', color: '#e8692c', url: 'https://www.petitescitesdecaractere.com/' },
-  pbd: { name: 'Plus Beaux Détours de France', short: 'Plus Beaux Détours', color: '#0b9a7d', url: 'https://www.plusbeauxdetours.com/' },
-  gsf: { name: 'Grand Site de France', short: 'Grand Site de France', color: '#6a4ce2', url: 'https://www.grandsitedefrance.com/' },
-  'gsf-projet': { name: 'Grand Site (en projet)', short: 'Grand Site en projet', color: '#9a86ee', url: 'https://www.grandsitedefrance.com/' }
+  pbv: { name: 'Plus Beaux Villages de France', short: 'Plus Beaux Villages', color: '#2a5d9f', url: 'https://www.les-plus-beaux-villages-de-france.org/' },
+  pcc: { name: 'Petites Cités de Caractère', short: 'Petites Cités de Caractère', color: '#c4622d', url: 'https://www.petitescitesdecaractere.com/' },
+  pbd: { name: 'Plus Beaux Détours de France', short: 'Plus Beaux Détours', color: '#2e8b7a', url: 'https://www.plusbeauxdetours.com/' },
+  gsf: { name: 'Grand Site de France', short: 'Grand Site de France', color: '#6b4fa0', url: 'https://www.grandsitedefrance.com/' },
+  'gsf-projet': { name: 'Grand Site (en projet)', short: 'Grand Site en projet', color: '#9b86c4', url: 'https://www.grandsitedefrance.com/' }
 };
 
 let places = [], byId = new Map(), communes = [];

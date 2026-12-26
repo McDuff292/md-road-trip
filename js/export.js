@@ -3,7 +3,7 @@ import { esc, km, hm } from './util.js';
 import { LABELS, placeLabel } from './data.js';
 import * as store from './store.js';
 
-const q = p => p.coordsOnly ? `${p.lat.toFixed(5)},${p.lon.toFixed(5)}` : `${placeLabel(p)}, France`;
+const q = p => (p.coordsOnly || p.me) ? `${p.lat.toFixed(5)},${p.lon.toFixed(5)}` : `${placeLabel(p)}, France`;
 
 /** Liens Google Maps : 10 lieux maximum par lien, donc un long trajet est coupé en parties. */
 export function googleLinks(points) {
@@ -18,6 +18,9 @@ export function googleLinks(points) {
   }
   return parts;
 }
+
+/** Fiche Google Maps du lieu (photos, avis, horaires). */
+export const googlePlace = p => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q(p));
 
 /** Itinéraire depuis la position actuelle de l'appareil. */
 export function googleTo(p) {
@@ -52,7 +55,8 @@ export function printRoadbook(trip, descriptions = {}) {
     const d = descriptions[p.placeId] || null;
     const tags = (p.labels || []).map(x => LABELS[x]?.short).filter(Boolean).join(' · ');
     const head = i === 0 ? 'Départ' : i === pts.length - 1 ? 'Arrivée' : `Arrêt ${i}`;
-    const nightLine = p.night ? `<p class="rb-night">Fin du jour ${day++}</p>` : '';
+    const nightLine = p.night ? `<p class="rb-night">${esc(p.nightName ? 'Nuit du ' + p.nightName : 'Fin du jour ' + day)}</p>` : '';
+    if (p.night) day++;
     return `
       ${l ? `<div class="rb-leg">${km(l.km)} · ${hm(l.hours)} de route</div>` : ''}
       <section class="rb-stop">

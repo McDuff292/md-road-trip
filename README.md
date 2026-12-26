@@ -6,10 +6,10 @@ Web app de road trip par les petites routes, avec des pauses dans les plus beaux
 
 - **Itinéraire** : départ (ou « où je suis ») et arrivée, découpage par nombre d'arrêts, distance ou durée moyenne entre deux arrêts. L'app calcule le vrai trajet (sans autoroute, péage ou ferry si on le demande), le coupe sur la route réelle et propose à chaque pause un lieu labellisé à quelques kilomètres de la route, avec d'autres idées pour chaque arrêt.
 - **Autour de moi** : les lieux labellisés à moins de X heures de route, triés par intérêt, distance ou durée.
-- **Boucle** : départ et retour au même endroit sur plusieurs jours ; plusieurs boucles proposées (une par direction), puis calcul exact de celle choisie, avec les nuits.
-- **Fiche d'un lieu** : photo et description (Wikipédia), labels, « déjà visité », note sur 5.
+- **Boucle** : départ et retour au même endroit, sur plusieurs jours ou en week-end (petite étape le vendredi soir). Quatre propositions, deux boucles et deux aller-retour par des villages différents, tracées sur la carte avec leur vrai itinéraire.
+- **Fiche d'un lieu** : galerie de photos (Wikipédia et Wikimedia Commons), description, lien vers la fiche Google Maps. Sous chaque nom, partout : note sur 5 et case « Visité ».
 - **Carnet** : itinéraires enregistrés, « fait » (marque les arrêts comme visités), villages visités et notés. Un lieu visité remonte moins souvent.
-- **Exports** : Google Maps (10 lieux max. par lien, donc plusieurs liens pour un long trajet), Waze (une destination par lien), road book PDF via l'impression du navigateur, copie texte.
+- **Exports** : Google Maps (10 lieux max. par lien, donc plusieurs liens pour un long trajet), Waze (une destination par lien), road book PDF via l'impression du navigateur.
 - **Hors ligne** : l'app s'installe sur l'écran d'accueil (PWA) et s'ouvre sans réseau ; les calculs demandent une connexion.
 
 ## Mise en route
