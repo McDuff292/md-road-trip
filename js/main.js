@@ -8,6 +8,8 @@ import { planRoute, aroundMe, proposeLoops, exactLoop, reroute } from './planner
 import { describe } from './wiki.js';
 import { googleLinks, googleTo, wazeLink, tripText, printRoadbook } from './export.js';
 
+export const VERSION = '2026-12-26 · 4';
+
 const state = {
   view: 'route',
   route: { A: null, B: null, mode: 'km', value: { n: 6, km: 100, h: 1.5 }, tol: 1.3, overrides: {}, trip: null },
@@ -497,6 +499,7 @@ function viewSettings() {
     <section class="card">
       <h2>Sources</h2>
       <p class="hint">${Object.values(LABELS).filter((v, i, a) => a.findIndex(x => x.url === v.url) === i).map(v => `<a href="${v.url}" target="_blank" rel="noopener">${esc(v.name.replace(' (en projet)', ''))}</a>`).join(' · ')}. Listes 2026 ; points au centre des communes ; outre-mer non couvert. Fond de carte © contributeurs OpenStreetMap. Itinéraires : OpenRouteService. Photos et textes : Wikipédia.</p>
+      <p class="hint">Version ${VERSION}</p>
     </section>`;
   $('#key').value = s.orsKey;
   $('#key').onchange = e => { store.setSettings({ orsKey: e.target.value.replace(/\s+/g, '') }); toast('Clé enregistrée.'); };
@@ -585,7 +588,7 @@ async function boot() {
   loadCommunes();
   go(location.hash.slice(1) || 'route');
   if (!store.settings().orsKey) toast('Bienvenue ! Ajoutez votre clé OpenRouteService dans les réglages (⚙) pour calculer les itinéraires.', 7000);
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').then(r => r.update()).catch(() => {});
 }
 
 boot();

@@ -1,5 +1,5 @@
 // Service worker : l'app s'ouvre même sans réseau (les calculs ORS, eux, demandent une connexion).
-const VERSION = 'mdrt-v3';
+const VERSION = 'mdrt-v4';
 const CORE = [
   './', 'index.html', 'css/app.css', 'manifest.webmanifest',
   'js/main.js', 'js/util.js', 'js/store.js', 'js/data.js', 'js/ors.js', 'js/planner.js', 'js/map.js', 'js/wiki.js', 'js/export.js',
@@ -21,7 +21,7 @@ self.addEventListener('fetch', e => {
   if (/openrouteservice|heigit|wikipedia/.test(url.hostname)) return;
   // Fichiers de l'app : réseau d'abord (pour avoir la dernière version), cache si hors ligne.
   if (url.origin === location.origin) {
-    e.respondWith(fetch(e.request).then(r => {
+    e.respondWith(fetch(e.request, { cache: 'no-cache' }).then(r => {
       const copy = r.clone(); caches.open(VERSION).then(c => c.put(e.request, copy)); return r;
     }).catch(() => caches.match(e.request)));
     return;
