@@ -499,9 +499,9 @@ function viewSettings() {
       <p class="hint">${Object.values(LABELS).filter((v, i, a) => a.findIndex(x => x.url === v.url) === i).map(v => `<a href="${v.url}" target="_blank" rel="noopener">${esc(v.name.replace(' (en projet)', ''))}</a>`).join(' · ')}. Listes 2026 ; points au centre des communes ; outre-mer non couvert. Fond de carte © contributeurs OpenStreetMap. Itinéraires : OpenRouteService. Photos et textes : Wikipédia.</p>
     </section>`;
   $('#key').value = s.orsKey;
-  $('#key').onchange = e => { store.setSettings({ orsKey: e.target.value.trim() }); toast('Clé enregistrée.'); };
+  $('#key').onchange = e => { store.setSettings({ orsKey: e.target.value.replace(/\s+/g, '') }); toast('Clé enregistrée.'); };
   $('#test').onclick = () => guard(async () => {
-    store.setSettings({ orsKey: $('#key').value.trim() });
+    store.setSettings({ orsKey: $('#key').value.replace(/\s+/g, '') });
     busy(true, 'Test de la clé…');
     const r = await ors.route([{ lat: 48.8566, lon: 2.3522 }, { lat: 49.0896, lon: 1.6356 }]);
     toast(`Clé valide : Paris → La Roche-Guyon, ${km(r.km)} sans autoroute.`);

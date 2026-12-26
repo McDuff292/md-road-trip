@@ -7,7 +7,7 @@ const BASE = 'https://api.openrouteservice.org';
 export class OrsError extends Error {}
 
 function key() {
-  const k = store.settings().orsKey?.trim();
+  const k = store.settings().orsKey?.replace(/\s+/g, '').replace(/^["']|["']$/g, '');
   if (!k) throw new OrsError('Ajoutez votre clé OpenRouteService dans les réglages pour calculer de vrais itinéraires.');
   return k;
 }
@@ -22,7 +22,7 @@ async function call(path, body, method = 'POST') {
     });
   } catch (e) {
     if (e instanceof OrsError) throw e;
-    throw new OrsError('Pas de connexion avec OpenRouteService. Vérifiez votre réseau.');
+    throw new OrsError(await diagnose());
   }
   if (res.ok) return res.json();
   let msg = '';
@@ -31,6 +31,24 @@ async function call(path, body, method = 'POST') {
   if (res.status === 429) throw new OrsError('Quota OpenRouteService atteint (40 calculs par minute, 2 000 par jour). Réessayez dans un moment.');
   if (res.status === 404 || /routable point/i.test(msg)) throw new OrsError("Un des points est trop loin d'une route. Choisissez un lieu un peu différent.");
   throw new OrsError(`OpenRouteService a renvoyé une erreur (${res.status}) ${msg ? ': ' + msg : ''}`);
+}
+
+/**
+ * La requête complète a échoué sans réponse lisible. On refait une requête toute simple
+ * (GET avec la clé dans l'adresse) pour savoir si c'est le réseau, la clé ou le navigateur.
+ */
+async function diagnose() {
+  if (!navigator.onLine) return 'Pas de réseau sur cet appareil.';
+  let r;
+  try {
+    r = await fetch(`${BASE}/v2/directions/driving-car?api_key=${encodeURIComponent(key())}&start=2.3522,48.8566&end=2.2945,48.8584`);
+  } catch {
+    return "OpenRouteService est injoignable depuis ce navigateur. Un bloqueur de pub, un VPN ou le relais privé iCloud peut bloquer api.openrouteservice.org : essayez de le désactiver pour ce site.";
+  }
+  if (r.ok) return "OpenRouteService répond, mais ce navigateur a bloqué la requête complète. Essayez sans bloqueur de contenu, ou dans un autre navigateur.";
+  if (r.status === 401 || r.status === 403) return `Clé refusée par OpenRouteService (erreur ${r.status}). Vérifiez qu'elle est copiée en entier ; une clé toute neuve peut mettre quelques minutes à s'activer.`;
+  if (r.status === 429) return 'Quota OpenRouteService atteint. Réessayez dans un moment.';
+  return `OpenRouteService a répondu avec l'erreur ${r.status}.`;
 }
 
 function avoidList() {
