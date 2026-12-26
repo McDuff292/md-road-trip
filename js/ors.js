@@ -1,8 +1,10 @@
 // Appels à OpenRouteService (itinéraires, matrice de temps, recherche d'adresses).
 // Doc : https://giscience.github.io/openrouteservice/api-reference/
+// Depuis le 24/11/2026, api.openrouteservice.org est fermé : tout passe par api.heigit.org.
 import * as store from './store.js';
 
-const BASE = 'https://api.openrouteservice.org';
+const BASE = 'https://api.heigit.org/openrouteservice';
+const GEOCODE = 'https://api.heigit.org/pelias/v1';
 
 export class OrsError extends Error {}
 
@@ -43,7 +45,7 @@ async function diagnose() {
   try {
     r = await fetch(`${BASE}/v2/directions/driving-car?api_key=${encodeURIComponent(key())}&start=2.3522,48.8566&end=2.2945,48.8584`);
   } catch {
-    return "OpenRouteService est injoignable depuis ce navigateur. Un bloqueur de pub, un VPN ou le relais privé iCloud peut bloquer api.openrouteservice.org : essayez de le désactiver pour ce site.";
+    return "OpenRouteService est injoignable depuis ce navigateur. Un bloqueur de pub, un VPN ou le relais privé iCloud peut bloquer api.heigit.org : essayez de le désactiver pour ce site.";
   }
   if (r.ok) return "OpenRouteService répond, mais ce navigateur a bloqué la requête complète. Essayez sans bloqueur de contenu, ou dans un autre navigateur.";
   if (r.status === 401 || r.status === 403) return `Clé refusée par OpenRouteService (erreur ${r.status}). Vérifiez qu'elle est copiée en entier ; une clé toute neuve peut mettre quelques minutes à s'activer.`;
@@ -100,7 +102,7 @@ export async function geocode(text, focus) {
   const p = new URLSearchParams({ api_key: key(), text, 'boundary.country': 'FR', size: '6', lang: 'fr' });
   if (focus) { p.set('focus.point.lat', focus.lat); p.set('focus.point.lon', focus.lon); }
   let res;
-  try { res = await fetch(`${BASE}/geocode/autocomplete?${p}`); } catch { throw new OrsError('Recherche impossible sans réseau.'); }
+  try { res = await fetch(`${GEOCODE}/autocomplete?${p}`); } catch { throw new OrsError('Recherche impossible sans réseau.'); }
   if (!res.ok) throw new OrsError('Recherche d\'adresse refusée par OpenRouteService.');
   const j = await res.json();
   return (j.features || []).map(f => ({

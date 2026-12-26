@@ -21,6 +21,8 @@ La clé reste dans le navigateur (localStorage). Elle n'est jamais dans le dép�
 
 Quota gratuit ORS : 2 000 itinéraires par jour, 40 par minute. Un itinéraire A → B coûte 2 appels, un changement d'arrêt 1, une recherche « autour de moi » 1 appel de matrice.
 
+L'API est appelée sur `api.heigit.org` (l'ancienne adresse `api.openrouteservice.org` est fermée depuis le 24 novembre 2026).
+
 ## Lancer en local
 
 ```sh
