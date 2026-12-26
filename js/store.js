@@ -6,7 +6,7 @@ const KEY = 'md-road-trip-v1';
 const DEFAULTS = {
   settings: {
     orsKey: '',
-    labels: { pbv: true, pcc: true, pbd: true, gsf: true, 'gsf-projet': true, ccbfc: true, cprb: true, vah: true, gso: true, vpf: true, ve: false },
+    labels: { pbv: true, pcc: true, pbd: true, gsf: true, 'gsf-projet': true, ccbfc: true, cprb: true, vah: true, gso: true, vpf: true, vpfc: true, ve: false },
     avoid: { highways: true, tollways: false, ferries: false },
     slowFactor: 1.1,      // vieille voiture : durées ORS × 1,1
     detourKm: 20,         // écart max. entre la route et un arrêt

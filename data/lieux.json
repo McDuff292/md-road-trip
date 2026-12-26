@@ -7,7 +7,7 @@
 "lat": 45.884,
 "labels": [
 "pbv",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2013
@@ -21,7 +21,7 @@
 "lat": 46.179,
 "labels": [
 "pbv",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2014
@@ -45,7 +45,7 @@
 "lat": 44.557,
 "labels": [
 "pbv",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2016
@@ -59,7 +59,7 @@
 "lat": 45.144,
 "labels": [
 "pbv",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2012
@@ -104,7 +104,7 @@
 "lat": 44.391,
 "labels": [
 "pbv",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2017
@@ -128,7 +128,7 @@
 "lat": 44.686,
 "labels": [
 "pbv",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2018
@@ -172,7 +172,7 @@
 "lat": 45.314,
 "labels": [
 "pbv",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2013
@@ -226,7 +226,7 @@
 "lat": 46.363,
 "labels": [
 "pbv",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2012
@@ -295,7 +295,7 @@
 "lat": 45.38,
 "labels": [
 "pbv",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2015
@@ -319,7 +319,7 @@
 "lat": 47.508,
 "labels": [
 "pbv",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2013
@@ -334,7 +334,7 @@
 "labels": [
 "pbv",
 "ccbfc",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2015
@@ -349,7 +349,7 @@
 "labels": [
 "pbv",
 "ccbfc",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2013
@@ -364,7 +364,7 @@
 "labels": [
 "pbv",
 "ccbfc",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2012
@@ -379,7 +379,7 @@
 "labels": [
 "pbv",
 "ccbfc",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2014
@@ -393,7 +393,7 @@
 "lat": 46.278,
 "labels": [
 "pbv",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2018
@@ -407,7 +407,7 @@
 "lat": 47.701,
 "labels": [
 "pbv",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2014
@@ -422,7 +422,7 @@
 "labels": [
 "pbv",
 "gsf-projet",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2012
@@ -437,7 +437,7 @@
 "labels": [
 "pbv",
 "pcc",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2017
@@ -452,7 +452,7 @@
 "labels": [
 "pbv",
 "pcc",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2013
@@ -466,7 +466,7 @@
 "lat": 48.572,
 "labels": [
 "pbv",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2012
@@ -496,7 +496,7 @@
 "lat": 49.087,
 "labels": [
 "pbv",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2012
@@ -510,7 +510,7 @@
 "lat": 46.909,
 "labels": [
 "pbv",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2012
@@ -540,7 +540,7 @@
 "lat": 46.504,
 "labels": [
 "pbv",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2017
@@ -554,7 +554,7 @@
 "lat": 46.448,
 "labels": [
 "pbv",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2014
@@ -568,7 +568,7 @@
 "lat": 47.203,
 "labels": [
 "pbv",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2016
@@ -592,7 +592,7 @@
 "lat": 47.153,
 "labels": [
 "pbv",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2015
@@ -606,7 +606,7 @@
 "lat": 47.735,
 "labels": [
 "pbv",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2013
@@ -620,7 +620,7 @@
 "lat": 48.16,
 "labels": [
 "pbv",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2018
@@ -634,7 +634,7 @@
 "lat": 42.224,
 "labels": [
 "pbv",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2012
@@ -648,7 +648,7 @@
 "lat": 42.584,
 "labels": [
 "pbv",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2017
@@ -687,7 +687,7 @@
 "lat": 48.392,
 "labels": [
 "pbv",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2018
@@ -741,7 +741,7 @@
 "lat": 48.178,
 "labels": [
 "pbv",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2012
@@ -755,7 +755,7 @@
 "lat": 49.465,
 "labels": [
 "pbv",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2012
@@ -769,7 +769,7 @@
 "lat": 48.59,
 "labels": [
 "pbv",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2013
@@ -783,7 +783,7 @@
 "lat": 49.745,
 "labels": [
 "pbv",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2013
@@ -797,7 +797,7 @@
 "lat": 49.54,
 "labels": [
 "pbv",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2012
@@ -811,7 +811,7 @@
 "lat": 49.198,
 "labels": [
 "pbv",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2014
@@ -835,7 +835,7 @@
 "lat": 49.222,
 "labels": [
 "pbv",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2012
@@ -849,7 +849,7 @@
 "lat": 49.393,
 "labels": [
 "pbv",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2015
@@ -863,7 +863,7 @@
 "lat": 49.67,
 "labels": [
 "pbv",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2012
@@ -878,7 +878,7 @@
 "labels": [
 "pbv",
 "pcc",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2015
@@ -892,7 +892,7 @@
 "lat": 49.862,
 "labels": [
 "pbv",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2013
@@ -917,7 +917,7 @@
 "lat": 46.215,
 "labels": [
 "pbv",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2015
@@ -961,7 +961,7 @@
 "lat": 45.542,
 "labels": [
 "pbv",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2013
@@ -975,7 +975,7 @@
 "lat": 46.188,
 "labels": [
 "pbv",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2014
@@ -999,7 +999,7 @@
 "lat": 45.065,
 "labels": [
 "pbv",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2012
@@ -1043,7 +1043,7 @@
 "lat": 45.069,
 "labels": [
 "pbv",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2013
@@ -1067,7 +1067,7 @@
 "lat": 44.853,
 "labels": [
 "pbv",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2012
@@ -1111,7 +1111,7 @@
 "lat": 44.683,
 "labels": [
 "pbv",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2018
@@ -1125,7 +1125,7 @@
 "lat": 44.815,
 "labels": [
 "pbv",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2017
@@ -1269,7 +1269,7 @@
 "lat": 43.295,
 "labels": [
 "pbv",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2016
@@ -1283,7 +1283,7 @@
 "lat": 46.703,
 "labels": [
 "pbv",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2012
@@ -1307,7 +1307,7 @@
 "lat": 43.097,
 "labels": [
 "pbv",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2017
@@ -1342,7 +1342,7 @@
 "labels": [
 "pbv",
 "gso",
-"vpf"
+"vpfc"
 ],
 "site": "Conques",
 "vpf": {
@@ -1357,7 +1357,7 @@
 "lat": 43.931,
 "labels": [
 "pbv",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2018
@@ -1501,7 +1501,7 @@
 "lat": 43.83,
 "labels": [
 "pbv",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2013
@@ -1525,7 +1525,7 @@
 "lat": 43.727,
 "labels": [
 "pbv",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2014
@@ -1559,7 +1559,7 @@
 "lat": 43.745,
 "labels": [
 "pbv",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2012
@@ -1658,7 +1658,7 @@
 "lat": 43.588,
 "labels": [
 "pbv",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2015
@@ -1682,7 +1682,7 @@
 "lat": 43.905,
 "labels": [
 "pbv",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2016
@@ -1696,7 +1696,7 @@
 "lat": 43.782,
 "labels": [
 "pbv",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2017
@@ -1720,7 +1720,7 @@
 "lat": 43.895,
 "labels": [
 "pbv",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2018
@@ -1766,7 +1766,7 @@
 "labels": [
 "pbv",
 "pcc",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2012
@@ -1781,7 +1781,7 @@
 "labels": [
 "pbv",
 "pcc",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2013
@@ -1796,7 +1796,7 @@
 "labels": [
 "pbv",
 "pcc",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2014
@@ -1903,7 +1903,7 @@
 "labels": [
 "pbv",
 "gso",
-"vpf"
+"vpfc"
 ],
 "site": "Gorges de l'Hérault",
 "vpf": {
@@ -1980,7 +1980,7 @@
 "pbv",
 "gsf-projet",
 "gso",
-"vpf"
+"vpfc"
 ],
 "site": "Rocamadour - Vallée de la Dordogne",
 "vpf": {
@@ -2031,7 +2031,7 @@
 "labels": [
 "pbv",
 "gso",
-"vpf"
+"vpfc"
 ],
 "site": "Gorges du Tarn",
 "vpf": {
@@ -2046,7 +2046,7 @@
 "lat": 42.622,
 "labels": [
 "pbv",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2015
@@ -2090,7 +2090,7 @@
 "lat": 42.596,
 "labels": [
 "pbv",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2013
@@ -3240,7 +3240,7 @@
 "lat": 48.03,
 "labels": [
 "pcc",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2014
@@ -3284,7 +3284,7 @@
 "lat": 48.048,
 "labels": [
 "pcc",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2012
@@ -3298,7 +3298,7 @@
 "lat": 48.85,
 "labels": [
 "pcc",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2015
@@ -3343,7 +3343,7 @@
 "lat": 49.442,
 "labels": [
 "pcc",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2014
@@ -3377,7 +3377,7 @@
 "lat": 47.977,
 "labels": [
 "pcc",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2015
@@ -3413,7 +3413,7 @@
 "labels": [
 "pcc",
 "ve",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2016
@@ -3539,7 +3539,7 @@
 "lat": 48.553,
 "labels": [
 "pcc",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2013
@@ -3563,7 +3563,7 @@
 "lat": 48.374,
 "labels": [
 "pcc",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2017
@@ -3608,7 +3608,7 @@
 "lat": 48.39,
 "labels": [
 "pcc",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2013
@@ -3713,7 +3713,7 @@
 "lat": 46.299,
 "labels": [
 "pcc",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2014
@@ -3877,7 +3877,7 @@
 "lat": 43.945,
 "labels": [
 "pcc",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2014
@@ -4401,7 +4401,7 @@
 "lat": 47.377,
 "labels": [
 "pcc",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2016
@@ -4666,7 +4666,7 @@
 "lat": 47.382,
 "labels": [
 "pcc",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2017
@@ -5313,7 +5313,7 @@
 "lat": 50.463,
 "labels": [
 "pbd",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2016
@@ -5337,7 +5337,7 @@
 "lat": 50.178,
 "labels": [
 "pbd",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2017
@@ -6016,7 +6016,7 @@
 "lat": 49.71,
 "labels": [
 "gsf-projet",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2014
@@ -7618,7 +7618,7 @@
 "lat": 46.899,
 "labels": [
 "ccbfc",
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2016
@@ -8407,7 +8407,7 @@
 "lat": 44.153,
 "labels": [
 "gso",
-"vpf"
+"vpfc"
 ],
 "site": "Bastides et Gorges de l'Aveyron",
 "vpf": {
@@ -9236,7 +9236,7 @@
 "lon": 3.762,
 "lat": 50.128,
 "labels": [
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2012
@@ -9249,7 +9249,7 @@
 "lon": 8.905,
 "lat": 42.619,
 "labels": [
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2013
@@ -9262,7 +9262,7 @@
 "lon": -1.457,
 "lat": 43.326,
 "labels": [
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2013
@@ -9275,7 +9275,7 @@
 "lon": 4.611,
 "lat": 48.833,
 "labels": [
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2013
@@ -9288,7 +9288,7 @@
 "lon": 1.682,
 "lat": 50.887,
 "labels": [
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2013
@@ -9301,7 +9301,7 @@
 "lon": 7.378,
 "lat": 48.39,
 "labels": [
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2014
@@ -9314,7 +9314,7 @@
 "lon": 4.355,
 "lat": 44.744,
 "labels": [
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2014
@@ -9327,7 +9327,7 @@
 "lon": 2.68,
 "lat": 48.309,
 "labels": [
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2014
@@ -9340,7 +9340,7 @@
 "lon": 8.906,
 "lat": 42.601,
 "labels": [
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2014
@@ -9353,7 +9353,7 @@
 "lon": -3.225,
 "lat": 47.355,
 "labels": [
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2014
@@ -9366,7 +9366,7 @@
 "lon": 3.641,
 "lat": 50.343,
 "labels": [
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2014
@@ -9379,7 +9379,7 @@
 "lon": 3.357,
 "lat": 49.337,
 "labels": [
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2014
@@ -9392,7 +9392,7 @@
 "lon": 1.448,
 "lat": 50.095,
 "labels": [
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2015
@@ -9405,7 +9405,7 @@
 "lon": 2.594,
 "lat": 48.451,
 "labels": [
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2015
@@ -9418,7 +9418,7 @@
 "lon": 9.368,
 "lat": 42.966,
 "labels": [
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2015
@@ -9431,7 +9431,7 @@
 "lon": 7.316,
 "lat": 47.493,
 "labels": [
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2015
@@ -9444,7 +9444,7 @@
 "lon": 2.063,
 "lat": 46.097,
 "labels": [
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2015
@@ -9471,7 +9471,7 @@
 "lon": -0.172,
 "lat": 44.896,
 "labels": [
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2015
@@ -9484,7 +9484,7 @@
 "lon": 2.997,
 "lat": 45.594,
 "labels": [
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2015
@@ -9497,7 +9497,7 @@
 "lon": 4.729,
 "lat": 46.293,
 "labels": [
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2015
@@ -9510,7 +9510,7 @@
 "lon": 2.553,
 "lat": 50.796,
 "labels": [
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2015
@@ -9523,7 +9523,7 @@
 "lon": -1.578,
 "lat": 47.195,
 "labels": [
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2015
@@ -9536,7 +9536,7 @@
 "lon": 2.49,
 "lat": 48.44,
 "labels": [
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2016
@@ -9549,7 +9549,7 @@
 "lon": 9.354,
 "lat": 42.79,
 "labels": [
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2016
@@ -9562,7 +9562,7 @@
 "lon": 0.993,
 "lat": 49.898,
 "labels": [
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2016
@@ -9575,7 +9575,7 @@
 "lon": 5.278,
 "lat": 47.466,
 "labels": [
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2017
@@ -9602,7 +9602,7 @@
 "lon": 1.63,
 "lat": 48.891,
 "labels": [
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2017
@@ -9615,7 +9615,7 @@
 "lon": -1.534,
 "lat": 48.622,
 "labels": [
-"vpf"
+"vpfc"
 ],
 "vpf": {
 "year": 2018

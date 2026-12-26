@@ -27,13 +27,14 @@ export function pickOnMap(fn) { onMapPick = fn; map.getContainer().classList.add
 export const invalidate = () => setTimeout(() => map.invalidateSize(), 50);
 
 function dot(p) {
-  const l = p.labels[0];
+  const l = p.labels.find(x => x !== 'vpf') || p.labels[0];
   const c = LABELS[l]?.color || '#555';
   const visited = store.isVisited(p.id);
   const hollow = l === 'gsf-projet';
+  const win = p.labels.includes('vpf');   // lauréat du Village préféré : anneau doré
   return L.circleMarker([p.lat, p.lon], {
-    radius: p.labels.length > 1 ? 5.5 : 4.5,
-    color: hollow ? c : '#fffaf0', weight: hollow ? 2 : 1,
+    radius: win ? 7 : p.labels.length > 1 ? 5.5 : 4.5,
+    color: win ? '#d4a52a' : hollow ? c : '#fffaf0', weight: win ? 3 : hollow ? 2 : 1,
     fillColor: visited ? '#9b9a92' : hollow ? '#fffaf0' : c, fillOpacity: 0.9
   });
 }

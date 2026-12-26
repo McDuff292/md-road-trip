@@ -76,14 +76,19 @@ sw.js, manifest       PWA
 | `cprb` | Communes du patrimoine rural de Bretagne | 48 | Wikipédia |
 | `vah` | Villes d'art et d'histoire (hors Pays et métropoles) | 115 | Wikipédia |
 | `gso` | Grands Sites Occitanie, chaque site rattaché à sa ville principale (`site`) | 41 | Wikipédia et Tourisme Occitanie |
-| `vpf` | Village préféré des Français (émission), candidats 2012-2018 et tous les lauréats jusqu’à 2026 (`vpf.year`, `vpf.win`) | 131 | Wikipédia, TheTVDB |
+| `vpf` | Village préféré des Français : lauréats 2012-2026 (`vpf.win`), badge doré dans l'app | 15 | Wikipédia |
+| `vpfc` | Village préféré des Français : candidats 2012-2018 (`vpf.year`) | 116 | Wikipédia, TheTVDB |
 | `ve` | Villages étapes (désactivé par défaut) | 80 | france-voyage.com |
 
-Points au centre des communes, outre-mer non couvert. Le poids de chaque réseau dans l'intérêt d'un lieu est `w` dans `LABELS` (`js/data.js`) ; `labelLink()` donne la page du lieu sur le site du réseau, ou une recherche ciblée quand le site n'a pas d'adresse prévisible.
+Points au centre des communes, outre-mer non couvert. Le poids de chaque réseau dans l'intérêt d'un lieu est `w` dans `LABELS` (`js/data.js`) ; `labelLink()` donne la page du lieu sur le site du réseau quand son adresse est fiable (Plus Beaux Villages, Villages étapes), sinon la page d'accueil du réseau ; rien pour l'émission.
 
 ### Descriptifs maison
 
-`data/descriptions.json` : « pourquoi s'y arrêter », « à voir », un conseil et les sources, rédigés à partir de Wikipédia, de la fiche de l'association et de sites touristiques. Ils passent avant l'extrait Wikipédia dans la fiche et le road book. Les premiers essais portent `test: true` et sont ajoutés une seule fois aux villages visités.
+`data/descriptions.json` : « pourquoi s'y arrêter », « à voir », un conseil et les sources, rédigés à partir de Wikipédia, de la fiche de l'association et de sites touristiques. Ils passent avant l'extrait Wikipédia dans la fiche et le road book. Les lots d'essai portent `test: <n° du lot>` ; chaque lot est ajouté une seule fois aux villages visités.
+
+### Photos
+
+`js/wiki.js` : photo principale de l'article Wikipédia, photos de l'article, puis photos Wikimedia Commons à moins de 1,5 km. Seuls les JPEG sont gardés ; les plans, cadastres, cartes, blasons, panneaux, gravures, cartes postales et documents sont écartés (nom, légende, catégories), ainsi que les images trop petites ou anciennes. Une même image en deux tailles n'apparaît qu'une fois. 8 photos au plus.
 
 ## Pistes pour la suite
 

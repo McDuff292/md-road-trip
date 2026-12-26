@@ -1,7 +1,7 @@
 {
-  "_note": "Descriptifs rédigés à la main à partir de Wikipédia, de la fiche de l'association et de sites touristiques. Champ test : premiers essais, marqués comme visités une seule fois à l'ouverture de l'app.",
+  "_note": "Descriptifs rédigés à la main à partir de Wikipédia, de la fiche de l'association et de sites touristiques. Champ test : numéro du lot d'essai ; chaque lot est ajouté une seule fois aux villages visités.",
   "saint-quirin--moselle": {
-    "test": true,
+    "test": 1,
     "why": "Un village-rue des Vosges mosellanes, au fond d'un vallon boisé, qui s'est construit autour d'un prieuré et d'un pèlerinage. On s'y arrête pour une église baroque très inattendue en Lorraine et pour la petite montée pavée vers la Haute-Chapelle, d'où l'on embrasse le village et les crêtes vosgiennes.",
     "see": [
       "L'église priorale du XVIIIe siècle et ses clochers à bulbes (deux à triple bulbe), avec un orgue de Jean-André Silbermann de 1746, restauré en 1969 ; concerts en juillet-août.",
@@ -11,13 +11,22 @@
     ],
     "tip": "Garez-vous dans le bas du village et montez à pied à la Haute-Chapelle : 10 minutes, la meilleure vue. Village préféré des Français : en lice en 2013.",
     "sources": [
-      { "title": "Les Plus Beaux Villages de France – Saint-Quirin", "url": "https://www.les-plus-beaux-villages-de-france.org/en/our-villages/saint-quirin/" },
-      { "title": "Wikipédia – Saint-Quirin", "url": "https://fr.wikipedia.org/wiki/Saint-Quirin" },
-      { "title": "Routes touristiques – Saint-Quirin", "url": "https://www.routes-touristiques.com/tourisme/visiter-nos-regions/lorraine/moselle/visites-et-a-voir/villes-cites-et-villages/saint-quirin-plus-beaux-villages.html" }
+      {
+        "title": "Les Plus Beaux Villages de France – Saint-Quirin",
+        "url": "https://www.les-plus-beaux-villages-de-france.org/en/our-villages/saint-quirin/"
+      },
+      {
+        "title": "Wikipédia – Saint-Quirin",
+        "url": "https://fr.wikipedia.org/wiki/Saint-Quirin"
+      },
+      {
+        "title": "Routes touristiques – Saint-Quirin",
+        "url": "https://www.routes-touristiques.com/tourisme/visiter-nos-regions/lorraine/moselle/visites-et-a-voir/villes-cites-et-villages/saint-quirin-plus-beaux-villages.html"
+      }
     ]
   },
   "candes-saint-martin--indre-et-loire": {
-    "test": true,
+    "test": 1,
     "why": "Un ancien port de mariniers en tuffeau blanc et ardoise, posé sur le coteau exactement là où la Vienne rejoint la Loire. C'est l'arrêt parfait en fin de journée : on grimpe derrière la collégiale et la confluence s'ouvre sous vos pieds, avec Montsoreau à un kilomètre.",
     "see": [
       "La collégiale Saint-Martin (XIIe-XIIIe siècles, gothique angevin), élevée là où saint Martin serait mort en 397, puis fortifiée au XVe siècle ; son porche est peuplé de statues médiévales.",
@@ -27,13 +36,22 @@
     ],
     "tip": "Combinez avec Montsoreau (1 km, autre Plus Beau Village) et l'abbaye de Fontevraud (4 km). Le village est sur l'itinéraire La Loire à Vélo. Village préféré des Français : en lice en 2016.",
     "sources": [
-      { "title": "Les Plus Beaux Villages de France – Candes-Saint-Martin", "url": "https://www.les-plus-beaux-villages-de-france.org/fr/nos-villages/candes-saint-martin/" },
-      { "title": "Wikipédia – Candes-Saint-Martin", "url": "https://fr.wikipedia.org/wiki/Candes-Saint-Martin" },
-      { "title": "Touraine Val de Loire – Candes-Saint-Martin", "url": "https://www.tourainevaldeloire.com/en/discover/towns-and-villages/the-most-beautiful-villages-in-france/candes-saint-martin/" }
+      {
+        "title": "Les Plus Beaux Villages de France – Candes-Saint-Martin",
+        "url": "https://www.les-plus-beaux-villages-de-france.org/fr/nos-villages/candes-saint-martin/"
+      },
+      {
+        "title": "Wikipédia – Candes-Saint-Martin",
+        "url": "https://fr.wikipedia.org/wiki/Candes-Saint-Martin"
+      },
+      {
+        "title": "Touraine Val de Loire – Candes-Saint-Martin",
+        "url": "https://www.tourainevaldeloire.com/en/discover/towns-and-villages/the-most-beautiful-villages-in-france/candes-saint-martin/"
+      }
     ]
   },
   "mauleon--deux-sevres": {
-    "test": true,
+    "test": 1,
     "why": "Une petite ville du Bocage, aux portes de la Vendée, qui a gardé les traces de sa place forte médiévale malgré les guerres de Religion et les guerres de Vendée. Bonne halte pratique (label Village étape : commerces, restaurants, stationnement) avec une vraie visite au bout.",
     "see": [
       "Le château fort reconstruit au début du XIIIe siècle, sa porte et ce qui reste des remparts (rasés en partie sur ordre de Richelieu), et la sénéchaussée du XVIIIe sur l'esplanade.",
@@ -43,10 +61,266 @@
     ],
     "tip": "Petite Cité de Caractère et départ de la route touristique des cités de caractère des Deux-Sèvres ; le Puy du Fou est à une demi-heure.",
     "sources": [
-      { "title": "Wikipédia – Mauléon (Deux-Sèvres)", "url": "https://fr.wikipedia.org/wiki/Maul%C3%A9on_(Deux-S%C3%A8vres)" },
-      { "title": "Village étape – Mauléon", "url": "https://village-etape.fr/village-etape/mauleon/" },
-      { "title": "Mauléon, circuit découverte (Deux-Sèvres tourisme)", "url": "https://cdt79.media.tourinsoft.eu/upload/mauleon-circuit-decouverte-2008-3.pdf" },
-      { "title": "Monumentum – Château de Mauléon", "url": "https://monumentum.fr/monument-historique/pa00135591/mauleon-chateau" }
+      {
+        "title": "Wikipédia – Mauléon (Deux-Sèvres)",
+        "url": "https://fr.wikipedia.org/wiki/Maul%C3%A9on_(Deux-S%C3%A8vres)"
+      },
+      {
+        "title": "Village étape – Mauléon",
+        "url": "https://village-etape.fr/village-etape/mauleon/"
+      },
+      {
+        "title": "Mauléon, circuit découverte (Deux-Sèvres tourisme)",
+        "url": "https://cdt79.media.tourinsoft.eu/upload/mauleon-circuit-decouverte-2008-3.pdf"
+      },
+      {
+        "title": "Monumentum – Château de Mauléon",
+        "url": "https://monumentum.fr/monument-historique/pa00135591/mauleon-chateau"
+      }
     ]
+  },
+  "millau--aveyron": {
+    "why": "La porte des Grands Causses : une ville vivante au confluent du Tarn et de la Dourbie, avec une vieille ville qui se visite à pied à l'ombre des platanes, une longue histoire de ganterie, et le viaduc en toile de fond. Une étape de midi idéale, avec terrasses et marché.",
+    "see": [
+      "Le beffroi (XIIe siècle, couronné d'une tour octogonale au XVIIe) : 42 m et environ 210 marches pour un panorama sur les toits et les causses ; ouvert de mai à octobre.",
+      "Le Pont Vieux et son moulin du XIIe siècle, posés sur le Tarn.",
+      "Le musée de Millau et des Grands Causses : céramiques sigillées de la Graufesenque et histoire du gant.",
+      "Le viaduc (2004), le plus haut pont à haubans du monde, à voir depuis le belvédère ou l'aire du viaduc."
+    ],
+    "tip": "Le viaduc porte l'A75 : pour une vieille voiture, mieux vaut l'admirer d'en bas par la D992 que le traverser. Ville d'art et d'histoire et Grand Site Occitanie.",
+    "sources": [
+      {
+        "title": "Ville de Millau – Patrimoine et label Ville d'art et d'histoire",
+        "url": "https://www.millau.fr/loisirs/culture/patrimoine-et-label-ville-dart-et-dhistoire/pdf"
+      },
+      {
+        "title": "Routes touristiques – Millau, ville d'art et d'histoire",
+        "url": "https://www.routes-touristiques.com/tourisme/visiter-nos-regions/midi-pyrenees/aveyron/visites-et-a-voir/villes-cites-et-villages/millau-ville-d-art-et-d-histoire.html"
+      },
+      {
+        "title": "Generation Voyage – Visiter Millau",
+        "url": "https://generationvoyage.fr/visiter-millau-faire-voir/"
+      }
+    ],
+    "test": 2
+  },
+  "villeneuve--aveyron": {
+    "why": "Un village qui a deux histoires en une : une sauveté née autour d'une église au XIe siècle, puis une bastide du XIIIe avec ses couverts et ses portes fortifiées. Pierre blanche du causse, ruelles calmes, et une église étonnante, copie du Saint-Sépulcre de Jérusalem.",
+    "see": [
+      "L'église du Saint-Sépulcre : partie romane en croix grecque (XIe-XIIe) et nef gothique (XIIIe-XIVe), avec des peintures murales du XIVe, dont la légende du pendu-dépendu chère aux pèlerins de Compostelle.",
+      "La place à couverts gothiques et les deux portes fortifiées encore debout, dont la tour Cardalhac (XIVe).",
+      "La Maison de la photo : des clichés de stars du rock et de la pop des années 1960.",
+      "L'église de Toulongergues à 5 km, l'une des plus anciennes du sud de la France."
+    ],
+    "tip": "Visites guidées de l'église et du bourg en été ; fête médiévale le dernier dimanche de juillet. Combinez avec Villefranche-de-Rouergue et Najac.",
+    "sources": [
+      {
+        "title": "Les Plus Beaux Villages de France – Villeneuve",
+        "url": "https://www.les-plus-beaux-villages-de-france.org/en/our-villages/villeneuve/"
+      },
+      {
+        "title": "Tourisme Occitanie – Église Saint-Sépulcre",
+        "url": "https://www.tourisme-occitanie.com/fr/fiche/patrimoine-culturel/eglise-saint-sepulcre-villeneuve_TFO12301-PCU-20170202120131132/"
+      },
+      {
+        "title": "Tourisme Aveyron – Villeneuve d'Aveyron",
+        "url": "https://www.tourisme-aveyron.com/fr/node/550"
+      }
+    ],
+    "test": 2
+  },
+  "bonneval-sur-arc--savoie": {
+    "why": "Tout au bout de la Haute-Maurienne, vers 1 800 m, au pied du col de l'Iseran : un village de pierre et de lauzes resté d'un seul tenant, sans immeubles ni remontées dans le bourg. L'étape montagne par excellence avant ou après l'Iseran, en été.",
+    "see": [
+      "Les ruelles entre maisons trapues en pierre, toits de lauzes et balcons de bois.",
+      "Le hameau de l'Écot, à 4 km vers 2 000 m : un parking, puis 15 minutes à pied ; décor de cinéma (Belle et Sébastien).",
+      "Les cascades et les sentiers vers les glaciers, dans le parc national de la Vanoise."
+    ],
+    "tip": "Le col de l'Iseran (2 764 m) n'est ouvert qu'en été : vérifiez l'ouverture et prévoyez de quoi refroidir la voiture dans la montée. Village préféré des Français : en lice en 2015.",
+    "sources": [
+      {
+        "title": "Les Plus Beaux Villages de France – Bonneval-sur-Arc",
+        "url": "https://www.les-plus-beaux-villages-de-france.org/en/our-villages/bonneval-sur-arc/"
+      },
+      {
+        "title": "Haute Maurienne Vanoise – L'Écot",
+        "url": "https://www.haute-maurienne-vanoise.com/en/cultural-heritage/lecot-hameau-de-haute-altitude-bonneval-sur-arc-ete/"
+      },
+      {
+        "title": "Lonely Planet – Bonneval-sur-Arc",
+        "url": "https://www.lonelyplanet.fr/destinations/france/savoie-mont-blanc/que-faire/bonneval-sur-arc"
+      }
+    ],
+    "test": 2
+  },
+  "langon--ille-et-vilaine": {
+    "why": "Un bourg discret au bord de la Vilaine où toutes les époques se superposent : menhirs néolithiques, un petit édifice gallo-romain devenu chapelle, une voie romaine, des manoirs. Une halte courte mais rare, à vingt minutes de Redon.",
+    "see": [
+      "La chapelle Sainte-Agathe : à l'origine un petit monument gallo-romain (bains ou édifice funéraire selon les auteurs), consacré au VIe siècle à saint Venier ; monument historique.",
+      "Les Demoiselles : alignements de menhirs sur la lande, à deux pas du bourg.",
+      "Le viaduc de Corbinières et le pont de Port de Roche sur la Vilaine."
+    ],
+    "tip": "La balade « De la Vilaine aux Demoiselles » relie le bourg, la rivière et les menhirs.",
+    "sources": [
+      {
+        "title": "Tourisme Bretagne – Langon",
+        "url": "https://www.tourismebretagne.com/selon-mes-envies/culture-et-patrimoine-de-bretagne/les-communes-du-patrimoine-rural-de-bretagne/langon/"
+      },
+      {
+        "title": "POP (ministère de la Culture) – Chapelle Saint-Venier, Sainte-Agathe",
+        "url": "https://pop.culture.gouv.fr/notice/merimee/IA35011342"
+      },
+      {
+        "title": "France This Way – Langon",
+        "url": "https://www.fr.francethisway.com/langon.php"
+      }
+    ],
+    "test": 2
+  },
+  "bar-sur-seine--aube": {
+    "why": "Une petite ville aux façades colorées sur la Seine, longtemps disputée entre Champagne et Bourgogne, qui ouvre les portes du vignoble de la Côte des Bar. On s'y arrête pour sa rue de maisons à pans de bois et les vitraux du XVIe siècle de l'église Saint-Étienne.",
+    "see": [
+      "L'église Saint-Étienne, ses vitraux Renaissance et sa statuaire ; elle est sur la Route du Vitrail de l'Aube.",
+      "La grande rue à pans de bois, dont la maison Renaissance d'angle avec sa statue de saint Roch.",
+      "La tour de l'Horloge, vestige du château des comtes de Bar, pour la vue sur la ville.",
+      "La promenade du Croc Ferrand le long de la Seine, avec ses cadoles (cabanes de vigne)."
+    ],
+    "tip": "Enchaînez avec Essoyes (Renoir) et Mussy-sur-Seine, autres Petites Cités de Caractère du coin, et une cave de champagne de la Côte des Bar.",
+    "sources": [
+      {
+        "title": "Petites Cités de Caractère – Flânerie du patrimoine, Bar-sur-Seine",
+        "url": "https://petitescitesdecaractere.com/sites/default/files/user/122/uploads/balade_urbaine_bar_sur_seine_web.pdf"
+      },
+      {
+        "title": "Routes touristiques – Bar-sur-Seine",
+        "url": "https://www.routes-touristiques.com/tourisme/visiter-nos-regions/champagne-ardenne/aube/visites-et-a-voir/villes-cites-et-villages/bar-sur-seine-petite-cite-de-caractere.html"
+      },
+      {
+        "title": "Aube en Champagne – Promenade dans Bar-sur-Seine",
+        "url": "https://aube-champagne.com/en/poi/promenade-dans-la-ville-de-bar-sur-seine"
+      }
+    ],
+    "test": 2
+  },
+  "quintin--cotes-d-armor": {
+    "why": "La « cité des tisserands » : une ville bretonne enrichie par les toiles de lin aux XVIIe-XVIIIe siècles, avec deux châteaux dans le même parc, des maisons à pans de bois et un étang au pied de la ville. À dix minutes de Saint-Brieuc, une étape plus tranquille que la côte.",
+    "see": [
+      "Le château : un premier, inachevé, du XVIIe, et un second, classique, du XVIIIe ; treize monuments classés en ville.",
+      "Les maisons de marchands de toile et les rues anciennes autour de la basilique.",
+      "L'étang et la promenade au bord du Gouët."
+    ],
+    "tip": "La fête des Tisserands a lieu le premier week-end d'août : défilés costumés et créations autour du lin. Moncontour et Châtelaudren, autres Petites Cités de Caractère, sont tout près.",
+    "sources": [
+      {
+        "title": "Tourisme Bretagne – Quintin",
+        "url": "https://www.tourismebretagne.com/destinations/les-10-destinations/baie-de-saint-brieuc-paimpol-les-caps/quintin/"
+      },
+      {
+        "title": "Petites Cités de Caractère – Quintin (dépliant)",
+        "url": "https://petitescitesdecaractere.com/sites/default/files/quintin.pdf"
+      },
+      {
+        "title": "Routes touristiques – Quintin",
+        "url": "https://www.routes-touristiques.com/tourisme/visiter-nos-regions/bretagne/cote-d-armor/visites-et-voir/villes-cites-et-villages/quintin-petite-cite-de-caractere.html"
+      }
+    ],
+    "test": 2
+  },
+  "bazouges-la-perouse--ille-et-vilaine": {
+    "why": "Une cité perchée sur une butte au-dessus du bocage et de la forêt de Villecartier, ancienne ville frontière entre Bretagne et Normandie, devenue un village d'artistes. Façades de granit et de pans de bois, galeries et ateliers : une pause qui se fait à pied.",
+    "see": [
+      "L'église Saint-Pierre-et-Saint-Paul, faite de deux églises accolées.",
+      "Le jardin de la Motte, sur l'emplacement du premier château.",
+      "Le parcours d'art contemporain dans le bourg (galeries du Village, œuvres en plein air).",
+      "À 6 km, le château de la Ballue (XVIIe) et ses jardins topiaires labellisés Jardin remarquable, avec vue sur la vallée du Couesnon."
+    ],
+    "tip": "Le Mont-Saint-Michel est à moins de 40 minutes : Bazouges fait une bonne halte de midi sur la route.",
+    "sources": [
+      {
+        "title": "Tourisme Bretagne – Bazouges-la-Pérouse",
+        "url": "https://www.tourismebretagne.com/destinations/les-10-destinations/rennes-et-les-portes-de-bretagne/bazouges-la-perouse/"
+      },
+      {
+        "title": "Petites Cités de Caractère – Bazouges-la-Pérouse (dépliant)",
+        "url": "https://www.petitescitesdecaractere.com/sites/default/files/bazouges.pdf"
+      },
+      {
+        "title": "Routes touristiques – Bazouges-la-Pérouse",
+        "url": "https://www.routes-touristiques.com/tourisme/visiter-nos-regions/bretagne/ille-et-vilaine/visites-et-voir/villes-cites-et-villages/bazouges-la-perouse-petite-cite-de-caractere.html"
+      }
+    ],
+    "test": 2
+  },
+  "venasque--vaucluse": {
+    "why": "Un village perché sur un éperon au-dessus des gorges de la Nesque, face au Ventoux, ancien siège d'évêché. Pierre dorée, ruelles en pente, cerisiers et vignes autour : une heure ou deux suffisent, et la vue est superbe en fin de journée.",
+    "see": [
+      "Le baptistère, fondé vers la fin du VIe siècle et remanié aux XIe-XIIIe : l'un des plus anciens édifices religieux du Vaucluse, classé dès 1840 (comptez 30 minutes).",
+      "L'église Notre-Dame (roman provençal) avec un retable du XVIIe et une Crucifixion de l'école d'Avignon (1498).",
+      "Les trois tours sarrasines qui ferment l'accès sud, la plus haute fait 18 m."
+    ],
+    "tip": "Deux parkings : le long de la D28 au nord, ou devant les tours au sud-est. La route des gorges de la Nesque vers Sault est un très beau trajet en voiture ancienne.",
+    "sources": [
+      {
+        "title": "Les Plus Beaux Villages de France – Venasque",
+        "url": "https://www.les-plus-beaux-villages-de-france.org/en/our-villages/venasque/"
+      },
+      {
+        "title": "Provence Web – Venasque",
+        "url": "https://www.provenceweb.fr/f/vaucluse/venasque/venasque.htm"
+      },
+      {
+        "title": "Provence Web – Plan de Venasque",
+        "url": "https://www.provenceweb.fr/f/vaucluse/venasque/carte.htm"
+      }
+    ],
+    "test": 2
+  },
+  "plougonven--finistere": {
+    "why": "Au pied des monts d'Arrée, la plus vaste commune du pays de Morlaix abrite un enclos paroissial complet et homogène du XVIe siècle, avec l'un des sept grands calvaires de Bretagne. Moins couru que Saint-Thégonnec ou Guimiliau, et c'est son charme.",
+    "see": [
+      "L'enclos : église Saint-Yves, ossuaire, chapelle du Christ (expositions) et le calvaire monumental, renversé à la Révolution et relevé dès 1810.",
+      "La fontaine Saint-Eutrope et le lavoir-fontaine du Christ.",
+      "La chapelle Saint-Germain à Kervézec et les menhirs de Pont An Illis."
+    ],
+    "tip": "L'enclos se visite librement. Les enclos du Finistère sont candidats au patrimoine mondial de l'Unesco : on peut en faire une boucle à la journée depuis Morlaix.",
+    "sources": [
+      {
+        "title": "Tourisme Bretagne – Plougonven",
+        "url": "https://www.tourismebretagne.com/selon-mes-envies/culture-et-patrimoine-de-bretagne/les-communes-du-patrimoine-rural-de-bretagne/plougonven/"
+      },
+      {
+        "title": "Inventaire du patrimoine de Bretagne – Enclos paroissial de Plougonven",
+        "url": "https://relecture.patrimoine.bzh/dossier/pdf/78a19ab6-6fb5-4f5a-ae48-54be97237057/enclos-paroissial-et-eglise-saint-yves-plougonven.pdf"
+      },
+      {
+        "title": "RCF – Les calvaires du Finistère",
+        "url": "https://www.rcf.fr/articles/culture/les-calvaires-du-finistere-un-catechisme-de-pierre"
+      }
+    ],
+    "test": 2
+  },
+  "belcastel--aveyron": {
+    "why": "Maisons de schiste et toits de lauzes étagés sous un château fort, au fond de la vallée de l'Aveyron, un vieux pont de pierre pour passer d'une rive à l'autre : le village est une carte postale, et une ancienne étape vers Compostelle. Parfait pour une pause déjeuner au bord de l'eau.",
+    "see": [
+      "Le château (XIe-XVe siècles), en ruine jusqu'à ce que l'architecte Fernand Pouillon le rachète en 1974 et le relève ; il y a vécu jusqu'à sa mort en 1986.",
+      "Le pont du XVe siècle sur l'Aveyron et l'église Sainte-Marie-Madeleine, avec son gisant et ses statues classées, toutes deux voulues par le seigneur Alzias de Saunhac.",
+      "Les calades pavées entre le château et la rivière, le vieux métier à ferrer et la fontaine."
+    ],
+    "tip": "Parking payant en saison. Le restaurant du Vieux Pont est étoilé au Guide Michelin : réservez. Rodez est à une demi-heure à l'est.",
+    "sources": [
+      {
+        "title": "Les Plus Beaux Villages de France – Belcastel",
+        "url": "https://www.les-plus-beaux-villages-de-france.org/en/our-villages/belcastel/"
+      },
+      {
+        "title": "Tourisme Aveyron – Belcastel",
+        "url": "https://www.tourisme-aveyron.com/fr/node/473"
+      },
+      {
+        "title": "Routes touristiques – Belcastel",
+        "url": "https://www.routes-touristiques.com/tourisme/visiter-nos-regions/midi-pyrenees/aveyron/visites-et-a-voir/villes-cites-et-villages/belcastel-plus-beaux-villages.html"
+      }
+    ],
+    "test": 2
   }
 }

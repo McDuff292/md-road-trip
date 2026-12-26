@@ -1,6 +1,6 @@
 // Interface : navigation entre les modes, formulaires, listes, fiche d'un lieu.
 import { $, $$, esc, km, hm, debounce, toast, hav } from './util.js';
-import { LABELS, DEPS, labelLink, labelText, loadDescriptions, ownDesc, testIds, loadPlaces, loadCommunes, activePlaces, allPlaces, placeById, searchCommunes, placeLabel, interest, nearestCommune } from './data.js';
+import { LABELS, DEPS, labelLink, labelText, loadDescriptions, ownDesc, testBatches, loadPlaces, loadCommunes, activePlaces, allPlaces, placeById, searchCommunes, placeLabel, interest, nearestCommune } from './data.js';
 import * as store from './store.js';
 import * as ors from './ors.js';
 import * as mapx from './map.js';
@@ -8,7 +8,7 @@ import { planRoute, aroundMe, proposeLoops, exactTrip, estSpeed } from './planne
 import { describe } from './wiki.js';
 import { googleLinks, googleTo, googlePlace, wazeLink, printRoadbook } from './export.js';
 
-export const VERSION = '2026-12-26 · 7';
+export const VERSION = '2026-12-26 · 8';
 
 const state = {
   view: 'route',
@@ -20,7 +20,13 @@ const state = {
 
 /* ---------- petits morceaux d'interface ---------- */
 
-const labelTags = (labels = []) => labels.map(l => `<span class="tag" style="--c:${LABELS[l].color}">${esc(LABELS[l].short)}</span>`).join('');
+/** Badge doré des lauréats du Village préféré des Français. */
+const badge = p => `<span class="badge" title="Lauréat de l'émission Le Village préféré des Français">🏆 Village préféré des Français${p?.vpf?.win ? ' ' + p.vpf.win : ''}</span>`;
+const labelTags = (labels = [], p) => {
+  const pl = p && (placeById(p.placeId || p.id) || p);
+  return (labels.includes('vpf') ? badge(pl) : '') + labels.filter(l => l !== 'vpf' && LABELS[l])
+    .map(l => `<span class="tag" style="--c:${LABELS[l].color}">${esc(LABELS[l].short)}</span>`).join('');
+};
 
 const starsHtml = id => `<span class="stars" role="group" aria-label="Ma note">${[1, 2, 3, 4, 5].map(n =>
   `<button type="button" data-rate="${n}" data-id="${esc(id)}" aria-label="${n} sur 5" aria-pressed="${store.rating(id) >= n}">${store.rating(id) >= n ? '★' : '☆'}</button>`).join('')}</span>`;
@@ -182,7 +188,7 @@ function tripHtml(trip, { alts = false, saved = false, back = false } = {}) {
     if (p.night) day++;
     const altInfo = a => a.legH ? `étape ≈ ${hm(a.legH)}` : a.legKm ? `étape ≈ ${km(a.legKm)}` : `à ${km(a.off)} de la route`;
     const altHtml = alts && !end && p.alts?.length ? `<details class="alts"><summary>Autres idées (${p.alts.length})</summary><ul>${p.alts.map((a, j) => `<li><button type="button" data-alt="${i - 1}" data-j="${j}"><span class="nm2">${esc(a.name)}</span><small>${esc(a.dep)} · ${a.labels.map(l => LABELS[l].short).join(', ')} · ${altInfo(a)}</small></button></li>`).join('')}</ul></details>` : '';
-    const tags = p.forced ? `<span class="tag forced">Étape imposée</span>${labelTags(p.labels)}` : p.free ? '<span class="tag free">Arrêt libre : aucun lieu labellisé assez proche</span>' : labelTags(p.labels);
+    const tags = p.forced ? `<span class="tag forced">Étape imposée</span>${labelTags(p.labels, p)}` : p.free ? '<span class="tag free">Arrêt libre : aucun lieu labellisé assez proche</span>' : labelTags(p.labels, p);
     return `<li class="${end ? 'end' : ''}">
       <span class="pin pin-${end ? 'end' : p.forced ? 'forced' : p.night ? 'night' : p.free ? 'free' : 'stop'}">${num}</span>
       <div class="st">
@@ -410,7 +416,7 @@ function renderAround(fit) {
         <div class="li-main" role="button" tabindex="0" data-hi="${esc(p.id)}">
           <span class="nm">${esc(p.name)}</span>
           <span class="meta">${esc(p.dep)} · ${km(hav(a.pos, p))} à vol d'oiseau</span>
-          <span class="tags">${labelTags(p.labels)}</span>
+          <span class="tags">${labelTags(p.labels, p)}</span>
           ${controls(p.id)}
           <span class="slow" data-slow="${esc(p.id)}">${sl ? `${avoidLabel()} : <b>${hm(sl.hours)}</b> · ${km(sl.km)}` : ''}</span>
         </div>
@@ -605,7 +611,7 @@ function viewSettings() {
     </section>
     <section class="card">
       <h2>Sources</h2>
-      <p class="hint">${Object.values(LABELS).filter((v, i, a) => a.findIndex(x => x.url === v.url) === i).map(v => `<a href="${v.url}" target="_blank" rel="noopener">${esc(v.name.replace(' (en projet)', ''))}</a>`).join(' · ')}. Listes 2026 (Villages étapes, Villes d'art et d'histoire, Grands Sites Occitanie, Patrimoine rural de Bretagne et Village préféré des Français reconstitués depuis Wikipédia et des guides) ; points au centre des communes ; outre-mer non couvert. Toucher un label dans une fiche ouvre la page du village sur le site du réseau. Fond de carte © contributeurs OpenStreetMap. Itinéraires : OpenRouteService. Photos et textes : Wikipédia et Wikimedia Commons.</p>
+      <p class="hint">${Object.values(LABELS).filter((v, i, a) => v.url && a.findIndex(x => x.url === v.url) === i).map(v => `<a href="${v.url}" target="_blank" rel="noopener">${esc(v.name.replace(' (en projet)', ''))}</a>`).join(' · ')}. Listes 2026 (Villages étapes, Villes d'art et d'histoire, Grands Sites Occitanie, Patrimoine rural de Bretagne et Village préféré des Français reconstitués depuis Wikipédia et des guides) ; points au centre des communes ; outre-mer non couvert. Toucher un label dans une fiche ouvre la page du village sur le site du réseau (Plus Beaux Villages, Villages étapes) ou la page d'accueil du réseau. Village préféré des Français : émission de France 3. Fond de carte © contributeurs OpenStreetMap. Itinéraires : OpenRouteService. Photos et textes : Wikipédia et Wikimedia Commons.</p>
       <p class="hint">Version ${VERSION}</p>
     </section>`;
   $('#key').value = s.orsKey;
@@ -645,13 +651,15 @@ async function openPlace(p, opts = {}) {
   const render = d => {
     const photos = d?.photos || [];
     $('#place-body').innerHTML = `
-      ${photos.length ? `<div class="galw"><div class="gal" id="gal" tabindex="0" aria-label="Photos, faites défiler">${photos.map((ph, i) => `<figure><img src="${esc(ph.src)}" alt="${esc(ph.caption || p.name)}" loading="${i < 2 ? 'eager' : 'lazy'}"></figure>`).join('')}</div>
+      ${photos.length ? `<div class="galw"><div class="gal" id="gal" tabindex="0" aria-label="Photos, faites défiler">${photos.map((ph, i) => `<figure><img src="${esc(ph.src)}" alt="${esc(ph.caption || p.name)}" loading="${i < 2 ? 'eager' : 'lazy'}" onerror="this.parentNode.remove()"></figure>`).join('')}</div>
         ${photos.length > 1 ? `<button type="button" class="gal-b prev" data-gal="-1" aria-label="Photo précédente">‹</button><button type="button" class="gal-b next" data-gal="1" aria-label="Photo suivante">›</button><span class="gal-n" id="galn">1 / ${photos.length}</span>` : ''}</div>`
         : `<div class="ph none">${d === undefined ? 'Chargement des photos…' : 'Pas de photo trouvée'}</div>`}
       <div class="pb">
         <h2>${esc(p.me ? 'Ma position' : p.name)}</h2>
         <p class="meta">${esc(p.me ? '' : placeLabel(p))}</p>
-        ${pl ? `<div class="tags">${pl.labels.map(l => `<a class="tag" style="--c:${LABELS[l].color}" href="${esc(labelLink(pl, l))}" target="_blank" rel="noopener" title="Voir la page sur le site ${esc(LABELS[l].name)}">${esc(labelText(pl, l))} ↗</a>`).join('')}</div>` : p.free ? '<p class="hint">Arrêt libre : commune la plus proche du point idéal de pause, sans label.</p>' : ''}
+        ${pl ? `<div class="tags">${pl.labels.includes('vpf') ? badge(pl) : ''}${pl.labels.filter(l => l !== 'vpf' && LABELS[l]).map(l => { const u = labelLink(pl, l); return u
+          ? `<a class="tag" style="--c:${LABELS[l].color}" href="${esc(u)}" target="_blank" rel="noopener" title="${LABELS[l].page ? 'Page du village' : 'Site'} : ${esc(LABELS[l].name)}">${esc(labelText(pl, l))} ↗</a>`
+          : `<span class="tag" style="--c:${LABELS[l].color}">${esc(labelText(pl, l))}</span>`; }).join('')}</div>` : p.free ? '<p class="hint">Arrêt libre : commune la plus proche du point idéal de pause, sans label.</p>' : ''}
         ${controls(id)}
         ${opts.choose ? '<button type="button" class="btn primary wide" data-choose>Choisir cet arrêt</button>' : ''}
         ${own ? `<div class="own"><h3>Pourquoi s'y arrêter</h3><p class="desc">${esc(own.why)}</p>
@@ -670,7 +678,7 @@ async function openPlace(p, opts = {}) {
     const gal = $('#gal', dlg);
     if (gal && photos.length > 1) {
       const idx = () => Math.round(gal.scrollLeft / gal.clientWidth);
-      const upd = () => { const i = idx(); $('#galn', dlg).textContent = `${i + 1} / ${photos.length}`; $('.prev', dlg).hidden = i === 0; $('.next', dlg).hidden = i === photos.length - 1; };
+      const upd = () => { const i = idx(), n = $$('#gal figure', dlg).length; $('#galn', dlg).textContent = `${i + 1} / ${n}`; $('.prev', dlg).hidden = i === 0; $('.next', dlg).hidden = i >= n - 1; };
       const goTo = i => gal.scrollTo({ left: Math.max(0, Math.min(photos.length - 1, i)) * gal.clientWidth, behavior: 'smooth' });
       $$('[data-gal]', dlg).forEach(b => b.addEventListener('click', () => goTo(idx() + +b.dataset.gal)));
       gal.addEventListener('scroll', debounce(upd, 60));
@@ -730,9 +738,9 @@ async function boot() {
   window.addEventListener('hashchange', () => go(location.hash.slice(1)));
   await Promise.all([loadPlaces(), loadDescriptions()]);
   loadCommunes();
-  const seeded = store.seedVisited('desc-test-1', testIds().filter(id => placeById(id)));
+  const seeded = Object.entries(testBatches()).flatMap(([n, ids]) => store.seedVisited(`desc-test-${n}`, ids.filter(id => placeById(id))) ? ids : []);
   go(location.hash.slice(1) || 'route');
-  if (seeded) toast(`Nouveaux descriptifs à tester : ${testIds().map(id => placeById(id)?.name).filter(Boolean).join(', ')}. Ils sont dans Carnet › Villages visités (décochez « Visité » ensuite si vous voulez).`, 9000);
+  if (seeded.length) toast(`${seeded.length} nouveaux descriptifs à tester : ${seeded.map(id => placeById(id)?.name).filter(Boolean).join(', ')}. Ils sont dans Carnet › Villages visités (décochez « Visité » ensuite si vous voulez).`, 10000);
   else if (!store.settings().orsKey) toast('Bienvenue ! Ajoutez votre clé OpenRouteService dans les réglages (⚙) pour calculer les itinéraires.', 7000);
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').then(r => r.update()).catch(() => {});
 }

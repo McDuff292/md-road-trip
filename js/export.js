@@ -111,7 +111,9 @@ export async function printRoadbook(trip, descriptions = {}) {
     if (loop && i === pts.length - 1) return `<div class="rb-leg">${km(trip.legs?.[i - 1]?.km || 0)} · ${hm(trip.legs?.[i - 1]?.hours || 0)} de route</div><section class="rb-stop rb-end"><div class="rb-n">⌂</div><div class="rb-body"><h3>Retour à la maison</h3></div></section>`;
     const l = i > 0 ? trip.legs?.[i - 1] : null;
     const d = descriptions[p.placeId] || null;
-    const tags = (p.labels || []).map(x => `<span class="rb-tag" style="--c:${LABELS[x]?.color}">${esc(LABELS[x]?.short || '')}</span>`).join('');
+    const tags = (p.labels || []).filter(x => LABELS[x]).map(x => x === 'vpf'
+      ? `<span class="rb-tag rb-badge">🏆 Village préféré des Français</span>`
+      : `<span class="rb-tag" style="--c:${LABELS[x].color}">${esc(LABELS[x].short)}</span>`).join('');
     const end = i === 0 || i === pts.length - 1;
     const head = i === 0 ? 'Départ' : i === pts.length - 1 ? 'Arrivée' : p.forced ? `Étape imposée` : `Arrêt ${i}`;
     const night = p.night ? `<div class="rb-night">Fin du ${esc(p.nightName ? p.nightName : 'jour ' + day)} · nuit à ${esc(p.name)}</div>` : '';
