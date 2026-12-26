@@ -1,6 +1,6 @@
 // Les trois calculs de l'app : itinéraire A → B, autour de moi, boucles de plusieurs jours.
 import { hav, prepLine, project, pointAt, thin, offsetPoint } from './util.js';
-import { activePlaces, interest, nearestCommune, loadCommunes } from './data.js';
+import { activePlaces, interest, nearestCommune, loadCommunes, placeById } from './data.js';
 import * as ors from './ors.js';
 import * as store from './store.js';
 
@@ -27,78 +27,161 @@ async function baseRoute(A, B) {
   return baseCache.get(ck);
 }
 
+/** Garde environ un point tous les `step` km, en conservant les indices d'origine. */
+function thinIdx(coords, step) {
+  const keep = [0];
+  let last = { lon: coords[0][0], lat: coords[0][1] };
+  for (let i = 1; i < coords.length - 1; i++) {
+    const p = { lon: coords[i][0], lat: coords[i][1] };
+    if (hav(last, p) >= step) { keep.push(i); last = p; }
+  }
+  keep.push(coords.length - 1);
+  return keep;
+}
+
+/** Valeur interpolée d'un tableau `vals` (aligné sur line.cum) à la position `along`. */
+function atAlong(line, vals, along) {
+  const { cum } = line;
+  if (along <= 0) return vals[0];
+  if (along >= line.total) return vals[vals.length - 1];
+  let lo = 0, hi = cum.length - 1;
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; if (cum[m] < along) lo = m; else hi = m; }
+  const f = (along - cum[lo]) / ((cum[hi] - cum[lo]) || 1);
+  return vals[lo] + (vals[hi] - vals[lo]) * f;
+}
+
+/** Répartit n arrêts entre des tronçons proportionnellement à leur longueur (plus forts restes). */
+function share(n, lengths) {
+  const tot = lengths.reduce((a, b) => a + b, 0) || 1;
+  const raw = lengths.map(l => n * l / tot), out = raw.map(Math.floor);
+  let left = n - out.reduce((a, b) => a + b, 0);
+  raw.map((r, i) => [r - Math.floor(r), i]).sort((a, b) => b[0] - a[0]).forEach(([, i]) => { if (left > 0) { out[i]++; left--; } });
+  return out;
+}
+
 /**
- * Itinéraire A → B découpé en étapes.
- * opts: { A, B, mode: 'n'|'km'|'h', value }
+ * Itinéraire A → B découpé en étapes, avec d'éventuelles étapes imposées (vias).
+ * opts: { A, B, vias: [], mode: 'n'|'km'|'h', value }
+ * Un seul critère compte : le nombre d'arrêts, OU la distance, OU la durée entre deux arrêts.
  * overrides: { indexArrêt: placeId } choisis par l'utilisateur.
  */
 export async function planRoute(opts, overrides = {}) {
   const { A, B } = opts;
-  const base = await baseRoute(A, B);
-  const line = prepLine(thin(base.coords, 0.3));
-  const ratio = base.km / (line.total || 1);            // km de route par km de géométrie
-  const kmh = base.km / base.hours;                       // vitesse moyenne réelle de ce trajet
+  const vias = (opts.vias || []).filter(Boolean);
+  const pts0 = [A, ...vias, B];
+  const ck = [...pts0.map(p => p.lat + ',' + p.lon), JSON.stringify(store.settings().avoid)].join('|');
+  if (!baseCache.has(ck)) baseCache.set(ck, await ors.route(pts0, { times: true }));
+  const base = baseCache.get(ck);
+
+  const keep = thinIdx(base.coords, 0.3);
+  const line = prepLine(keep.map(i => base.coords[i]));
+  const ratio = base.km / (line.total || 1);                         // km de route par km de tracé
+  const times = keep.map(i => base.vtime ? base.vtime[i] : 0);
+  if (!base.vtime) for (let i = 0; i < times.length; i++) times[i] = line.cum[i] / line.total * base.hours;
+  const kmh = base.km / base.hours;
   const detour = store.settings().detourKm || 20;
+  const slowKmh = 45 / (store.settings().slowFactor || 1);           // vitesse sur les routes qui mènent aux villages
+
+  // Mesure d'une étape entre deux positions du trajet : km ou heures, détours compris.
+  const measure = opts.mode === 'h'
+    ? (a, b, f) => f * ((atAlong(line, times, b.along) - atAlong(line, times, a.along)) + DETOUR_ROAD * ((a.off || 0) + (b.off || 0)) / slowKmh)
+    : (a, b, f) => f * ((b.along - a.along) * ratio + DETOUR_ROAD * ((a.off || 0) + (b.off || 0)));
 
   // Lieux labellisés proches du trajet, projetés sur la route.
   const lats = line.pts.map(p => p.lat), lons = line.pts.map(p => p.lon);
   const pad = detour / 70 + 0.1;
   const box = [Math.min(...lats) - pad, Math.max(...lats) + pad, Math.min(...lons) - pad * 1.5, Math.max(...lons) + pad * 1.5];
+  const viaIds = new Set(vias.map(v => v.placeId).filter(Boolean));
   const cands = activePlaces()
-    .filter(p => p.lat > box[0] && p.lat < box[1] && p.lon > box[2] && p.lon < box[3])
+    .filter(p => !viaIds.has(p.id) && p.lat > box[0] && p.lat < box[1] && p.lon > box[2] && p.lon < box[3])
     .map(p => ({ p, ...project(line, p) }))
     .filter(x => x.off <= detour * 1.8);
 
-  // Longueur de route estimée entre deux points du trajet (avec les détours pour rejoindre les arrêts).
-  const legKm = (a, b) => (b.along - a.along) * ratio + DETOUR_ROAD * ((a.off || 0) + (b.off || 0));
-  const end = { along: line.total, off: 0 };
-  const stops = [], used = new Set();
+  // Limites des tronçons : départ, chaque étape imposée, arrivée.
+  const bounds = [0];
+  let accKm = 0;
+  base.legs.forEach((l, i) => { accKm += l.km; bounds.push(i === base.legs.length - 1 ? line.total : Math.min(line.total, accKm / ratio)); });
 
-  if (opts.mode === 'n') {
-    // Nombre d'arrêts imposé : exactement n arrêts, répartis régulièrement.
-    const n = Math.max(0, Math.min(48, Math.round(opts.value)));
-    const step = line.total / (n + 1);
-    let prev = { along: 0, off: 0 };
-    for (let i = 0; i < n; i++) {
-      const t = step * (i + 1);
-      const pool = cands.filter(x => !used.has(x.p.id) && x.along > prev.along + step * 0.3 && x.along > t - step * 0.45 && x.along < t + step * 0.45)
-        .map(x => ({ ...x, score: Math.abs(x.along - t) / step * 40 + x.off * 1.2 - interest(x.p) }))
-        .sort((a, b) => a.score - b.score);
-      let pick = overrides[i] ? (pool.find(x => x.p.id === overrides[i]) || cands.find(x => x.p.id === overrides[i])) : null;
-      if (!pick) pick = pool.find(x => x.off <= detour) || null;
-      const alts = pool.filter(x => x !== pick).slice(0, 5).map(x => altOf(x));
-      if (pick) { used.add(pick.p.id); stops.push(stopFromPlace(pick.p, { off: pick.off, alts })); prev = pick; }
-      else { stops.push(await freeStop(pointAt(line, t), { off: 0, alts })); prev = { along: t, off: 0 }; }
-    }
-  } else {
-    // Distance ou durée cible : à chaque arrêt, on rééquilibre la cible sur ce qui reste à parcourir.
-    const target = opts.mode === 'h' ? opts.value * kmh : opts.value;
-    if (!(target >= 5)) throw new ors.OrsError('Étape trop courte.');
-    let cur = { along: 0, off: 0 }, guard = 0;
-    while (guard++ < 60) {
-      const rest = legKm(cur, end);
-      const k = Math.round(rest / target);
-      if (k <= 1) break;                                   // il reste environ une étape : on file à l'arrivée
-      const T = rest / k, i = stops.length;
-      const scored = cands.filter(x => !used.has(x.p.id) && x.along > cur.along)
-        .map(x => ({ ...x, leg: legKm(cur, x) }))
-        .filter(x => x.leg > T * 0.55 && x.leg < T * 1.35)
-        .map(x => ({ ...x, score: Math.abs(x.leg - T) / T * 60 + x.off * 0.8 - interest(x.p) }))
-        .sort((a, b) => a.score - b.score);
-      let pick = overrides[i] ? (scored.find(x => x.p.id === overrides[i]) || cands.find(x => x.p.id === overrides[i])) : null;
-      if (!pick) pick = scored.find(x => x.off <= detour && x.leg >= T * 0.82 && x.leg <= T * 1.15) || null;
-      const alts = scored.filter(x => x !== pick).slice(0, 5).map(x => altOf(x, { legKm: x.leg }));
-      if (pick) { used.add(pick.p.id); stops.push(stopFromPlace(pick.p, { off: pick.off, alts })); cur = pick; }
-      else {
-        const along = cur.along + (T - DETOUR_ROAD * (cur.off || 0)) / ratio;
-        stops.push(await freeStop(pointAt(line, along), { off: 0, alts }));
-        cur = { along, off: 0 };
+  const T = opts.mode === 'h' ? opts.value : opts.mode === 'km' ? opts.value : null;
+  if (T != null && !(opts.mode === 'h' ? T >= 0.25 : T >= 5)) throw new ors.OrsError('Étape trop courte.');
+
+  const plan = async f => {
+    const stops = [], used = new Set();
+    let idx = 0;
+    const nPer = opts.mode === 'n' ? share(Math.max(0, Math.min(48 - vias.length, Math.round(opts.value))), bounds.slice(1).map((b, i) => b - bounds[i])) : null;
+    for (let s = 0; s < bounds.length - 1; s++) {
+      const s0 = bounds[s], s1 = bounds[s + 1];
+      if (opts.mode === 'n') {
+        const n = nPer[s], step = (s1 - s0) / (n + 1);
+        let prev = { along: s0, off: 0 };
+        for (let j = 0; j < n; j++, idx++) {
+          const t = s0 + step * (j + 1);
+          const pool = cands.filter(x => !used.has(x.p.id) && x.along > prev.along + step * 0.3 && x.along > t - step * 0.45 && x.along < Math.min(s1, t + step * 0.45))
+            .map(x => ({ ...x, score: Math.abs(x.along - t) / step * 40 + x.off * 1.2 - interest(x.p) }))
+            .sort((a, b) => a.score - b.score);
+          let pick = overrides[idx] ? (pool.find(x => x.p.id === overrides[idx]) || cands.find(x => x.p.id === overrides[idx])) : null;
+          if (!pick) pick = pool.find(x => x.off <= detour) || null;
+          const alts = pool.filter(x => x !== pick).slice(0, 5).map(x => altOf(x));
+          if (pick) { used.add(pick.p.id); stops.push(stopFromPlace(pick.p, { off: pick.off, alts })); prev = pick; }
+          else { stops.push(await freeStop(pointAt(line, t), { off: 0, alts })); prev = { along: t, off: 0 }; }
+        }
+      } else {
+        // On ne dépasse pas la cible : il reste k étapes, chacune au plus ≈ cible + 10 %.
+        let cur = { along: s0, off: 0 }, guard = 0;
+        const end = { along: s1, off: 0 };
+        while (guard++ < 60) {
+          const rest = measure(cur, end, f);
+          const k = Math.ceil(rest / (T * 1.1) - 0.02);
+          if (k <= 1) break;
+          const Tk = rest / k;
+          const scored = cands.filter(x => !used.has(x.p.id) && x.along > cur.along && x.along < s1)
+            .map(x => ({ ...x, leg: measure(cur, x, f) }))
+            .filter(x => x.leg > Tk * 0.6 && x.leg < Tk * 1.25)
+            .map(x => ({ ...x, score: Math.abs(x.leg - Tk) / Tk * 70 + Math.max(0, x.leg - T) / T * 120 + x.off * 0.8 - interest(x.p) }))
+            .sort((a, b) => a.score - b.score);
+          let pick = overrides[idx] ? (scored.find(x => x.p.id === overrides[idx]) || cands.find(x => x.p.id === overrides[idx])) : null;
+          if (!pick) pick = scored.find(x => x.off <= detour && x.leg >= Tk * 0.8 && x.leg <= Math.min(Tk * 1.12, T * 1.12)) || null;
+          const alts = scored.filter(x => x !== pick).slice(0, 5).map(x => altOf(x, opts.mode === 'h' ? { legH: x.leg } : { legKm: x.leg }));
+          if (pick) { used.add(pick.p.id); stops.push(stopFromPlace(pick.p, { off: pick.off, alts })); cur = pick; }
+          else {
+            // Pas de village au bon endroit : arrêt libre au point qui donne exactement la bonne étape.
+            let lo = cur.along, hi = s1;
+            for (let it = 0; it < 30; it++) { const m = (lo + hi) / 2; if (measure(cur, { along: m, off: 0 }, f) < Tk) lo = m; else hi = m; }
+            stops.push(await freeStop(pointAt(line, lo), { off: 0, alts }));
+            cur = { along: lo, off: 0 };
+          }
+          idx++;
+        }
+      }
+      if (s < vias.length) {
+        const v = vias[s], pl = v.placeId ? placeById(v.placeId) : null;
+        stops.push({ placeId: pl ? pl.id : null, name: v.name, dep: v.dep || pl?.dep || '', lat: v.lat, lon: v.lon, labels: pl ? pl.labels : [], forced: true, off: 0, alts: [] });
+        idx++;
       }
     }
-  }
+    return stops;
+  };
 
-  const final = await ors.route([A, ...stops, B]);
-  return { kind: 'route', A, B, stops, legs: final.legs, coords: final.coords, km: final.km, hours: final.hours, kmh, opts };
+  // Premier découpage, puis un recalage si les vraies étapes s'écartent trop de la cible.
+  let f = 1, best = null;
+  for (let pass = 0; pass < (T != null ? 3 : 1); pass++) {
+    const stops = await plan(f);
+    const final = await ors.route([A, ...stops, B]);
+    const vals = final.legs.map(l => opts.mode === 'h' ? l.hours : l.km);
+    const worst = T != null ? Math.max(...vals) / T : 1;
+    const cand = { kind: 'route', A, B, vias, stops, legs: final.legs, coords: final.coords, km: final.km, hours: final.hours, kmh, opts, worst };
+    if (!best || worst < best.worst) best = cand;
+    if (T == null || worst <= 1.15) break;
+    // Rapport réel / estimé sur l'ensemble du trajet : on corrige les estimations et on recommence.
+    let est = 0, prev = { along: 0, off: 0 };
+    for (const st of stops) { const pr = project(line, st); est += measure(prev, { along: pr.along, off: st.forced ? 0 : (st.off || 0) }, 1); prev = { along: pr.along, off: st.forced ? 0 : (st.off || 0) }; }
+    est += measure(prev, { along: line.total, off: 0 }, 1);
+    const real = vals.reduce((a, b) => a + b, 0);
+    const nf = Math.max(f, real / est) * (worst > 1.3 ? 1.08 : 1.03);
+    if (Math.abs(nf - f) < 0.01) break;
+    f = nf;
+  }
+  return best;
 }
 
 /** Lieux à faire dans la journée autour d'un point : durée et distance maximales. */
@@ -148,7 +231,7 @@ function shapePath(home, bearing, L, flat) {
  * Propositions de boucles et d'aller-retour.
  * dayKm : distance de route prévue pour chaque jour (ex. [80, 220, 220] pour un week-end).
  */
-export async function proposeLoops({ home, dayKm, spacingKm, dayNames }) {
+export async function proposeLoops({ home, dayKm, spacingKm, dayNames, weekend = false }) {
   await loadCommunes();
   const detour = (store.settings().detourKm || 20) * 1.5;
   const total = dayKm.reduce((a, b) => a + b, 0);
@@ -192,7 +275,7 @@ export async function proposeLoops({ home, dayKm, spacingKm, dayNames }) {
       const pts = [home, ...stops, home];
       let est = 0; for (let i = 0; i < pts.length - 1; i++) est += hav(pts[i], pts[i + 1]) * ROAD;
       const score = stops.reduce((s, x) => s + (x.placeId ? 10 + 4 * x.labels.length : -14), 0) - Math.abs(est - total) / total * 30;
-      all.push({ kind: 'loop', shape, bearing, dir: DIRS[k], title: shape === 'boucle' ? `Boucle vers ${DIRS[k]}` : `Aller-retour vers ${DIRS[k]}`, home, dayKm, dayNames, spacingKm, days: dayKm.length, stops, estKm: est, score, free });
+      all.push({ kind: 'loop', shape, bearing, dir: DIRS[k], title: `${weekend ? 'Week-end' : `${dayKm.length} jours`} autour de ${home.me ? 'ma position' : home.name} · ${shape === 'boucle' ? 'boucle' : 'aller-retour'} vers ${DIRS[k]}`, short: `${shape === 'boucle' ? 'Boucle' : 'Aller-retour'} vers ${DIRS[k]}`, weekend, home, dayKm, dayNames, spacingKm, days: dayKm.length, stops, estKm: est, score, free });
     }
   }
   // Deux boucles et deux aller-retour, dans des directions bien différentes.

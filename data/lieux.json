@@ -5840,5 +5840,25 @@
 "labels": [
 "gsf-projet"
 ]
+},
+{
+"id": "marols--loire",
+"name": "Marols",
+"dep": "Loire",
+"lon": 4.045,
+"lat": 45.473,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "montreal--yonne",
+"name": "Montréal",
+"dep": "Yonne",
+"lon": 4.05,
+"lat": 47.549,
+"labels": [
+"pbv"
+]
 }
 ]

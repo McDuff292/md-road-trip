@@ -62,12 +62,12 @@ function avoidList() {
  * Itinéraire voiture passant par `points` ({lat, lon}), dans l'ordre.
  * Renvoie { coords: [[lon,lat]...], km, hours, legs: [{km, hours}] }, durées corrigées pour une vieille voiture.
  */
-export async function route(points) {
+export async function route(points, { times = false } = {}) {
   if (points.length > 50) throw new OrsError('OpenRouteService accepte 50 points au maximum par itinéraire.');
   const avoid = avoidList();
   const body = {
     coordinates: points.map(p => [+p.lon.toFixed(5), +p.lat.toFixed(5)]),
-    instructions: false,
+    instructions: times,
     radiuses: points.map(() => 5000),
     ...(avoid.length ? { options: { avoid_features: avoid } } : {})
   };
@@ -76,8 +76,20 @@ export async function route(points) {
   if (!f) throw new OrsError('Aucun itinéraire trouvé.');
   const slow = store.settings().slowFactor || 1;
   const segs = f.properties.segments || [];
+  const coords = f.geometry.coordinates;
+  // Heure de passage (h, depuis le départ) à chaque point du tracé, d'après la durée de chaque instruction.
+  let vtime = null;
+  if (times) {
+    vtime = new Float64Array(coords.length);
+    let t = 0;
+    for (const sg of segs) for (const st of sg.steps || []) {
+      const [a, b] = st.way_points, d = st.duration / 3600 * slow;
+      for (let k = a + 1; k <= b; k++) vtime[k] = t + d * (k - a) / Math.max(1, b - a);
+      t += d;
+    }
+  }
   return {
-    coords: f.geometry.coordinates,
+    coords, vtime,
     km: f.properties.summary.distance / 1000,
     hours: f.properties.summary.duration / 3600 * slow,
     legs: segs.map(s => ({ km: s.distance / 1000, hours: s.duration / 3600 * slow }))

@@ -8,12 +8,12 @@ import { planRoute, aroundMe, proposeLoops, exactTrip, estSpeed } from './planne
 import { describe } from './wiki.js';
 import { googleLinks, googleTo, googlePlace, wazeLink, printRoadbook } from './export.js';
 
-export const VERSION = '2026-12-26 · 5';
+export const VERSION = '2026-12-26 · 6';
 
 const state = {
   view: 'route',
-  route: { A: null, B: null, mode: 'km', value: { n: 3, km: 100, h: 1.5 }, overrides: {}, trip: null },
-  around: { pos: null, maxH: 1.5, maxKm: 120, sort: 'interest', res: null, hi: null },
+  route: { A: null, B: null, vias: [], mode: 'km', value: { n: 3, km: 100, h: 1.5 }, overrides: {}, trip: null },
+  around: { pos: null, limit: 'h', maxH: 1.5, maxKm: 120, sort: 'interest', res: null, hi: null, slow: {} },
   loop: { home: null, weekend: false, days: 3, fridayH: 1.5, dailyMode: 'h', daily: { h: 4, km: 220 }, spacing: 90, proposals: [], sel: -1 },
   busy: false
 };
@@ -153,7 +153,7 @@ const currentTrip = () => state.view === 'route' ? state.route.trip : state.view
 
 /* ---------- rendu d'un itinéraire (commun aux modes) ---------- */
 
-function tripHtml(trip, { alts = false, saved = false } = {}) {
+function tripHtml(trip, { alts = false, saved = false, back = false } = {}) {
   const pts = [trip.A, ...trip.stops, trip.B];
   const loop = trip.kind === 'loop';
   const exact = !!trip.legs;
@@ -167,6 +167,7 @@ function tripHtml(trip, { alts = false, saved = false } = {}) {
   };
   const totKm = exact ? trip.km : trip.estKm, totH = exact ? trip.hours : trip.estKm / estSpeed();
   const head = `
+    ${back ? '<button type="button" class="btn ghost back" data-act="back">← Voir tous les trajets</button>' : ''}
     <div class="sum">
       <div class="fig"><b>${exact ? '' : '≈ '}${km(totKm)}</b><span>${exact ? 'par la route' : 'estimation'}</span></div>
       <div class="fig"><b>${exact ? '' : '≈ '}${hm(totH)}</b><span>de conduite</span></div>
@@ -179,13 +180,15 @@ function tripHtml(trip, { alts = false, saved = false } = {}) {
     const id = p.placeId && placeById(p.placeId) ? p.placeId : null;
     const nightTag = p.night ? `<span class="tag night">${esc(p.nightName ? 'Nuit du ' + p.nightName : 'Nuit · fin du jour ' + day)}</span>` : '';
     if (p.night) day++;
-    const altHtml = alts && !end && p.alts?.length ? `<details class="alts"><summary>Autres idées (${p.alts.length})</summary><ul>${p.alts.map((a, j) => `<li><button type="button" data-alt="${i - 1}" data-j="${j}"><span class="nm2">${esc(a.name)}</span><small>${esc(a.dep)} · ${a.labels.map(l => LABELS[l].short).join(', ')} · ${a.legKm ? `étape ≈ ${km(a.legKm)}` : `à ${km(a.off)} de la route`}</small></button></li>`).join('')}</ul></details>` : '';
+    const altInfo = a => a.legH ? `étape ≈ ${hm(a.legH)}` : a.legKm ? `étape ≈ ${km(a.legKm)}` : `à ${km(a.off)} de la route`;
+    const altHtml = alts && !end && p.alts?.length ? `<details class="alts"><summary>Autres idées (${p.alts.length})</summary><ul>${p.alts.map((a, j) => `<li><button type="button" data-alt="${i - 1}" data-j="${j}"><span class="nm2">${esc(a.name)}</span><small>${esc(a.dep)} · ${a.labels.map(l => LABELS[l].short).join(', ')} · ${altInfo(a)}</small></button></li>`).join('')}</ul></details>` : '';
+    const tags = p.forced ? `<span class="tag forced">Étape imposée</span>${labelTags(p.labels)}` : p.free ? '<span class="tag free">Arrêt libre : aucun lieu labellisé assez proche</span>' : labelTags(p.labels);
     return `<li class="${end ? 'end' : ''}">
-      <span class="pin pin-${end ? 'end' : p.night ? 'night' : p.free ? 'free' : 'stop'}">${num}</span>
+      <span class="pin pin-${end ? 'end' : p.forced ? 'forced' : p.night ? 'night' : p.free ? 'free' : 'stop'}">${num}</span>
       <div class="st">
         <button type="button" class="nm link" data-open="${i}">${esc(p.me ? 'Ma position' : p.name)}</button>
         <div class="meta">${esc(p.me ? '' : placeLabel(p))}${p.off > 2 && !end ? ` · ${km(p.off)} de détour` : ''}</div>
-        ${end ? '' : `<div class="tags">${p.free ? '<span class="tag free">Arrêt libre : aucun lieu labellisé assez proche</span>' : labelTags(p.labels)}${nightTag}</div>`}
+        ${end ? '' : `<div class="tags">${tags}${nightTag}</div>`}
         ${end ? '' : controls(id)}
         ${altHtml}
       </div>
@@ -193,18 +196,18 @@ function tripHtml(trip, { alts = false, saved = false } = {}) {
     </li>`;
   }).join('');
   const g = googleLinks(pts);
-  const actions = exact ? `
+  const actions = `
     <div class="acts">
-      ${saved ? '' : '<button type="button" class="btn primary" data-act="save">Enregistrer</button>'}
+      ${saved ? '' : '<button type="button" class="btn primary" data-act="save">Enregistrer dans le carnet</button>'}
       ${g.map((u, j) => `<a class="btn" href="${u}" target="_blank" rel="noopener">Google Maps${g.length > 1 ? ` ${j + 1}/${g.length}` : ''}</a>`).join('')}
       <button type="button" class="btn" data-act="pdf">Road book PDF</button>
       ${Object.keys(state.route.overrides).length && trip.kind === 'route' ? '<button type="button" class="btn" data-act="reset">Arrêts proposés d\'origine</button>' : ''}
     </div>
-    <p class="hint">Waze ne gère qu'une destination à la fois : utilisez les liens Waze étape par étape.${g.length > 1 ? ' Google Maps limite un itinéraire à 10 lieux, d\'où plusieurs liens.' : ''}</p>` : '';
+    <p class="hint">${exact ? '' : 'Distances et durées estimées : le calcul exact a échoué' + (trip.error ? ` (${esc(trip.error)})` : '') + '. '}Waze ne gère qu'une destination à la fois : utilisez les liens Waze étape par étape.${g.length > 1 ? ' Google Maps limite un itinéraire à 10 lieux, d\'où plusieurs liens.' : ''}</p>`;
   return head + `<ol class="tl">${list}</ol>` + actions;
 }
 
-function bindTrip(root, trip, { onAlt, onSaved } = {}) {
+function bindTrip(root, trip, { onAlt, onSaved, onBack } = {}) {
   const pts = [trip.A, ...trip.stops, trip.B];
   root.onclick = e => {
     const o = e.target.closest('[data-open]');
@@ -221,16 +224,17 @@ function bindTrip(root, trip, { onAlt, onSaved } = {}) {
       const name = trip.title || `${trip.A.me ? 'Ma position' : trip.A.name} → ${trip.B.me ? 'Ma position' : trip.B.name}`;
       const t = store.saveTrip({ ...trip, title: name });
       trip.id = t.id; trip.title = name;
-      toast('Itinéraire enregistré dans le carnet.'); onSaved?.();
+      toast(`« ${name} » est dans le carnet.`); onSaved?.();
       e.target.closest('[data-act]').remove();
     } else if (act === 'pdf') {
       guard(async () => {
         busy(true, 'Préparation du road book…');
         const desc = {};
         await Promise.all(trip.stops.filter(s => s.placeId).map(async s => { desc[s.placeId] = await describe(s).catch(() => null); }));
-        busy(false); printRoadbook(trip, desc);
+        await printRoadbook(trip, desc);
       });
     } else if (act === 'reset') { state.route.overrides = {}; runRoute(); }
+    else if (act === 'back') onBack?.();
   };
 }
 
@@ -239,32 +243,43 @@ function bindTrip(root, trip, { onAlt, onSaved } = {}) {
 function viewRoute() {
   const r = state.route;
   const last = store.lastRoute();
-  if (last && !r.A && !r.B) Object.assign(r, { A: last.A, B: last.B, mode: last.mode || 'km', value: { ...r.value, ...last.value } });
+  if (last && !r.A && !r.B) Object.assign(r, { A: last.A, B: last.B, vias: last.vias || [], mode: last.mode || 'km', value: { ...r.value, ...last.value } });
   $('#panel').innerHTML = `
     <section class="card">
       <h2>Itinéraire</h2>
       <div id="fa" class="fld"></div>
+      <div id="vias"></div>
+      <button type="button" class="btn ghost" id="addvia">＋ Ajouter une étape imposée</button>
       <div id="fb" class="fld"></div>
-      <button type="button" class="btn ghost" id="swap">⇅ Inverser</button>
+      <button type="button" class="btn ghost" id="swap">⇅ Inverser départ et arrivée</button>
       <div id="labs" class="fld top"></div>
-      <span class="lbl">Découper par</span>
+      <span class="lbl">Découper par (un seul critère à la fois)</span>
       <div class="seg" id="mode"></div>
-      <div class="fld"><label class="lbl" for="val" id="vall"></label><input type="number" id="val" inputmode="decimal" min="0"></div>
+      <div class="fld"><label class="lbl" for="val" id="vall"></label><input type="number" id="val" inputmode="decimal" min="0"><p class="hint" id="valh"></p></div>
       <div id="avoid" class="fld"></div>
       <button type="button" class="btn primary wide" id="go">Calculer l'itinéraire</button>
     </section>
     <section class="card" id="out" hidden></section>`;
   placeField($('#fa'), { label: 'Départ', get: () => r.A, set: v => { r.A = v; r.overrides = {}; } });
   placeField($('#fb'), { label: 'Arrivée', get: () => r.B, set: v => { r.B = v; r.overrides = {}; } });
-  const valLabel = { n: 'Nombre d\'arrêts entre départ et arrivée', km: 'Distance moyenne entre deux arrêts (km)', h: 'Durée de conduite moyenne entre deux arrêts (heures)' };
+  const renderVias = () => {
+    $('#vias').innerHTML = r.vias.map((_, i) => `<div class="fld via"><div id="via${i}"></div><button type="button" class="btn ghost rm" data-rmvia="${i}" aria-label="Retirer cette étape">✕ Retirer</button></div>`).join('');
+    r.vias.forEach((_, i) => placeField($(`#via${i}`), { label: `Étape imposée ${r.vias.length > 1 ? i + 1 : ''} (chez des amis, un rendez-vous…)`, get: () => r.vias[i], set: v => { r.vias[i] = v; r.overrides = {}; } }));
+    $('#addvia').hidden = r.vias.length >= 3;
+  };
+  renderVias();
+  $('#addvia').onclick = () => { r.vias.push(null); renderVias(); $(`#via${r.vias.length - 1}-i`)?.focus(); };
+  $('#vias').onclick = e => { const b = e.target.closest('[data-rmvia]'); if (b) { r.vias.splice(+b.dataset.rmvia, 1); r.overrides = {}; renderVias(); } };
+  const valLabel = { n: 'Nombre d\'arrêts entre départ et arrivée', km: 'Distance maximum entre deux arrêts (km)', h: 'Durée de conduite maximum entre deux arrêts (heures)' };
+  const valHint = { n: 'Exactement ce nombre d\'arrêts, quelle que soit la longueur des étapes.', km: 'Les étapes restent au plus près de cette distance, sans la dépasser de plus de 10 % environ.', h: 'Les étapes restent au plus près de cette durée, sans la dépasser de plus de 10 % environ.' };
   const readVal = () => { const v = parseFloat(String($('#val').value).replace(',', '.')); if (isFinite(v) && v >= 0) r.value[r.mode] = v; };
-  const syncVal = () => { $('#vall').textContent = valLabel[r.mode]; $('#val').value = r.value[r.mode]; $('#val').step = r.mode === 'h' ? '0.25' : '1'; };
+  const syncVal = () => { $('#vall').textContent = valLabel[r.mode]; $('#valh').textContent = valHint[r.mode]; $('#val').value = r.value[r.mode]; $('#val').step = r.mode === 'h' ? '0.25' : '1'; };
   segmented($('#mode'), [['n', 'Nombre d\'arrêts'], ['km', 'Distance'], ['h', 'Durée']], r.mode, k => { readVal(); r.mode = k; syncVal(); });
   syncVal();
   $('#val').addEventListener('input', readVal);
   labelChips($('#labs'));
   avoidChips($('#avoid'));
-  $('#swap').onclick = () => { [r.A, r.B] = [r.B, r.A]; r.overrides = {}; viewRoute(); };
+  $('#swap').onclick = () => { [r.A, r.B] = [r.B, r.A]; r.vias.reverse(); r.overrides = {}; viewRoute(); };
   $('#go').onclick = () => { readVal(); r.overrides = {}; runRoute(); };
   $('#val').addEventListener('keydown', e => { if (e.key === 'Enter') $('#go').click(); });
   if (r.trip) renderRoute(); else mapx.clearTrip();
@@ -273,12 +288,13 @@ function viewRoute() {
 function runRoute() {
   const r = state.route;
   if (!r.A || !r.B) { toast('Choisissez un départ et une arrivée.'); return; }
+  if (r.vias.some(v => !v)) { toast('Choisissez le lieu de chaque étape imposée, ou retirez-la.'); return; }
   if (r.mode === 'h' && r.value.h < 0.25) { toast('Une étape doit durer au moins 15 minutes.'); return; }
   if (r.mode === 'km' && r.value.km < 5) { toast('Une étape doit faire au moins 5 km.'); return; }
   guard(async () => {
     busy(true, 'Calcul de l\'itinéraire…');
-    store.setLastRoute({ A: r.A, B: r.B, mode: r.mode, value: r.value });
-    r.trip = await planRoute({ A: r.A, B: r.B, mode: r.mode, value: r.value[r.mode] }, r.overrides);
+    store.setLastRoute({ A: r.A, B: r.B, vias: r.vias, mode: r.mode, value: r.value });
+    r.trip = await planRoute({ A: r.A, B: r.B, vias: r.vias, mode: r.mode, value: r.value[r.mode] }, r.overrides);
     renderRoute(true);
   });
 }
@@ -287,11 +303,13 @@ function renderRoute(fit = false) {
   const r = state.route, out = $('#out');
   if (!out || !r.trip) return;
   const t = r.trip, o = t.opts;
-  const target = o.mode === 'km' ? `Cible : ${km(o.value)} entre deux arrêts.`
-    : o.mode === 'h' ? `Cible : ${hm(o.value)} de conduite entre deux arrêts, soit environ ${km(o.value * t.kmh)} à la vitesse moyenne de ce trajet (${Math.round(t.kmh)} km/h, voiture ancienne comprise).`
-    : `${t.stops.length} arrêt${t.stops.length > 1 ? 's' : ''} répartis sur le trajet.`;
+  const longest = t.legs.reduce((m, l) => Math.max(m, o.mode === 'h' ? l.hours : l.km), 0);
+  const target = o.mode === 'km' ? `Cible : ${km(o.value)} maximum entre deux arrêts. Étape la plus longue : ${km(longest)}.`
+    : o.mode === 'h' ? `Cible : ${hm(o.value)} de conduite maximum entre deux arrêts. Étape la plus longue : ${hm(longest)}.`
+    : `${t.stops.length - t.vias.length} arrêt${t.stops.length - t.vias.length > 1 ? 's' : ''} répartis sur le trajet${t.vias.length ? `, plus ${t.vias.length} étape${t.vias.length > 1 ? 's' : ''} imposée${t.vias.length > 1 ? 's' : ''}` : ''}.`;
+  const warn = o.mode !== 'n' && t.worst > 1.18 ? `<p class="hint warn">Une étape dépasse la cible : il n'y a pas de route ni de village qui permette de couper plus juste à cet endroit. Choisissez une autre idée d'arrêt si besoin.</p>` : '';
   out.hidden = false;
-  out.innerHTML = `<h2>${esc(r.A.me ? 'Ma position' : r.A.name)} → ${esc(r.B.me ? 'Ma position' : r.B.name)}</h2><p class="hint" style="margin:0 0 12px">${target}</p>` + tripHtml(t, { alts: true });
+  out.innerHTML = `<h2>${esc(r.A.me ? 'Ma position' : r.A.name)} → ${esc(r.B.me ? 'Ma position' : r.B.name)}</h2><p class="hint" style="margin:0 0 6px">${target}</p>${warn}` + tripHtml(t, { alts: true });
   bindTrip(out, t, { onAlt: (i, pid) => { for (const k of Object.keys(r.overrides)) if (+k > i) delete r.overrides[k]; r.overrides[i] = pid; $('#place').close(); runRoute(); } });
   mapx.showPlaces(activePlaces(), true);
   mapx.showTrip(t, { fit, onStopClick: (p, i) => openPlace(p, { from: i > 0 ? [t.A, ...t.stops][i - 1] : null }) });
@@ -300,6 +318,9 @@ function renderRoute(fit = false) {
 
 /* ---------- mode autour de moi ---------- */
 
+/** Rayon de la zone dessinée : distance choisie, ou ce qu'on parcourt en ce temps (estimation). */
+const aroundRadius = a => a.limit === 'km' ? a.maxKm : a.maxH * 70;
+
 function viewAround() {
   const a = state.around;
   $('#panel').innerHTML = `
@@ -307,21 +328,29 @@ function viewAround() {
       <h2>Autour de moi</h2>
       <div id="fp" class="fld"></div>
       <div id="labs" class="fld top"></div>
-      <div class="fld"><label class="lbl" for="maxh">Trajet maximum : <b id="maxhv"></b></label><input type="range" id="maxh" min="0.25" max="3" step="0.25"></div>
-      <div class="fld"><label class="lbl" for="maxkm">Distance maximum : <b id="maxkmv"></b></label><input type="range" id="maxkm" min="10" max="250" step="10"></div>
+      <span class="lbl">Jusqu'où ? Le dernier curseur touché compte.</span>
+      <div class="lim" id="limh"><label class="lbl" for="maxh">Trajet maximum : <b id="maxhv"></b></label><input type="range" id="maxh" min="0.25" max="3" step="0.25"></div>
+      <div class="lim" id="limkm"><label class="lbl" for="maxkm">Distance maximum : <b id="maxkmv"></b></label><input type="range" id="maxkm" min="10" max="250" step="10"></div>
       <button type="button" class="btn primary wide" id="go">Trouver des villages</button>
     </section>
     <section class="card" id="out" hidden></section>`;
-  placeField($('#fp'), { label: 'Point de départ', get: () => a.pos, set: v => { a.pos = v; } });
-  const sync = () => { $('#maxh').value = a.maxH; $('#maxhv').textContent = hm(a.maxH); $('#maxkm').value = a.maxKm; $('#maxkmv').textContent = km(a.maxKm); };
+  placeField($('#fp'), { label: 'Point de départ', get: () => a.pos, set: v => { a.pos = v; a.res = null; drawZone(true); } });
+  const sync = () => {
+    $('#maxh').value = a.maxH; $('#maxhv').textContent = hm(a.maxH);
+    $('#maxkm').value = a.maxKm; $('#maxkmv').textContent = km(a.maxKm);
+    $('#limh').classList.toggle('off', a.limit !== 'h'); $('#limkm').classList.toggle('off', a.limit !== 'km');
+  };
+  const drawZone = fit => { if (a.pos) mapx.showMe(a.pos, aroundRadius(a), { fit, keepHighlight: !!a.hi }); };
   sync();
-  $('#maxh').oninput = e => { a.maxH = +e.target.value; sync(); };
-  $('#maxkm').oninput = e => { a.maxKm = +e.target.value; sync(); };
+  $('#maxh').oninput = e => { a.maxH = +e.target.value; a.limit = 'h'; sync(); drawZone(false); };
+  $('#maxkm').oninput = e => { a.maxKm = +e.target.value; a.limit = 'km'; sync(); drawZone(false); };
+  ['#limh', '#limkm'].forEach((sel, i) => $(sel).addEventListener('pointerdown', () => { a.limit = i ? 'km' : 'h'; sync(); drawZone(false); }));
   labelChips($('#labs'), () => a.res && runAround());
   $('#go').onclick = () => runAround();
   mapx.clearTrip();
   if (a.res) renderAround(false);
-  else if (!a.pos) locate().then(p => { a.pos = p; viewAround(); }).catch(() => {});
+  else if (a.pos) drawZone(true);
+  else locate().then(p => { a.pos = p; viewAround(); }).catch(() => {});
 }
 
 function runAround() {
@@ -329,10 +358,39 @@ function runAround() {
   if (!a.pos) { toast('Choisissez un point de départ ou utilisez votre position.'); return; }
   guard(async () => {
     busy(true, 'Calcul des temps de trajet…');
-    a.res = await aroundMe(a.pos, a.maxH, a.maxKm); a.hi = null;
+    a.res = await aroundMe(a.pos, a.limit === 'h' ? a.maxH : Infinity, a.limit === 'km' ? a.maxKm : null);
+    a.res.limit = a.limit; a.res.value = a.limit === 'h' ? a.maxH : a.maxKm;
+    a.hi = null; a.slow = {};
     renderAround(true);
   });
 }
+
+/** Met un village en évidence (liste + carte) et calcule son trajet par les petites routes. */
+function pickAround(id, { scroll = false } = {}) {
+  const a = state.around, p = placeById(id);
+  if (!p) return;
+  if (a.hi === id) { openPlace(p, { from: a.pos }); return; }   // deuxième toucher : la fiche
+  a.hi = id;
+  $$('#out [data-row]').forEach(li => li.classList.toggle('hi', li.dataset.row === id));
+  const row = $(`#out [data-row="${CSS.escape(id)}"]`);
+  if (scroll && row) row.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  const open = () => openPlace(p, { from: a.pos });
+  mapx.highlight(p, a.pos, { coords: a.slow[id]?.coords, onClick: open });
+  if (!a.slow[id] && store.settings().orsKey) {
+    ors.route([a.pos, p]).then(r => {
+      a.slow[id] = r;
+      const el = $(`#out [data-slow="${CSS.escape(id)}"]`);
+      if (el) el.innerHTML = `${avoidLabel()} : <b>${hm(r.hours)}</b> · ${km(r.km)}`;
+      if (a.hi === id) mapx.highlight(p, a.pos, { coords: r.coords, onClick: open });
+    }).catch(() => {});
+  }
+}
+
+const avoidLabel = () => {
+  const av = store.settings().avoid;
+  const parts = [av.highways && 'autoroute', av.tollways && 'péage', av.ferries && 'ferry'].filter(Boolean);
+  return parts.length ? `Sans ${parts.join(' ni ')}` : 'Avec vos options';
+};
 
 function renderAround(fit) {
   const a = state.around, out = $('#out'); if (!out) return;
@@ -341,52 +399,47 @@ function renderAround(fit) {
   items.sort(sorters[a.sort]);
   out.hidden = false;
   out.innerHTML = `
-    <h2>${items.length} lieu${items.length > 1 ? 'x' : ''} à moins de ${hm(a.maxH)} et ${km(a.maxKm)}</h2>
-    ${a.res.estimated ? `<p class="hint warn">${typeof a.res.estimated === 'string' ? esc(a.res.estimated) + ' ' : ''}Distances et durées estimées${store.settings().orsKey ? '' : ' : ajoutez une clé OpenRouteService dans les réglages pour les vrais temps de route'}.</p>` : ''}
+    <h2>${items.length} lieu${items.length > 1 ? 'x' : ''} à moins de ${a.res.limit === 'h' ? hm(a.res.value) : km(a.res.value)}</h2>
+    <p class="hint" style="margin:0 0 8px">${a.res.estimated
+      ? `${typeof a.res.estimated === 'string' ? esc(a.res.estimated) + ' ' : ''}Durées et distances <b>estimées</b> (vol d'oiseau × 1,3)${store.settings().orsKey ? '' : ' : ajoutez une clé OpenRouteService dans les réglages pour les vrais temps de route'}.`
+      : 'Durées et distances <b>par la route</b>, par le trajet le plus rapide (autoroutes comprises si elles vont plus vite). Touchez un lieu : l\'app calcule aussi son trajet avec vos options d\'évitement.'}</p>
     <div class="seg" id="sort"></div>
-    <p class="hint" style="margin:0 0 6px">Touchez un lieu pour le repérer sur la carte.</p>
     <ul class="list">${items.map(x => {
-      const p = x.place, v = store.isVisited(p.id);
+      const p = x.place, v = store.isVisited(p.id), sl = a.slow?.[p.id];
       return `<li class="${v ? 'visited' : ''} ${a.hi === p.id ? 'hi' : ''}" data-row="${esc(p.id)}">
         <div class="li-main" role="button" tabindex="0" data-hi="${esc(p.id)}">
           <span class="nm">${esc(p.name)}</span>
-          <span class="meta">${esc(p.dep)}</span>
+          <span class="meta">${esc(p.dep)} · ${km(hav(a.pos, p))} à vol d'oiseau</span>
           <span class="tags">${labelTags(p.labels)}</span>
           ${controls(p.id)}
+          <span class="slow" data-slow="${esc(p.id)}">${sl ? `${avoidLabel()} : <b>${hm(sl.hours)}</b> · ${km(sl.km)}` : ''}</span>
         </div>
         <div class="li-side"><b>${hm(x.hours)}</b><span>${km(x.km)}</span>
           <button type="button" class="mini" data-fiche="${esc(p.id)}">Fiche</button>
           <a class="mini" href="${googleLinks([a.pos, p])[0]}" target="_blank" rel="noopener">Maps</a>
           <a class="mini" href="${wazeLink(p)}" target="_blank" rel="noopener">Waze</a></div></li>`;
-    }).join('') || '<li class="empty">Aucun lieu labellisé dans ce rayon. Augmentez la durée ou la distance, ou cochez d\'autres labels.</li>'}</ul>`;
+    }).join('') || '<li class="empty">Aucun lieu labellisé dans ce rayon. Allongez la durée ou la distance, ou cochez d\'autres labels.</li>'}</ul>`;
   segmented($('#sort'), [['interest', 'Intérêt'], ['km', 'Distance'], ['h', 'Durée']], a.sort, k => { a.sort = k; renderAround(false); });
-  const pick = id => {
-    a.hi = id; const p = placeById(id);
-    $$('#out [data-row]').forEach(li => li.classList.toggle('hi', li.dataset.row === id));
-    mapx.highlight(p, a.pos);
-  };
   out.onclick = e => {
     if (e.target.closest('.ctl, a')) return;
     const f = e.target.closest('[data-fiche]');
-    if (f) { const p = placeById(f.dataset.fiche); pick(p.id); openPlace(p, { from: a.pos }); return; }
-    const h = e.target.closest('[data-hi]'); if (h) pick(h.dataset.hi);
+    if (f) { const p = placeById(f.dataset.fiche); openPlace(p, { from: a.pos }); return; }
+    const h = e.target.closest('[data-hi]'); if (h) pickAround(h.dataset.hi);
   };
-  out.onkeydown = e => { const h = e.target.closest('[data-hi]'); if (h && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(h.dataset.hi); } };
+  out.onkeydown = e => { const h = e.target.closest('[data-hi]'); if (h && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pickAround(h.dataset.hi); } };
   mapx.showPlaces(items.map(x => x.place));
-  mapx.showMe(a.pos, Math.min(a.maxKm, a.maxH * 70), { fit });
-  if (a.hi) mapx.highlight(placeById(a.hi), a.pos);
+  mapx.showMe(a.pos, a.res.limit === 'km' ? a.res.value : a.res.value * 70, { fit });
+  if (a.hi) { const id = a.hi; a.hi = null; pickAround(id); }
 }
 
 /* ---------- mode boucle ---------- */
-
-const DAY_NAMES = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
 
 function viewLoop() {
   const l = state.loop;
   if (!l.home) l.home = store.settings().home;
   $('#panel').innerHTML = `
     <section class="card">
-      <h2>Boucle de plusieurs jours</h2>
+      <h2>Boucle au départ de chez soi</h2>
       <div id="fh" class="fld"></div>
       <label class="check"><input type="checkbox" id="sethome"> Enregistrer comme « chez moi »</label>
       <div id="labs" class="fld top"></div>
@@ -409,7 +462,7 @@ function viewLoop() {
       ? `<div class="fld"><label class="lbl" for="fri">Vendredi soir : heures de route</label><input type="number" id="fri" min="0.5" max="5" step="0.5" value="${l.fridayH}"></div><p class="hint" style="margin:-4px 0 12px">Petite étape le vendredi soir, samedi et dimanche normaux, retour dimanche soir.</p>`
       : `<div class="fld"><label class="lbl" for="days">Nombre de jours</label><input type="number" id="days" min="1" max="14" step="1" value="${l.days}"></div>`;
   };
-  segmented($('#kind'), [['days', 'Plusieurs jours'], ['we', 'Week-end']], l.weekend ? 'we' : 'days', k => { read(); l.weekend = k === 'we'; renderKind(); });
+  segmented($('#kind'), [['we', 'Week-end'], ['days', 'Vacances']], l.weekend ? 'we' : 'days', k => { read(); l.weekend = k === 'we'; renderKind(); });
   const syncD = () => { $('#dailyl').textContent = l.dailyMode === 'h' ? 'Heures par jour' : 'Kilomètres par jour'; $('#daily').value = l.daily[l.dailyMode]; $('#daily').step = l.dailyMode === 'h' ? '0.5' : '10'; };
   const read = () => {
     const d = parseInt($('#days')?.value, 10); if (d >= 1 && d <= 14) l.days = d;
@@ -433,11 +486,11 @@ function runLoops() {
     const perDay = l.dailyMode === 'km' ? l.daily.km : l.daily.h * sp;
     const dayKm = l.weekend ? [l.fridayH * sp, perDay, perDay] : Array(l.days).fill(perDay);
     const dayNames = l.weekend ? ['vendredi', 'samedi', 'dimanche'] : dayKm.map((_, i) => `jour ${i + 1}`);
-    let props = await proposeLoops({ home: l.home, dayKm, spacingKm: l.spacing, dayNames });
+    let props = await proposeLoops({ home: l.home, dayKm, spacingKm: l.spacing, dayNames, weekend: l.weekend });
     if (!props.length) { toast('Pas de trajet intéressant trouvé : essayez d\'autres réglages ou plus de labels.', 6000); }
     if (props.length && store.settings().orsKey) {
       busy(true, `Calcul des ${props.length} tracés…`);
-      props = await Promise.all(props.map(p => exactTrip(p).catch(() => ({ ...p, A: p.home, B: p.home }))));
+      props = await Promise.all(props.map(p => exactTrip(p).catch(e => ({ ...p, A: p.home, B: p.home, error: e.message }))));
     } else props = props.map(p => ({ ...p, A: p.home, B: p.home }));
     l.proposals = props; l.sel = -1;
     renderProposals(true);
@@ -449,18 +502,22 @@ function renderProposals(fit) {
   const l = state.loop, el = $('#props'), out = $('#out'); if (!el) return;
   el.hidden = !l.proposals.length;
   el.innerHTML = `<h2>${l.proposals.length} trajet${l.proposals.length > 1 ? 's' : ''} possible${l.proposals.length > 1 ? 's' : ''}</h2>
-    <p class="hint">Touchez un trajet, sur la liste ou sur la carte, pour voir ses étapes.</p>
+    <p class="hint">Survolez un trajet pour voir ses étapes sur la carte, touchez-le pour les détailler.</p>
     <div class="props">${l.proposals.map((p, i) => `<button type="button" class="prop" data-i="${i}" aria-pressed="${l.sel === i}" style="--c:${mapx.TRIP_COLORS[i % 4]}">
-      <b><i></i>${esc(p.title)}</b>
+      <b><i></i>${esc(p.short || p.title)}</b>
       <span>${p.legs ? '' : '≈ '}${km(p.legs ? p.km : p.estKm)} · ${p.legs ? hm(p.hours) : '≈ ' + hm(p.estKm / estSpeed())} · ${p.stops.length} arrêts</span>
       <span class="small">${p.stops.filter(s => s.night).map(s => esc(s.name)).join(' · ') || 'Sans nuit'}</span>
       ${p.free ? `<span class="small">${p.free} arrêt${p.free > 1 ? 's' : ''} libre${p.free > 1 ? 's' : ''}</span>` : ''}</button>`).join('')}</div>`;
+  const draw = (sel, fitIt) => mapx.showTrips(l.proposals, { selected: sel, fit: fitIt, onPick: i => select(i), onStopClick: p => openPlace(p), onHover: i => draw(i >= 0 ? i : l.sel, false) });
+  const overview = () => { l.sel = -1; out.hidden = true; renderProposals(false); draw(-1, true); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
   const select = i => {
-    l.sel = i; renderProposals(false);
+    l.sel = i;
+    $$('.prop', el).forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.i === i)));
     const t = l.proposals[i];
     out.hidden = false;
-    out.innerHTML = `<h2>${esc(t.title)} · ${t.days} jour${t.days > 1 ? 's' : ''}</h2>` + tripHtml(t, { alts: true });
+    out.innerHTML = `<h2>${esc(t.title)}</h2>` + tripHtml(t, { alts: true, back: true });
     bindTrip(out, t, {
+      onBack: overview,
       onAlt: (si, pid) => guard(async () => {
         const p = placeById(pid); if (!p) return;
         const s = t.stops[si];
@@ -471,11 +528,15 @@ function renderProposals(fit) {
         select(i);
       })
     });
+    draw(i, true);
+    if (matchMedia('(max-width: 899px)').matches) out.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
   el.onclick = e => { const b = e.target.closest('[data-i]'); if (b) select(+b.dataset.i); };
+  el.onmouseover = e => { const b = e.target.closest('[data-i]'); if (b && matchMedia('(hover: hover)').matches) draw(+b.dataset.i, false); };
+  el.onmouseleave = () => { if (matchMedia('(hover: hover)').matches) draw(l.sel, false); };
   if (l.sel < 0) out.hidden = true;
   mapx.showPlaces(activePlaces(), true);
-  mapx.showTrips(l.proposals, { selected: l.sel, fit: fit || l.sel >= 0, onPick: i => select(i), onStopClick: p => openPlace(p) });
+  draw(l.sel, fit || l.sel >= 0);
 }
 
 /* ---------- carnet ---------- */
@@ -583,7 +644,8 @@ async function openPlace(p, opts = {}) {
   const render = d => {
     const photos = d?.photos || [];
     $('#place-body').innerHTML = `
-      ${photos.length ? `<div class="gal" id="gal">${photos.map((ph, i) => `<figure><img src="${esc(ph.src)}" alt="${esc(ph.caption || p.name)}" loading="${i < 2 ? 'eager' : 'lazy'}">${photos.length > 1 ? `<span class="gal-n">${i + 1}/${photos.length}</span>` : ''}</figure>`).join('')}</div>`
+      ${photos.length ? `<div class="galw"><div class="gal" id="gal" tabindex="0" aria-label="Photos, faites défiler">${photos.map((ph, i) => `<figure><img src="${esc(ph.src)}" alt="${esc(ph.caption || p.name)}" loading="${i < 2 ? 'eager' : 'lazy'}"></figure>`).join('')}</div>
+        ${photos.length > 1 ? `<button type="button" class="gal-b prev" data-gal="-1" aria-label="Photo précédente">‹</button><button type="button" class="gal-b next" data-gal="1" aria-label="Photo suivante">›</button><span class="gal-n" id="galn">1 / ${photos.length}</span>` : ''}</div>`
         : `<div class="ph none">${d === undefined ? 'Chargement des photos…' : 'Pas de photo trouvée'}</div>`}
       <div class="pb">
         <h2>${esc(p.me ? 'Ma position' : p.name)}</h2>
@@ -600,6 +662,16 @@ async function openPlace(p, opts = {}) {
         </div>
       </div>`;
     $('[data-choose]', dlg)?.addEventListener('click', () => opts.choose());
+    const gal = $('#gal', dlg);
+    if (gal && photos.length > 1) {
+      const idx = () => Math.round(gal.scrollLeft / gal.clientWidth);
+      const upd = () => { const i = idx(); $('#galn', dlg).textContent = `${i + 1} / ${photos.length}`; $('.prev', dlg).hidden = i === 0; $('.next', dlg).hidden = i === photos.length - 1; };
+      const goTo = i => gal.scrollTo({ left: Math.max(0, Math.min(photos.length - 1, i)) * gal.clientWidth, behavior: 'smooth' });
+      $$('[data-gal]', dlg).forEach(b => b.addEventListener('click', () => goTo(idx() + +b.dataset.gal)));
+      gal.addEventListener('scroll', debounce(upd, 60));
+      gal.addEventListener('keydown', e => { if (e.key === 'ArrowRight') goTo(idx() + 1); if (e.key === 'ArrowLeft') goTo(idx() - 1); });
+      upd();
+    }
   };
   render(undefined);
   if (!dlg.open) dlg.showModal();
@@ -645,7 +717,7 @@ function go(view) {
 
 async function boot() {
   mapx.initMap($('#map'));
-  mapx.setPlaceClick(p => openPlace(p, { from: state.view === 'around' ? state.around.pos : null }));
+  mapx.setPlaceClick(p => { if (state.view === 'around' && state.around.res) pickAround(p.id, { scroll: true }); else openPlace(p); });
   $$('[data-view]').forEach(b => b.addEventListener('click', () => go(b.dataset.view)));
   document.addEventListener('click', onControl, true);
   document.addEventListener('change', onControl, true);

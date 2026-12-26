@@ -157,25 +157,56 @@ dialog#place::backdrop { background: rgb(10 15 20 / .5); }
 @keyframes sp { to { transform: rotate(360deg); } }
 #toast { position: fixed; z-index: 3100; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom) + 18px); max-width: min(520px, calc(100vw - 24px)); background: #0d3b24; color: #fff; padding: 12px 16px; border-radius: 12px; font-size: 14px; box-shadow: 0 8px 24px rgb(0 0 0 / .3); }
 
-/* road book imprimé */
+/* road book imprimé : A4 portrait, couleurs de l'app */
 #print { display: none; }
 @media print {
-  @page { margin: 14mm; }
-  body { overflow: visible; background: #fff; color: #000; font-size: 11pt; }
+  @page { size: A4 portrait; margin: 12mm 12mm 14mm; }
+  html, body { height: auto; overflow: visible; background: #fff; color: #1c2a21; font-size: 10.5pt; }
   #app, dialog, #busy, #toast { display: none !important; }
   #print { display: block; }
-  .rb-head { border-bottom: 2px solid #000; margin-bottom: 10pt; padding-bottom: 6pt; }
-  .rb-head h1 { font-size: 20pt; margin: 0 0 4pt; }
-  .rb-stop { display: grid; grid-template-columns: 26pt 1fr; gap: 8pt; break-inside: avoid; margin: 4pt 0; }
-  .rb-n { width: 22pt; height: 22pt; border-radius: 50%; border: 1.5pt solid #000; display: grid; place-items: center; font-weight: 800; }
-  .rb-stop h3 { font-size: 13pt; margin: 2pt 0; }
-  .rb-meta { color: #444; margin: 0 0 3pt; font-size: 10pt; }
-  .rb-stop p { margin: 2pt 0; }
-  .rb-leg { margin: 2pt 0 2pt 11pt; padding: 3pt 0 3pt 20pt; border-left: 1.5pt dashed #000; font-size: 10pt; color: #333; }
-  .rb-night { font-weight: 800; }
-  .rb-notes { color: #888; }
-  .rb-foot { margin-top: 14pt; font-size: 9pt; color: #555; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .rb-cover { display: flex; align-items: center; justify-content: space-between; gap: 10mm; background: #0d3b24; color: #fbf6ea; padding: 7mm 8mm; border-radius: 4mm; border-bottom: 1.2mm solid #b0893b; }
+  .rb-cover h1 { font-size: 21pt; line-height: 1.1; margin: 1mm 0 0; }
+  .rb-brand { margin: 0; font-size: 9pt; color: #d8c48f; font-weight: 700; }
+  .rb-car { width: 46mm; flex: none; color: #fbf6ea; }
+  .rb-figs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin: 4mm 0; }
+  .rb-figs div { background: #f4eee2; border-radius: 2.5mm; padding: 2.5mm 3mm; }
+  .rb-figs b { display: block; font-size: 13pt; color: #0f4d2f; }
+  .rb-figs span { font-size: 8.5pt; color: #665f50; }
+  .rb-map { display: block; width: 100%; height: auto; border-radius: 3mm; border: 0.4mm solid #d6cbb4; }
+  .rb-h2 { font-size: 15pt; color: #0f4d2f; margin: 6mm 0 2mm; border-bottom: 0.6mm solid #b0893b; padding-bottom: 1.5mm; break-before: page; }
+  .rb-stop { display: grid; grid-template-columns: 9mm 1fr 42mm; gap: 4mm; align-items: start; break-inside: avoid; padding: 2.5mm 0; }
+  .rb-stop.rb-end { grid-template-columns: 9mm 1fr; }
+  .rb-n { width: 8mm; height: 8mm; border-radius: 50%; display: grid; place-items: center; color: #fbf6ea; font-weight: 800; font-size: 10pt; background: #0f4d2f; border: 0.6mm solid #fbf6ea; box-shadow: 0 0 0 0.3mm #0f4d2f; }
+  .rb-kicker { margin: 0; font-size: 8.5pt; color: #b0893b; font-weight: 700; text-transform: none; }
+  .rb-stop h3 { font-size: 13pt; margin: 0.5mm 0; }
+  .rb-meta { color: #665f50; margin: 0 0 1mm; font-size: 9pt; }
+  .rb-tags { display: flex; flex-wrap: wrap; gap: 1.5mm; margin: 1mm 0; }
+  .rb-tag { font-size: 7.5pt; font-weight: 700; color: #fff; background: var(--c); border-radius: 10mm; padding: 0.4mm 2.2mm; }
+  .rb-desc { margin: 1mm 0; font-size: 9.5pt; line-height: 1.4; }
+  .rb-check { margin: 1.5mm 0 0; color: #665f50; font-size: 9pt; }
+  .rb-img { width: 42mm; height: 30mm; object-fit: cover; border-radius: 2mm; }
+  .rb-leg { margin: 0 0 0 4mm; padding: 1.5mm 0 1.5mm 7mm; border-left: 0.6mm dashed #0f4d2f; font-size: 9pt; color: #3d4a40; font-weight: 600; }
+  .rb-night { margin: 2mm 0; padding: 2mm 3mm; background: #f6e9ec; color: #8c1f2b; border-radius: 2mm; font-weight: 800; font-size: 9.5pt; break-inside: avoid; }
+  .rb-foot { margin-top: 6mm; font-size: 8pt; color: #665f50; border-top: 0.3mm solid #d6cbb4; padding-top: 2mm; }
 }
+
+/* nouveautés */
+.lim { padding: 6px 10px; margin: 0 0 8px; border-radius: 12px; border: 1.5px solid var(--accent); background: var(--card); transition: opacity .15s; }
+.lim.off { opacity: .5; border-color: var(--line); }
+.slow { display: block; font-size: 13px; color: var(--accent); margin-top: 2px; }
+.slow:empty { display: none; }
+.tag.forced { background: var(--brass); color: #1c2a21; }
+.pin-forced { background: #b0893b !important; color: #1c2a21 !important; }
+.back { margin: -6px 0 8px; }
+.via { display: grid; gap: 2px; }
+.via .rm { justify-self: start; min-height: 34px; font-size: 13px; }
+.galw { position: relative; }
+.gal-b { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgb(251 246 234 / .9); color: #0d3b24; font-size: 28px; line-height: 1; display: grid; place-items: center; box-shadow: 0 2px 8px rgb(0 0 0 / .3); }
+.gal-b.prev { left: 10px; } .gal-b.next { right: 10px; }
+.gal-b[hidden] { display: none; }
+.galw .gal-n { position: absolute; right: 10px; bottom: 10px; }
+.leaflet-tooltip.hi-tip { cursor: pointer; }
 
 /* Leaflet en mode sombre : on garde la carte claire, on adoucit les contrôles */
 .leaflet-container { font: inherit; }
@@ -194,7 +225,8 @@ dialog#place::backdrop { background: rgb(10 15 20 / .5); }
 .hi-tip { font-weight: 700; }
 
 /* galerie de photos de la fiche */
-.gal { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 4px; background: #111; }
+.gal { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 0; background: #111; }
 .gal figure { margin: 0; flex: 0 0 100%; scroll-snap-align: center; position: relative; }
+.gal { scrollbar-width: none; }
 .gal img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .gal-n { position: absolute; right: 10px; bottom: 10px; background: rgb(0 0 0 / .6); color: #fff; font-size: 12px; padding: 2px 8px; border-radius: 999px; }

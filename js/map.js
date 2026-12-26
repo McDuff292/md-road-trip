@@ -72,11 +72,12 @@ function smooth(pts) {
   return out;
 }
 
-function drawTrip(trip, { color = GREEN, weight = 5, opacity = 0.9, markers = true, onStopClick, onLineClick } = {}) {
+function drawTrip(trip, { color = GREEN, weight = 5, opacity = 0.9, markers = true, onStopClick, onLineClick, onHover } = {}) {
   const line = tripLine(trip);
   L.polyline(line, { color: '#fffaf0', weight: weight + 3, opacity: opacity * 0.9 }).addTo(routeLayer);
   const pl = L.polyline(line, { color, weight, opacity, dashArray: trip.coords?.length ? null : '2 9', lineCap: 'round' }).addTo(routeLayer);
   if (onLineClick) pl.on('click', onLineClick);
+  if (onHover) { pl.on('mouseover', () => onHover(true)); pl.on('mouseout', () => onHover(false)); }
   if (!markers) return line;
   const pts = [trip.A, ...trip.stops, trip.B];
   const same = trip.A.lat === trip.B.lat && trip.A.lon === trip.B.lon;
@@ -101,16 +102,16 @@ export function showTrip(trip, { fit = true, onStopClick, color } = {}) {
 }
 
 /** Plusieurs propositions à la fois, une couleur chacune ; celle choisie passe au premier plan. */
-export function showTrips(trips, { selected = -1, fit = true, onPick, onStopClick } = {}) {
+export function showTrips(trips, { selected = -1, fit = true, onPick, onStopClick, onHover } = {}) {
   routeLayer.clearLayers(); hiLayer.clearLayers();
   const bounds = [];
-  trips.forEach((t, i) => { if (i !== selected) bounds.push(...drawTrip(t, { color: TRIP_COLORS[i % 4], weight: selected < 0 ? 4 : 3, opacity: selected < 0 ? 0.85 : 0.35, markers: false, onLineClick: () => onPick?.(i) })); });
+  trips.forEach((t, i) => { if (i !== selected) bounds.push(...drawTrip(t, { color: TRIP_COLORS[i % 4], weight: selected < 0 ? 4 : 3, opacity: selected < 0 ? 0.85 : 0.35, markers: false, onLineClick: () => onPick?.(i), onHover: h => onHover?.(h ? i : -1) })); });
   if (selected >= 0) bounds.push(...drawTrip(trips[selected], { color: TRIP_COLORS[selected % 4], weight: 5, onStopClick }));
   if (fit && bounds.length) map.fitBounds(L.latLngBounds(bounds), { padding: [24, 24] });
 }
 
-export function showMe(pos, radiusKm, { fit = true } = {}) {
-  meLayer.clearLayers(); hiLayer.clearLayers();
+export function showMe(pos, radiusKm, { fit = true, keepHighlight = false } = {}) {
+  meLayer.clearLayers(); if (!keepHighlight) hiLayer.clearLayers();
   if (!pos) return;
   L.circleMarker([pos.lat, pos.lon], { radius: 8, color: '#fffaf0', weight: 3, fillColor: GREEN, fillOpacity: 1 }).addTo(meLayer).bindTooltip(pos.me ? 'Ma position' : pos.name);
   if (radiusKm) {
@@ -119,12 +120,21 @@ export function showMe(pos, radiusKm, { fit = true } = {}) {
   } else if (fit) map.setView([pos.lat, pos.lon], 9);
 }
 
-/** Met un lieu en évidence sans bouger la carte, avec un trait depuis le point de départ. */
-export function highlight(p, from) {
+/**
+ * Met un lieu en évidence sans bouger la carte : trait depuis le départ (ou vrai tracé s'il est fourni).
+ * onClick : appelé quand on touche le lieu mis en évidence (ouvre la fiche).
+ */
+export function highlight(p, from, { coords, onClick } = {}) {
   hiLayer.clearLayers();
   if (!p) return;
-  if (from) L.polyline([[from.lat, from.lon], [p.lat, p.lon]], { color: GREEN, weight: 2.5, dashArray: '6 6', opacity: 0.9 }).addTo(hiLayer);
-  L.circleMarker([p.lat, p.lon], { radius: 13, color: GREEN, weight: 3, fillColor: '#f2b632', fillOpacity: 0.9 }).addTo(hiLayer).bindTooltip(p.name, { permanent: true, direction: 'top', offset: [0, -12], className: 'hi-tip' });
+  if (coords?.length) {
+    const line = coords.map(([lon, lat]) => [lat, lon]);
+    L.polyline(line, { color: '#fffaf0', weight: 7, opacity: 0.9 }).addTo(hiLayer);
+    L.polyline(line, { color: GREEN, weight: 4, opacity: 0.95 }).addTo(hiLayer);
+  } else if (from) L.polyline([[from.lat, from.lon], [p.lat, p.lon]], { color: GREEN, weight: 2.5, dashArray: '6 6', opacity: 0.9 }).addTo(hiLayer);
+  const m = L.circleMarker([p.lat, p.lon], { radius: 13, color: GREEN, weight: 3, fillColor: '#f2b632', fillOpacity: 0.9 }).addTo(hiLayer)
+    .bindTooltip(p.name + (onClick ? ' ›' : ''), { permanent: true, direction: 'top', offset: [0, -12], className: 'hi-tip', interactive: !!onClick });
+  if (onClick) { m.on('click', onClick); m.getTooltip().on('click', onClick); }
   if (!map.getBounds().contains([p.lat, p.lon])) map.panTo([p.lat, p.lon]);
 }
 
