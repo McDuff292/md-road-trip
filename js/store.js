@@ -1,0 +1,77 @@
+// Données de l'utilisateur, gardées dans ce navigateur (localStorage).
+// Tout passe par ce module : le jour où l'app aura un compte en ligne, seul ce fichier changera.
+
+const KEY = 'md-road-trip-v1';
+
+const DEFAULTS = {
+  settings: {
+    orsKey: '',
+    labels: { pbv: true, pcc: true, pbd: true, gsf: true, 'gsf-projet': true },
+    avoid: { highways: true, tollways: false, ferries: false },
+    slowFactor: 1.1,      // vieille voiture : durées ORS × 1,1
+    detourKm: 20,         // écart max. entre la route et un arrêt
+    home: null            // { name, lat, lon }
+  },
+  trips: [],              // itinéraires enregistrés
+  visited: {},            // id du lieu -> date ISO de visite
+  ratings: {},            // id du lieu -> note 1..5
+  lastRoute: null         // dernier formulaire d'itinéraire
+};
+
+let data = load();
+
+function load() {
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (!s) return structuredClone(DEFAULTS);
+    return {
+      ...structuredClone(DEFAULTS), ...s,
+      settings: { ...DEFAULTS.settings, ...s.settings,
+        labels: { ...DEFAULTS.settings.labels, ...(s.settings?.labels || {}) },
+        avoid: { ...DEFAULTS.settings.avoid, ...(s.settings?.avoid || {}) } }
+    };
+  } catch { return structuredClone(DEFAULTS); }
+}
+
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(data)); } catch { /* stockage plein ou refusé */ }
+  listeners.forEach(fn => fn());
+}
+
+const listeners = new Set();
+export const onChange = fn => listeners.add(fn);
+
+export const settings = () => data.settings;
+export function setSettings(patch) { data.settings = { ...data.settings, ...patch }; save(); }
+
+export const isVisited = id => !!data.visited[id];
+export const visitedAt = id => data.visited[id] || null;
+export function setVisited(id, on = true) { if (on) data.visited[id] = new Date().toISOString(); else delete data.visited[id]; save(); }
+export const visitedIds = () => Object.keys(data.visited);
+
+export const rating = id => data.ratings[id] || 0;
+export function setRating(id, n) { if (n) data.ratings[id] = n; else delete data.ratings[id]; save(); }
+
+export const trips = () => data.trips;
+export function saveTrip(trip) {
+  const t = { ...trip, id: trip.id || crypto.randomUUID(), savedAt: new Date().toISOString() };
+  data.trips = [t, ...data.trips.filter(x => x.id !== t.id)];
+  save(); return t;
+}
+export function deleteTrip(id) { data.trips = data.trips.filter(t => t.id !== id); save(); }
+export function markTripDone(id) {
+  const t = data.trips.find(x => x.id === id); if (!t) return;
+  t.doneAt = new Date().toISOString();
+  (t.stops || []).forEach(s => { if (s.placeId) data.visited[s.placeId] = t.doneAt; });
+  save();
+}
+
+export const lastRoute = () => data.lastRoute;
+export function setLastRoute(r) { data.lastRoute = r; save(); }
+
+export function exportAll() { return JSON.stringify(data, null, 2); }
+export function importAll(text) {
+  const s = JSON.parse(text);
+  if (!s || typeof s !== 'object' || !s.settings) throw new Error('Fichier non reconnu');
+  localStorage.setItem(KEY, JSON.stringify(s)); data = load(); save();
+}

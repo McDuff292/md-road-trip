@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MD Road Trip</title>
+<meta name="description" content="Road trips par les petites routes, avec des pauses dans les plus beaux villages de France.">
+<meta name="theme-color" content="#14202b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MD Road Trip">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app">
+  <header class="bar">
+    <a class="brand" href="#route"><img src="icons/icon-192.png" alt="" width="28" height="28">MD Road Trip</a>
+    <nav class="tabs" aria-label="Modes">
+      <button type="button" data-view="route">Itinéraire</button>
+      <button type="button" data-view="around">Autour de moi</button>
+      <button type="button" data-view="loop">Boucle</button>
+      <button type="button" data-view="book">Carnet</button>
+    </nav>
+    <button type="button" class="gear" data-view="settings" aria-label="Réglages">⚙</button>
+  </header>
+  <div class="body">
+    <div id="map" aria-label="Carte"></div>
+    <main id="panel" tabindex="-1"></main>
+  </div>
+</div>
+
+<dialog id="place" aria-labelledby="place-title">
+  <button type="button" class="close" data-close aria-label="Fermer">✕</button>
+  <div id="place-body"></div>
+</dialog>
+
+<div id="busy" hidden><div class="spin" aria-hidden="true"></div><span id="busy-msg" role="status"></span></div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<div id="print" aria-hidden="true"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+// Appels à OpenRouteService (itinéraires, matrice de temps, recherche d'adresses).
+// Doc : https://giscience.github.io/openrouteservice/api-reference/
+import * as store from './store.js';
+
+const BASE = 'https://api.openrouteservice.org';
+
+export class OrsError extends Error {}
+
+function key() {
+  const k = store.settings().orsKey?.trim();
+  if (!k) throw new OrsError('Ajoutez votre clé OpenRouteService dans les réglages pour calculer de vrais itinéraires.');
+  return k;
+}
+
+async function call(path, body, method = 'POST') {
+  let res;
+  try {
+    res = await fetch(BASE + path, {
+      method,
+      headers: { 'Authorization': key(), 'Content-Type': 'application/json', 'Accept': 'application/json, application/geo+json' },
+      body: body ? JSON.stringify(body) : undefined
+    });
+  } catch (e) {
+    if (e instanceof OrsError) throw e;
+    throw new OrsError('Pas de connexion avec OpenRouteService. Vérifiez votre réseau.');
+  }
+  if (res.ok) return res.json();
+  let msg = '';
+  try { const j = await res.json(); msg = j?.error?.message || j?.error || ''; } catch {}
+  if (res.status === 401 || res.status === 403) throw new OrsError('Clé OpenRouteService refusée. Vérifiez-la dans les réglages.');
+  if (res.status === 429) throw new OrsError('Quota OpenRouteService atteint (40 calculs par minute, 2 000 par jour). Réessayez dans un moment.');
+  if (res.status === 404 || /routable point/i.test(msg)) throw new OrsError("Un des points est trop loin d'une route. Choisissez un lieu un peu différent.");
+  throw new OrsError(`OpenRouteService a renvoyé une erreur (${res.status}) ${msg ? ': ' + msg : ''}`);
+}
+
+function avoidList() {
+  const a = store.settings().avoid;
+  return Object.entries({ highways: a.highways, tollways: a.tollways, ferries: a.ferries }).filter(([, v]) => v).map(([k]) => k);
+}
+
+/**
+ * Itinéraire voiture passant par `points` ({lat, lon}), dans l'ordre.
+ * Renvoie { coords: [[lon,lat]...], km, hours, legs: [{km, hours}] }, durées corrigées pour une vieille voiture.
+ */
+export async function route(points) {
+  if (points.length > 50) throw new OrsError('OpenRouteService accepte 50 points au maximum par itinéraire.');
+  const avoid = avoidList();
+  const body = {
+    coordinates: points.map(p => [+p.lon.toFixed(5), +p.lat.toFixed(5)]),
+    instructions: false,
+    radiuses: points.map(() => 5000),
+    ...(avoid.length ? { options: { avoid_features: avoid } } : {})
+  };
+  const j = await call('/v2/directions/driving-car/geojson', body);
+  const f = j.features?.[0];
+  if (!f) throw new OrsError('Aucun itinéraire trouvé.');
+  const slow = store.settings().slowFactor || 1;
+  const segs = f.properties.segments || [];
+  return {
+    coords: f.geometry.coordinates,
+    km: f.properties.summary.distance / 1000,
+    hours: f.properties.summary.duration / 3600 * slow,
+    legs: segs.map(s => ({ km: s.distance / 1000, hours: s.duration / 3600 * slow }))
+  };
+}
+
+/** Durées et distances depuis `from` vers chaque point de `to` (max. 3 499). */
+export async function matrix(from, to) {
+  const locs = [from, ...to].map(p => [+p.lon.toFixed(5), +p.lat.toFixed(5)]);
+  const j = await call('/v2/matrix/driving-car', {
+    locations: locs, sources: [0], destinations: to.map((_, i) => i + 1), metrics: ['distance', 'duration']
+  });
+  const slow = store.settings().slowFactor || 1;
+  return to.map((_, i) => ({
+    km: j.distances?.[0]?.[i] != null ? j.distances[0][i] / 1000 : null,
+    hours: j.durations?.[0]?.[i] != null ? j.durations[0][i] / 3600 * slow : null
+  }));
+}
+
+/** Suggestions d'adresses et de lieux en France. */
+export async function geocode(text, focus) {
+  const p = new URLSearchParams({ api_key: key(), text, 'boundary.country': 'FR', size: '6', lang: 'fr' });
+  if (focus) { p.set('focus.point.lat', focus.lat); p.set('focus.point.lon', focus.lon); }
+  let res;
+  try { res = await fetch(`${BASE}/geocode/autocomplete?${p}`); } catch { throw new OrsError('Recherche impossible sans réseau.'); }
+  if (!res.ok) throw new OrsError('Recherche d\'adresse refusée par OpenRouteService.');
+  const j = await res.json();
+  return (j.features || []).map(f => ({
+    name: f.properties.name,
+    detail: [f.properties.locality !== f.properties.name ? f.properties.locality : '', f.properties.region].filter(Boolean).join(', '),
+    lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1]
+  }));
+}

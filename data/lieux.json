@@ -1,0 +1,5844 @@
+[
+{
+"id": "perouges--ain",
+"name": "Pérouges",
+"dep": "Ain",
+"lon": 5.172,
+"lat": 45.884,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "charroux--allier",
+"name": "Charroux",
+"dep": "Allier",
+"lon": 3.165,
+"lat": 46.179,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "balazuc--ardeche",
+"name": "Balazuc",
+"dep": "Ardèche",
+"lon": 4.373,
+"lat": 44.506,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "vogue--ardeche",
+"name": "Vogüé",
+"dep": "Ardèche",
+"lon": 4.413,
+"lat": 44.557,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "salers--cantal",
+"name": "Salers",
+"dep": "Cantal",
+"lon": 2.494,
+"lat": 45.144,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "marcoles--cantal",
+"name": "Marcolès",
+"dep": "Cantal",
+"lon": 2.362,
+"lat": 44.779,
+"labels": [
+"pbv",
+"pcc"
+]
+},
+{
+"id": "tournemire--cantal",
+"name": "Tournemire",
+"dep": "Cantal",
+"lon": 2.494,
+"lat": 45.057,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "chatillon-en-diois--drome",
+"name": "Châtillon-en-Diois",
+"dep": "Drôme",
+"lon": 5.487,
+"lat": 44.701,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "la-garde-adhemar--drome",
+"name": "La Garde-Adhémar",
+"dep": "Drôme",
+"lon": 4.749,
+"lat": 44.391,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "grignan--drome",
+"name": "Grignan",
+"dep": "Drôme",
+"lon": 4.906,
+"lat": 44.44,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "mirmande--drome",
+"name": "Mirmande",
+"dep": "Drôme",
+"lon": 4.839,
+"lat": 44.686,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "montbrun-les-bains--drome",
+"name": "Montbrun-les-Bains",
+"dep": "Drôme",
+"lon": 5.429,
+"lat": 44.189,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "le-poet-laval--drome",
+"name": "Le Poët-Laval",
+"dep": "Drôme",
+"lon": 4.996,
+"lat": 44.529,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "arlempdes--haute-loire",
+"name": "Arlempdes",
+"dep": "Haute-Loire",
+"lon": 3.905,
+"lat": 44.869,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "blesle--haute-loire",
+"name": "Blesle",
+"dep": "Haute-Loire",
+"lon": 3.178,
+"lat": 45.314,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "lavaudieu--haute-loire",
+"name": "Lavaudieu",
+"dep": "Haute-Loire",
+"lon": 3.454,
+"lat": 45.265,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "lavoute-chilhac--haute-loire",
+"name": "Lavoûte-Chilhac",
+"dep": "Haute-Loire",
+"lon": 3.419,
+"lat": 45.158,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "polignac--haute-loire",
+"name": "Polignac",
+"dep": "Haute-Loire",
+"lon": 3.868,
+"lat": 45.076,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "pradelles--haute-loire",
+"name": "Pradelles",
+"dep": "Haute-Loire",
+"lon": 3.87,
+"lat": 44.762,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "yvoire--haute-savoie",
+"name": "Yvoire",
+"dep": "Haute-Savoie",
+"lon": 6.328,
+"lat": 46.363,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "saint-antoine-l-abbaye--isere",
+"name": "Saint-Antoine-l'Abbaye",
+"dep": "Isère",
+"lon": 5.214,
+"lat": 45.188,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "sainte-croix-en-jarez--loire",
+"name": "Sainte-Croix-en-Jarez",
+"dep": "Loire",
+"lon": 4.634,
+"lat": 45.478,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "montpeyroux--puy-de-dome",
+"name": "Montpeyroux",
+"dep": "Puy-de-Dôme",
+"lon": 3.207,
+"lat": 45.627,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "usson--puy-de-dome",
+"name": "Usson",
+"dep": "Puy-de-Dôme",
+"lon": 3.343,
+"lat": 45.524,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "oingt--rhone",
+"name": "Oingt",
+"dep": "Rhône",
+"lon": 4.583,
+"lat": 45.948,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "bonneval-sur-arc--savoie",
+"name": "Bonneval-sur-Arc",
+"dep": "Savoie",
+"lon": 7.094,
+"lat": 45.38,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "chateauneuf--cote-d-or",
+"name": "Châteauneuf",
+"dep": "Côte-d'Or",
+"lon": 4.65,
+"lat": 47.22,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "flavigny-sur-ozerain--cote-d-or",
+"name": "Flavigny-sur-Ozerain",
+"dep": "Côte-d'Or",
+"lon": 4.524,
+"lat": 47.508,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "lods--doubs",
+"name": "Lods",
+"dep": "Doubs",
+"lon": 6.254,
+"lat": 47.048,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "pesmes--haute-saone",
+"name": "Pesmes",
+"dep": "Haute-Saône",
+"lon": 5.576,
+"lat": 47.292,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "baume-les-messieurs--jura",
+"name": "Baume-les-Messieurs",
+"dep": "Jura",
+"lon": 5.647,
+"lat": 46.705,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "chateau-chalon--jura",
+"name": "Château-Chalon",
+"dep": "Jura",
+"lon": 5.646,
+"lat": 46.763,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "semur-en-brionnais--saone-et-loire",
+"name": "Semur-en-Brionnais",
+"dep": "Saône-et-Loire",
+"lon": 4.083,
+"lat": 46.278,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "noyers--yonne",
+"name": "Noyers",
+"dep": "Yonne",
+"lon": 3.972,
+"lat": 47.701,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "vezelay--yonne",
+"name": "Vézelay",
+"dep": "Yonne",
+"lon": 3.713,
+"lat": 47.453,
+"labels": [
+"pbv",
+"gsf-projet"
+]
+},
+{
+"id": "moncontour--cotes-d-armor",
+"name": "Moncontour",
+"dep": "Côtes-d'Armor",
+"lon": -2.633,
+"lat": 48.359,
+"labels": [
+"pbv",
+"pcc"
+]
+},
+{
+"id": "locronan--finistere",
+"name": "Locronan",
+"dep": "Finistère",
+"lon": -4.213,
+"lat": 48.098,
+"labels": [
+"pbv",
+"pcc"
+]
+},
+{
+"id": "saint-suliac--ille-et-vilaine",
+"name": "Saint-Suliac",
+"dep": "Ille-et-Vilaine",
+"lon": -1.963,
+"lat": 48.572,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "rochefort-en-terre--morbihan",
+"name": "Rochefort-en-Terre",
+"dep": "Morbihan",
+"lon": -2.34,
+"lat": 47.7,
+"labels": [
+"pbv",
+"pcc"
+]
+},
+{
+"id": "la-roche-guyon--val-d-oise",
+"name": "La Roche-Guyon",
+"dep": "Val-d'Oise",
+"lon": 1.636,
+"lat": 49.087,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "apremont-sur-allier--cher",
+"name": "Apremont-sur-Allier",
+"dep": "Cher",
+"lon": 3.019,
+"lat": 46.909,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "sancerre--cher",
+"name": "Sancerre",
+"dep": "Cher",
+"lon": 2.821,
+"lat": 47.326,
+"labels": [
+"pbv",
+"pcc"
+]
+},
+{
+"id": "gargilesse-dampierre--indre",
+"name": "Gargilesse-Dampierre",
+"dep": "Indre",
+"lon": 1.623,
+"lat": 46.504,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "saint-benoit-du-sault--indre",
+"name": "Saint-Benoît-du-Sault",
+"dep": "Indre",
+"lon": 1.398,
+"lat": 46.448,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "candes-saint-martin--indre-et-loire",
+"name": "Candes-Saint-Martin",
+"dep": "Indre-et-Loire",
+"lon": 0.081,
+"lat": 47.203,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "crissay-sur-manse--indre-et-loire",
+"name": "Crissay-sur-Manse",
+"dep": "Indre-et-Loire",
+"lon": 0.499,
+"lat": 47.17,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "montresor--indre-et-loire",
+"name": "Montrésor",
+"dep": "Indre-et-Loire",
+"lon": 1.201,
+"lat": 47.153,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "lavardin--loir-et-cher",
+"name": "Lavardin",
+"dep": "Loir-et-Cher",
+"lon": 0.888,
+"lat": 47.735,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "yevre-le-chatel--loiret",
+"name": "Yèvre-le-Châtel",
+"dep": "Loiret",
+"lon": 2.34,
+"lat": 48.16,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "piana--corse-du-sud",
+"name": "Piana",
+"dep": "Corse-du-Sud",
+"lon": 8.63,
+"lat": 42.224,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "sant-antonino--haute-corse",
+"name": "Sant'Antonino",
+"dep": "Haute-Corse",
+"lon": 8.91,
+"lat": 42.584,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "hierges--ardennes",
+"name": "Hierges",
+"dep": "Ardennes",
+"lon": 4.732,
+"lat": 50.097,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "hunspach--bas-rhin",
+"name": "Hunspach",
+"dep": "Bas-Rhin",
+"lon": 7.928,
+"lat": 48.959,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "mittelbergheim--bas-rhin",
+"name": "Mittelbergheim",
+"dep": "Bas-Rhin",
+"lon": 7.446,
+"lat": 48.392,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "bergheim--haut-rhin",
+"name": "Bergheim",
+"dep": "Haut-Rhin",
+"lon": 7.353,
+"lat": 48.217,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "eguisheim--haut-rhin",
+"name": "Eguisheim",
+"dep": "Haut-Rhin",
+"lon": 7.296,
+"lat": 48.037,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "hunawihr--haut-rhin",
+"name": "Hunawihr",
+"dep": "Haut-Rhin",
+"lon": 7.298,
+"lat": 48.182,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "riquewihr--haut-rhin",
+"name": "Riquewihr",
+"dep": "Haut-Rhin",
+"lon": 7.278,
+"lat": 48.178,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "rodemack--moselle",
+"name": "Rodemack",
+"dep": "Moselle",
+"lon": 6.243,
+"lat": 49.465,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "saint-quirin--moselle",
+"name": "Saint-Quirin",
+"dep": "Moselle",
+"lon": 7.108,
+"lat": 48.59,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "parfondeval--aisne",
+"name": "Parfondeval",
+"dep": "Aisne",
+"lon": 4.163,
+"lat": 49.745,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "gerberoy--oise",
+"name": "Gerberoy",
+"dep": "Oise",
+"lon": 1.837,
+"lat": 49.54,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "beuvron-en-auge--calvados",
+"name": "Beuvron-en-Auge",
+"dep": "Calvados",
+"lon": -0.036,
+"lat": 49.198,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "blangy-le-chateau--calvados",
+"name": "Blangy-le-Château",
+"dep": "Calvados",
+"lon": 0.286,
+"lat": 49.248,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "le-bec-hellouin--eure",
+"name": "Le Bec-Hellouin",
+"dep": "Eure",
+"lon": 0.726,
+"lat": 49.222,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "lyons-la-foret--eure",
+"name": "Lyons-la-Forêt",
+"dep": "Eure",
+"lon": 1.478,
+"lat": 49.393,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "barfleur--manche",
+"name": "Barfleur",
+"dep": "Manche",
+"lon": -1.263,
+"lat": 49.67,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "saint-ceneri-le-gerei--orne",
+"name": "Saint-Céneri-le-Gérei",
+"dep": "Orne",
+"lon": -0.038,
+"lat": 48.39,
+"labels": [
+"pbv",
+"pcc"
+]
+},
+{
+"id": "veules-les-roses--seine-maritime",
+"name": "Veules-les-Roses",
+"dep": "Seine-Maritime",
+"lon": 0.785,
+"lat": 49.862,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "aubeterre-sur-dronne--charente",
+"name": "Aubeterre-sur-Dronne",
+"dep": "Charente",
+"lon": 0.169,
+"lat": 45.262,
+"labels": [
+"pbv",
+"pcc"
+]
+},
+{
+"id": "ars-en-re--charente-maritime",
+"name": "Ars-en-Ré",
+"dep": "Charente-Maritime",
+"lon": -1.51,
+"lat": 46.215,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "brouage--charente-maritime",
+"name": "Brouage",
+"dep": "Charente-Maritime",
+"lon": -1.066,
+"lat": 45.862,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "la-flotte--charente-maritime",
+"name": "La Flotte",
+"dep": "Charente-Maritime",
+"lon": -1.318,
+"lat": 46.181,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "mornac-sur-seudre--charente-maritime",
+"name": "Mornac-sur-Seudre",
+"dep": "Charente-Maritime",
+"lon": -1.018,
+"lat": 45.705,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "talmont-sur-gironde--charente-maritime",
+"name": "Talmont-sur-Gironde",
+"dep": "Charente-Maritime",
+"lon": -0.903,
+"lat": 45.542,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "chambon-sur-voueize--creuse",
+"name": "Chambon-sur-Voueize",
+"dep": "Creuse",
+"lon": 2.42,
+"lat": 46.188,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "beaulieu-sur-dordogne--correze",
+"name": "Beaulieu-sur-Dordogne",
+"dep": "Corrèze",
+"lon": 1.825,
+"lat": 44.983,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "collonges-la-rouge--correze",
+"name": "Collonges-la-Rouge",
+"dep": "Corrèze",
+"lon": 1.652,
+"lat": 45.065,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "curemonte--correze",
+"name": "Curemonte",
+"dep": "Corrèze",
+"lon": 1.754,
+"lat": 45.003,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "saint-robert--correze",
+"name": "Saint-Robert",
+"dep": "Corrèze",
+"lon": 1.296,
+"lat": 45.252,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "segur-le-chateau--correze",
+"name": "Ségur-le-Château",
+"dep": "Corrèze",
+"lon": 1.307,
+"lat": 45.429,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "turenne--correze",
+"name": "Turenne",
+"dep": "Corrèze",
+"lon": 1.577,
+"lat": 45.069,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "belves--dordogne",
+"name": "Belvès",
+"dep": "Dordogne",
+"lon": 0.998,
+"lat": 44.749,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "beynac-et-cazenac--dordogne",
+"name": "Beynac-et-Cazenac",
+"dep": "Dordogne",
+"lon": 1.127,
+"lat": 44.853,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "castelnaud-la-chapelle--dordogne",
+"name": "Castelnaud-la-Chapelle",
+"dep": "Dordogne",
+"lon": 1.131,
+"lat": 44.802,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "domme--dordogne",
+"name": "Domme",
+"dep": "Dordogne",
+"lon": 1.241,
+"lat": 44.811,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "limeuil--dordogne",
+"name": "Limeuil",
+"dep": "Dordogne",
+"lon": 0.893,
+"lat": 44.89,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "monpazier--dordogne",
+"name": "Monpazier",
+"dep": "Dordogne",
+"lon": 0.894,
+"lat": 44.683,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "la-roque-gageac--dordogne",
+"name": "La Roque-Gageac",
+"dep": "Dordogne",
+"lon": 1.198,
+"lat": 44.815,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "saint-amand-de-coly--dordogne",
+"name": "Saint-Amand-de-Coly",
+"dep": "Dordogne",
+"lon": 1.25,
+"lat": 45.06,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "saint-jean-de-cole--dordogne",
+"name": "Saint-Jean-de-Côle",
+"dep": "Dordogne",
+"lon": 0.838,
+"lat": 45.41,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "saint-leon-sur-vezere--dordogne",
+"name": "Saint-Léon-sur-Vézère",
+"dep": "Dordogne",
+"lon": 1.078,
+"lat": 45.02,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "mortemart--haute-vienne",
+"name": "Mortemart",
+"dep": "Haute-Vienne",
+"lon": 0.952,
+"lat": 46.049,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "monflanquin--lot-et-garonne",
+"name": "Monflanquin",
+"dep": "Lot-et-Garonne",
+"lon": 0.762,
+"lat": 44.519,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "pujols-le-haut--lot-et-garonne",
+"name": "Pujols-le-Haut",
+"dep": "Lot-et-Garonne",
+"lon": 0.69,
+"lat": 44.39,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "penne-d-agenais--lot-et-garonne",
+"name": "Penne-d'Agenais",
+"dep": "Lot-et-Garonne",
+"lon": 0.839,
+"lat": 44.377,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "tournon-d-agenais--lot-et-garonne",
+"name": "Tournon-d'Agenais",
+"dep": "Lot-et-Garonne",
+"lon": 0.995,
+"lat": 44.392,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "villereal--lot-et-garonne",
+"name": "Villeréal",
+"dep": "Lot-et-Garonne",
+"lon": 0.751,
+"lat": 44.63,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "ainhoa--pyrenees-atlantiques",
+"name": "Ainhoa",
+"dep": "Pyrénées-Atlantiques",
+"lon": -1.485,
+"lat": 43.296,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "la-bastide-clairence--pyrenees-atlantiques",
+"name": "La Bastide-Clairence",
+"dep": "Pyrénées-Atlantiques",
+"lon": -1.228,
+"lat": 43.418,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "navarrenx--pyrenees-atlantiques",
+"name": "Navarrenx",
+"dep": "Pyrénées-Atlantiques",
+"lon": -0.739,
+"lat": 43.327,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "saint-jean-pied-de-port--pyrenees-atlantiques",
+"name": "Saint-Jean-Pied-de-Port",
+"dep": "Pyrénées-Atlantiques",
+"lon": -1.235,
+"lat": 43.158,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "sare--pyrenees-atlantiques",
+"name": "Sare",
+"dep": "Pyrénées-Atlantiques",
+"lon": -1.589,
+"lat": 43.295,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "angles-sur-l-anglin--vienne",
+"name": "Angles-sur-l'Anglin",
+"dep": "Vienne",
+"lon": 0.896,
+"lat": 46.703,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "camon--ariege",
+"name": "Camon",
+"dep": "Ariège",
+"lon": 1.959,
+"lat": 43.021,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "lagrasse--aude",
+"name": "Lagrasse",
+"dep": "Aude",
+"lon": 2.607,
+"lat": 43.097,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "belcastel--aveyron",
+"name": "Belcastel",
+"dep": "Aveyron",
+"lon": 2.338,
+"lat": 44.395,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "brousse-le-chateau--aveyron",
+"name": "Brousse-le-Château",
+"dep": "Aveyron",
+"lon": 2.636,
+"lat": 44.006,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "conques--aveyron",
+"name": "Conques",
+"dep": "Aveyron",
+"lon": 2.379,
+"lat": 44.589,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "la-couvertoirade--aveyron",
+"name": "La Couvertoirade",
+"dep": "Aveyron",
+"lon": 3.284,
+"lat": 43.931,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "estaing--aveyron",
+"name": "Estaing",
+"dep": "Aveyron",
+"lon": 2.683,
+"lat": 44.574,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "najac--aveyron",
+"name": "Najac",
+"dep": "Aveyron",
+"lon": 1.962,
+"lat": 44.207,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "peyre--aveyron",
+"name": "Peyre",
+"dep": "Aveyron",
+"lon": 2.97,
+"lat": 44.08,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "saint-come-d-olt--aveyron",
+"name": "Saint-Côme-d'Olt",
+"dep": "Aveyron",
+"lon": 2.825,
+"lat": 44.533,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "sainte-eulalie-d-olt--aveyron",
+"name": "Sainte-Eulalie-d'Olt",
+"dep": "Aveyron",
+"lon": 2.916,
+"lat": 44.464,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "sauveterre-de-rouergue--aveyron",
+"name": "Sauveterre-de-Rouergue",
+"dep": "Aveyron",
+"lon": 2.314,
+"lat": 44.246,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "villeneuve--aveyron",
+"name": "Villeneuve",
+"dep": "Aveyron",
+"lon": 2.032,
+"lat": 44.45,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "aigueze--gard",
+"name": "Aiguèze",
+"dep": "Gard",
+"lon": 4.521,
+"lat": 44.312,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "lussan--gard",
+"name": "Lussan",
+"dep": "Gard",
+"lon": 4.373,
+"lat": 44.165,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "montclus--gard",
+"name": "Montclus",
+"dep": "Gard",
+"lon": 4.415,
+"lat": 44.272,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "la-roque-sur-ceze--gard",
+"name": "La Roque-sur-Cèze",
+"dep": "Gard",
+"lon": 4.518,
+"lat": 44.19,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "colmars--alpes-de-haute-provence",
+"name": "Colmars",
+"dep": "Alpes-de-Haute-Provence",
+"lon": 6.672,
+"lat": 44.168,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "entrevaux--alpes-de-haute-provence",
+"name": "Entrevaux",
+"dep": "Alpes-de-Haute-Provence",
+"lon": 6.806,
+"lat": 43.948,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "moustiers-sainte-marie--alpes-de-haute-provence",
+"name": "Moustiers-Sainte-Marie",
+"dep": "Alpes-de-Haute-Provence",
+"lon": 6.226,
+"lat": 43.83,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "coaraze--alpes-maritimes",
+"name": "Coaraze",
+"dep": "Alpes-Maritimes",
+"lon": 7.304,
+"lat": 43.866,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "gourdon--alpes-maritimes",
+"name": "Gourdon",
+"dep": "Alpes-Maritimes",
+"lon": 6.966,
+"lat": 43.727,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "sainte-agnes--alpes-maritimes",
+"name": "Sainte-Agnès",
+"dep": "Alpes-Maritimes",
+"lon": 7.463,
+"lat": 43.81,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "saorge--alpes-maritimes",
+"name": "Saorge",
+"dep": "Alpes-Maritimes",
+"lon": 7.538,
+"lat": 43.998,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "les-baux-de-provence--bouches-du-rhone",
+"name": "Les Baux-de-Provence",
+"dep": "Bouches-du-Rhône",
+"lon": 4.805,
+"lat": 43.745,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "mont-dauphin--hautes-alpes",
+"name": "Mont-Dauphin",
+"dep": "Hautes-Alpes",
+"lon": 6.62,
+"lat": 44.67,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "saint-veran--hautes-alpes",
+"name": "Saint-Véran",
+"dep": "Hautes-Alpes",
+"lon": 6.891,
+"lat": 44.683,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "bargeme--var",
+"name": "Bargème",
+"dep": "Var",
+"lon": 6.576,
+"lat": 43.731,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "bormes-les-mimosas--var",
+"name": "Bormes-les-Mimosas",
+"dep": "Var",
+"lon": 6.358,
+"lat": 43.162,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "le-castellet--var",
+"name": "Le Castellet",
+"dep": "Var",
+"lon": 5.757,
+"lat": 43.217,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "cotignac--var",
+"name": "Cotignac",
+"dep": "Var",
+"lon": 6.138,
+"lat": 43.522,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "gassin--var",
+"name": "Gassin",
+"dep": "Var",
+"lon": 6.586,
+"lat": 43.238,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "seillans--var",
+"name": "Seillans",
+"dep": "Var",
+"lon": 6.608,
+"lat": 43.642,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "tourtour--var",
+"name": "Tourtour",
+"dep": "Var",
+"lon": 6.32,
+"lat": 43.588,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "ansouis--vaucluse",
+"name": "Ansouis",
+"dep": "Vaucluse",
+"lon": 5.459,
+"lat": 43.735,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "gordes--vaucluse",
+"name": "Gordes",
+"dep": "Vaucluse",
+"lon": 5.195,
+"lat": 43.905,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "lourmarin--vaucluse",
+"name": "Lourmarin",
+"dep": "Vaucluse",
+"lon": 5.366,
+"lat": 43.782,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "menerbes--vaucluse",
+"name": "Ménerbes",
+"dep": "Vaucluse",
+"lon": 5.218,
+"lat": 43.826,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "roussillon--vaucluse",
+"name": "Roussillon",
+"dep": "Vaucluse",
+"lon": 5.291,
+"lat": 43.895,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "seguret--vaucluse",
+"name": "Séguret",
+"dep": "Vaucluse",
+"lon": 5.035,
+"lat": 44.215,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "venasque--vaucluse",
+"name": "Venasque",
+"dep": "Vaucluse",
+"lon": 5.166,
+"lat": 43.99,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "fontevraud-l-abbaye--maine-et-loire",
+"name": "Fontevraud-l'Abbaye",
+"dep": "Maine-et-Loire",
+"lon": 0.027,
+"lat": 47.186,
+"labels": [
+"pbv",
+"pcc"
+]
+},
+{
+"id": "montsoreau--maine-et-loire",
+"name": "Montsoreau",
+"dep": "Maine-et-Loire",
+"lon": 0.053,
+"lat": 47.217,
+"labels": [
+"pbv",
+"pcc"
+]
+},
+{
+"id": "sainte-suzanne--mayenne",
+"name": "Sainte-Suzanne",
+"dep": "Mayenne",
+"lon": -0.37,
+"lat": 48.089,
+"labels": [
+"pbv",
+"pcc"
+]
+},
+{
+"id": "vouvant--vendee",
+"name": "Vouvant",
+"dep": "Vendée",
+"lon": -0.759,
+"lat": 46.56,
+"labels": [
+"pbv",
+"pcc"
+]
+},
+{
+"id": "fources--gers",
+"name": "Fourcès",
+"dep": "Gers",
+"lon": 0.227,
+"lat": 44.001,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "larressingle--gers",
+"name": "Larressingle",
+"dep": "Gers",
+"lon": 0.316,
+"lat": 43.936,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "lavardens--gers",
+"name": "Lavardens",
+"dep": "Gers",
+"lon": 0.527,
+"lat": 43.762,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "montreal--gers",
+"name": "Montréal",
+"dep": "Gers",
+"lon": 0.208,
+"lat": 43.955,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "la-romieu--gers",
+"name": "La Romieu",
+"dep": "Gers",
+"lon": 0.506,
+"lat": 43.986,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "sarrant--gers",
+"name": "Sarrant",
+"dep": "Gers",
+"lon": 0.929,
+"lat": 43.769,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "saint-bertrand-de-comminges--haute-garonne",
+"name": "Saint-Bertrand-de-Comminges",
+"dep": "Haute-Garonne",
+"lon": 0.551,
+"lat": 43.021,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "minerve--herault",
+"name": "Minerve",
+"dep": "Hérault",
+"lon": 2.723,
+"lat": 43.364,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "olargues--herault",
+"name": "Olargues",
+"dep": "Hérault",
+"lon": 2.92,
+"lat": 43.538,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "saint-guilhem-le-desert--herault",
+"name": "Saint-Guilhem-le-Désert",
+"dep": "Hérault",
+"lon": 3.555,
+"lat": 43.755,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "autoire--lot",
+"name": "Autoire",
+"dep": "Lot",
+"lon": 1.827,
+"lat": 44.86,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "capdenac--aveyron",
+"name": "Capdenac",
+"dep": "Aveyron",
+"lon": 2.07,
+"lat": 44.58,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "cardaillac--lot",
+"name": "Cardaillac",
+"dep": "Lot",
+"lon": 2.02,
+"lat": 44.685,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "carennac--lot",
+"name": "Carennac",
+"dep": "Lot",
+"lon": 1.723,
+"lat": 44.913,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "loubressac--lot",
+"name": "Loubressac",
+"dep": "Lot",
+"lon": 1.787,
+"lat": 44.859,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "martel--lot",
+"name": "Martel",
+"dep": "Lot",
+"lon": 1.607,
+"lat": 44.937,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "rocamadour--lot",
+"name": "Rocamadour",
+"dep": "Lot",
+"lon": 1.629,
+"lat": 44.815,
+"labels": [
+"pbv",
+"gsf-projet"
+]
+},
+{
+"id": "saint-cirq-lapopie--lot",
+"name": "Saint-Cirq-Lapopie",
+"dep": "Lot",
+"lon": 1.646,
+"lat": 44.453,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "la-garde-guerin--lozere",
+"name": "La Garde-Guérin",
+"dep": "Lozère",
+"lon": 3.93,
+"lat": 44.47,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "le-malzieu-ville--lozere",
+"name": "Le Malzieu-Ville",
+"dep": "Lozère",
+"lon": 3.335,
+"lat": 44.862,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "sainte-enimie--lozere",
+"name": "Sainte-Énimie",
+"dep": "Lozère",
+"lon": 3.41,
+"lat": 44.37,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "castelnou--pyrenees-orientales",
+"name": "Castelnou",
+"dep": "Pyrénées-Orientales",
+"lon": 2.709,
+"lat": 42.622,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "eus--pyrenees-orientales",
+"name": "Eus",
+"dep": "Pyrénées-Orientales",
+"lon": 2.443,
+"lat": 42.656,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "evol--pyrenees-orientales",
+"name": "Évol",
+"dep": "Pyrénées-Orientales",
+"lon": 2.25,
+"lat": 42.58,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "prats-de-mollo-la-preste--pyrenees-orientales",
+"name": "Prats-de-Mollo-la-Preste",
+"dep": "Pyrénées-Orientales",
+"lon": 2.429,
+"lat": 42.415,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "villefranche-de-conflent--pyrenees-orientales",
+"name": "Villefranche-de-Conflent",
+"dep": "Pyrénées-Orientales",
+"lon": 2.359,
+"lat": 42.596,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "castelnau-de-montmiral--tarn",
+"name": "Castelnau-de-Montmiral",
+"dep": "Tarn",
+"lon": 1.777,
+"lat": 43.988,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "cordes-sur-ciel--tarn",
+"name": "Cordes-sur-Ciel",
+"dep": "Tarn",
+"lon": 1.953,
+"lat": 44.067,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "lautrec--tarn",
+"name": "Lautrec",
+"dep": "Tarn",
+"lon": 2.129,
+"lat": 43.702,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "monesties--tarn",
+"name": "Monestiés",
+"dep": "Tarn",
+"lon": 2.094,
+"lat": 44.08,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "puycelsi--tarn",
+"name": "Puycelsi",
+"dep": "Tarn",
+"lon": 1.697,
+"lat": 43.977,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "auvillar--tarn-et-garonne",
+"name": "Auvillar",
+"dep": "Tarn-et-Garonne",
+"lon": 0.888,
+"lat": 44.06,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "bruniquel--tarn-et-garonne",
+"name": "Bruniquel",
+"dep": "Tarn-et-Garonne",
+"lon": 1.659,
+"lat": 44.053,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "lauzerte--tarn-et-garonne",
+"name": "Lauzerte",
+"dep": "Tarn-et-Garonne",
+"lon": 1.125,
+"lat": 44.266,
+"labels": [
+"pbv"
+]
+},
+{
+"id": "allegre--haute-loire",
+"name": "Allègre",
+"dep": "Haute-Loire",
+"lon": 3.689,
+"lat": 45.19,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "ambronay--ain",
+"name": "Ambronay",
+"dep": "Ain",
+"lon": 5.356,
+"lat": 46.001,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "artonne--puy-de-dome",
+"name": "Artonne",
+"dep": "Puy-de-Dôme",
+"lon": 3.151,
+"lat": 46.007,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "auzon--haute-loire",
+"name": "Auzon",
+"dep": "Haute-Loire",
+"lon": 3.374,
+"lat": 45.393,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "besse--puy-de-dome",
+"name": "Besse",
+"dep": "Puy-de-Dôme",
+"lon": 2.922,
+"lat": 45.5,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "billy--allier",
+"name": "Billy",
+"dep": "Allier",
+"lon": 3.443,
+"lat": 46.233,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "bourbon-l-archambault--allier",
+"name": "Bourbon-l'Archambault",
+"dep": "Allier",
+"lon": 3.049,
+"lat": 46.581,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "bourdeaux--drome",
+"name": "Bourdeaux",
+"dep": "Drôme",
+"lon": 5.162,
+"lat": 44.575,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "chalencon--ardeche",
+"name": "Chalencon",
+"dep": "Ardèche",
+"lon": 4.558,
+"lat": 44.878,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "champeix--puy-de-dome",
+"name": "Champeix",
+"dep": "Puy-de-Dôme",
+"lon": 3.128,
+"lat": 45.585,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "chanaz--savoie",
+"name": "Chanaz",
+"dep": "Savoie",
+"lon": 5.796,
+"lat": 45.807,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "charlieu--loire",
+"name": "Charlieu",
+"dep": "Loire",
+"lon": 4.168,
+"lat": 46.165,
+"labels": [
+"pcc",
+"pbd"
+]
+},
+{
+"id": "chateldon--puy-de-dome",
+"name": "Châteldon",
+"dep": "Puy-de-Dôme",
+"lon": 3.553,
+"lat": 45.972,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "chauriat--puy-de-dome",
+"name": "Chauriat",
+"dep": "Puy-de-Dôme",
+"lon": 3.281,
+"lat": 45.747,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "chilhac--haute-loire",
+"name": "Chilhac",
+"dep": "Haute-Loire",
+"lon": 3.438,
+"lat": 45.157,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "coux--ardeche",
+"name": "Coux",
+"dep": "Ardèche",
+"lon": 4.619,
+"lat": 44.742,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "cremieu--isere",
+"name": "Crémieu",
+"dep": "Isère",
+"lon": 5.261,
+"lat": 45.735,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "desaignes--ardeche",
+"name": "Désaignes",
+"dep": "Ardèche",
+"lon": 4.491,
+"lat": 44.997,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "donzere--drome",
+"name": "Donzère",
+"dep": "Drôme",
+"lon": 4.702,
+"lat": 44.43,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "ebreuil--puy-de-dome",
+"name": "Ébreuil",
+"dep": "Puy-de-Dôme",
+"lon": 3.085,
+"lat": 46.111,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "herisson--allier",
+"name": "Hérisson",
+"dep": "Allier",
+"lon": 2.714,
+"lat": 46.519,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "la-sauvetat--puy-de-dome",
+"name": "La Sauvetat",
+"dep": "Puy-de-Dôme",
+"lon": 3.163,
+"lat": 45.641,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "laroquebrou--cantal",
+"name": "Laroquebrou",
+"dep": "Cantal",
+"lon": 2.196,
+"lat": 44.968,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "le-broc--puy-de-dome",
+"name": "Le Broc",
+"dep": "Puy-de-Dôme",
+"lon": 3.255,
+"lat": 45.503,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "le-crozet--loire",
+"name": "Le Crozet",
+"dep": "Loire",
+"lon": 3.841,
+"lat": 46.17,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "le-monastier-sur-gazeille--haute-loire",
+"name": "Le Monastier-sur-Gazeille",
+"dep": "Haute-Loire",
+"lon": 4.009,
+"lat": 44.934,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "menet--cantal",
+"name": "Menet",
+"dep": "Cantal",
+"lon": 2.583,
+"lat": 45.301,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "montaigut-le-blanc--puy-de-dome",
+"name": "Montaigut-le-Blanc",
+"dep": "Puy-de-Dôme",
+"lon": 3.074,
+"lat": 45.584,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "montsalvy--cantal",
+"name": "Montsalvy",
+"dep": "Cantal",
+"lon": 2.496,
+"lat": 44.691,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "murat--cantal",
+"name": "Murat",
+"dep": "Cantal",
+"lon": 2.849,
+"lat": 45.124,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "nonette--puy-de-dome",
+"name": "Nonette",
+"dep": "Puy-de-Dôme",
+"lon": 3.288,
+"lat": 45.479,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "pleaux--cantal",
+"name": "Pleaux",
+"dep": "Cantal",
+"lon": 2.253,
+"lat": 45.117,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "riverie--rhone",
+"name": "Riverie",
+"dep": "Rhône",
+"lon": 4.59,
+"lat": 45.6,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "saint-bonnet-le-chateau--loire",
+"name": "Saint-Bonnet-le-Château",
+"dep": "Loire",
+"lon": 4.064,
+"lat": 45.424,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "saint-chef--isere",
+"name": "Saint-Chef",
+"dep": "Isère",
+"lon": 5.362,
+"lat": 45.64,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "saint-floret--puy-de-dome",
+"name": "Saint-Floret",
+"dep": "Puy-de-Dôme",
+"lon": 3.087,
+"lat": 45.536,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "saint-pal-de-chalencon--haute-loire",
+"name": "Saint-Pal-de-Chalencon",
+"dep": "Haute-Loire",
+"lon": 3.966,
+"lat": 45.349,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "saint-paulien--haute-loire",
+"name": "Saint-Paulien",
+"dep": "Haute-Loire",
+"lon": 3.819,
+"lat": 45.135,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "saint-restitut--drome",
+"name": "Saint-Restitut",
+"dep": "Drôme",
+"lon": 4.798,
+"lat": 44.33,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "saint-saturnin--puy-de-dome",
+"name": "Saint-Saturnin",
+"dep": "Puy-de-Dôme",
+"lon": 3.076,
+"lat": 45.664,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "saint-urcize--cantal",
+"name": "Saint-Urcize",
+"dep": "Cantal",
+"lon": 2.983,
+"lat": 44.706,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "saint-vincent-de-barres--ardeche",
+"name": "Saint-Vincent-de-Barrès",
+"dep": "Ardèche",
+"lon": 4.71,
+"lat": 44.656,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "sauzet--drome",
+"name": "Sauzet",
+"dep": "Drôme",
+"lon": 4.828,
+"lat": 44.588,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "suze-la-rousse--drome",
+"name": "Suze-la-Rousse",
+"dep": "Drôme",
+"lon": 4.847,
+"lat": 44.293,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "ternand--rhone",
+"name": "Ternand",
+"dep": "Rhône",
+"lon": 4.524,
+"lat": 45.954,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "vic-le-comte--puy-de-dome",
+"name": "Vic-le-Comte",
+"dep": "Puy-de-Dôme",
+"lon": 3.235,
+"lat": 45.643,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "vic-sur-cere--cantal",
+"name": "Vic-sur-Cère",
+"dep": "Cantal",
+"lon": 2.626,
+"lat": 44.968,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "bazouges-la-perouse--ille-et-vilaine",
+"name": "Bazouges-la-Pérouse",
+"dep": "Ille-et-Vilaine",
+"lon": -1.561,
+"lat": 48.436,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "becherel--ille-et-vilaine",
+"name": "Bécherel",
+"dep": "Ille-et-Vilaine",
+"lon": -1.94,
+"lat": 48.3,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "chateaugiron--ille-et-vilaine",
+"name": "Châteaugiron",
+"dep": "Ille-et-Vilaine",
+"lon": -1.477,
+"lat": 48.049,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "chatelaudren--cotes-d-armor",
+"name": "Châtelaudren",
+"dep": "Côtes-d'Armor",
+"lon": -2.97,
+"lat": 48.54,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "combourg--ille-et-vilaine",
+"name": "Combourg",
+"dep": "Ille-et-Vilaine",
+"lon": -1.74,
+"lat": 48.407,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "dol-de-bretagne--ille-et-vilaine",
+"name": "Dol-de-Bretagne",
+"dep": "Ille-et-Vilaine",
+"lon": -1.739,
+"lat": 48.534,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "guerlesquin--finistere",
+"name": "Guerlesquin",
+"dep": "Finistère",
+"lon": -3.585,
+"lat": 48.535,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "guingamp--cotes-d-armor",
+"name": "Guingamp",
+"dep": "Côtes-d'Armor",
+"lon": -3.155,
+"lat": 48.563,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "josselin--morbihan",
+"name": "Josselin",
+"dep": "Morbihan",
+"lon": -2.546,
+"lat": 47.951,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "jugon-les-lacs--cotes-d-armor",
+"name": "Jugon-les-Lacs",
+"dep": "Côtes-d'Armor",
+"lon": -2.318,
+"lat": 48.405,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "la-guerche-de-bretagne--ille-et-vilaine",
+"name": "La Guerche-de-Bretagne",
+"dep": "Ille-et-Vilaine",
+"lon": -1.233,
+"lat": 47.946,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "la-roche-bernard--morbihan",
+"name": "La Roche-Bernard",
+"dep": "Morbihan",
+"lon": -2.302,
+"lat": 47.518,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "la-roche-derrien--cotes-d-armor",
+"name": "La Roche-Derrien",
+"dep": "Côtes-d'Armor",
+"lon": -3.26,
+"lat": 48.745,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "le-conquet--finistere",
+"name": "Le Conquet",
+"dep": "Finistère",
+"lon": -4.759,
+"lat": 48.349,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "le-faou--finistere",
+"name": "Le Faou",
+"dep": "Finistère",
+"lon": -4.153,
+"lat": 48.303,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "malestroit--morbihan",
+"name": "Malestroit",
+"dep": "Morbihan",
+"lon": -2.382,
+"lat": 47.806,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "montfort-sur-meu--ille-et-vilaine",
+"name": "Montfort-sur-Meu",
+"dep": "Ille-et-Vilaine",
+"lon": -1.957,
+"lat": 48.128,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "pont-aven--finistere",
+"name": "Pont-Aven",
+"dep": "Finistère",
+"lon": -3.764,
+"lat": 47.866,
+"labels": [
+"pcc",
+"pbd"
+]
+},
+{
+"id": "pont-croix--finistere",
+"name": "Pont-Croix",
+"dep": "Finistère",
+"lon": -4.496,
+"lat": 48.044,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "pontrieux--cotes-d-armor",
+"name": "Pontrieux",
+"dep": "Côtes-d'Armor",
+"lon": -3.159,
+"lat": 48.698,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "pont-scorff--morbihan",
+"name": "Pont-Scorff",
+"dep": "Morbihan",
+"lon": -3.415,
+"lat": 47.835,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "port-louis--morbihan",
+"name": "Port-Louis",
+"dep": "Morbihan",
+"lon": -3.341,
+"lat": 47.714,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "quintin--cotes-d-armor",
+"name": "Quintin",
+"dep": "Côtes-d'Armor",
+"lon": -2.909,
+"lat": 48.404,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "roscoff--finistere",
+"name": "Roscoff",
+"dep": "Finistère",
+"lon": -3.997,
+"lat": 48.716,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "saint-aubin-du-cormier--ille-et-vilaine",
+"name": "Saint-Aubin-du-Cormier",
+"dep": "Ille-et-Vilaine",
+"lon": -1.422,
+"lat": 48.259,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "treguier--cotes-d-armor",
+"name": "Tréguier",
+"dep": "Côtes-d'Armor",
+"lon": -3.233,
+"lat": 48.785,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "aubigny-sur-nere--cher",
+"name": "Aubigny-sur-Nère",
+"dep": "Cher",
+"lon": 2.433,
+"lat": 47.485,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "beaulieu-les-loches--indre-et-loire",
+"name": "Beaulieu-lès-Loches",
+"dep": "Indre-et-Loire",
+"lon": 1.021,
+"lat": 47.128,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "bonneval--eure-et-loir",
+"name": "Bonneval",
+"dep": "Eure-et-Loir",
+"lon": 1.381,
+"lat": 48.178,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "chateau-renard--loiret",
+"name": "Château-Renard",
+"dep": "Loiret",
+"lon": 2.919,
+"lat": 47.927,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "chatillon-coligny--loiret",
+"name": "Châtillon-Coligny",
+"dep": "Loiret",
+"lon": 2.867,
+"lat": 47.824,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "drevant--cher",
+"name": "Drevant",
+"dep": "Cher",
+"lon": 2.524,
+"lat": 46.697,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "epernon--eure-et-loir",
+"name": "Épernon",
+"dep": "Eure-et-Loir",
+"lon": 1.685,
+"lat": 48.594,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "ferrieres-en-gatinais--loiret",
+"name": "Ferrières-en-Gâtinais",
+"dep": "Loiret",
+"lon": 2.802,
+"lat": 48.101,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "illiers-combray--eure-et-loir",
+"name": "Illiers-Combray",
+"dep": "Eure-et-Loir",
+"lon": 1.22,
+"lat": 48.306,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "la-ferte-vidame--eure-et-loir",
+"name": "La Ferté-Vidame",
+"dep": "Eure-et-Loir",
+"lon": 0.892,
+"lat": 48.598,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "levroux--indre",
+"name": "Levroux",
+"dep": "Indre",
+"lon": 1.593,
+"lat": 46.98,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "luynes--indre-et-loire",
+"name": "Luynes",
+"dep": "Indre-et-Loire",
+"lon": 0.546,
+"lat": 47.411,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "mondoubleau--loir-et-cher",
+"name": "Mondoubleau",
+"dep": "Loir-et-Cher",
+"lon": 0.899,
+"lat": 47.982,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "montrichard-val-de-cher--loir-et-cher",
+"name": "Montrichard Val de Cher",
+"dep": "Loir-et-Cher",
+"lon": 1.2,
+"lat": 47.356,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "richelieu--indre-et-loire",
+"name": "Richelieu",
+"dep": "Indre-et-Loire",
+"lon": 0.318,
+"lat": 47.012,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "rochecorbon--indre-et-loire",
+"name": "Rochecorbon",
+"dep": "Indre-et-Loire",
+"lon": 0.764,
+"lat": 47.431,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "saint-aignan--loir-et-cher",
+"name": "Saint-Aignan",
+"dep": "Loir-et-Cher",
+"lon": 1.334,
+"lat": 47.249,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "saint-benoit-sur-loire--loiret",
+"name": "Saint-Benoît-sur-Loire",
+"dep": "Loiret",
+"lon": 2.315,
+"lat": 47.809,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "saint-dye-sur-loire--loir-et-cher",
+"name": "Saint-Dyé-sur-Loire",
+"dep": "Loir-et-Cher",
+"lon": 1.5,
+"lat": 47.649,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "sainte-severe-sur-indre--indre",
+"name": "Sainte-Sévère-sur-Indre",
+"dep": "Indre",
+"lon": 2.066,
+"lat": 46.504,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "senonches--eure-et-loir",
+"name": "Senonches",
+"dep": "Eure-et-Loir",
+"lon": 1.026,
+"lat": 48.558,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "thiron-gardais--eure-et-loir",
+"name": "Thiron-Gardais",
+"dep": "Eure-et-Loir",
+"lon": 1.02,
+"lat": 48.304,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "troo--loir-et-cher",
+"name": "Trôo",
+"dep": "Loir-et-Cher",
+"lon": 0.784,
+"lat": 47.79,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "calvi--haute-corse",
+"name": "Calvi",
+"dep": "Haute-Corse",
+"lon": 8.759,
+"lat": 42.548,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "l-ile-rousse--haute-corse",
+"name": "L'Île-Rousse",
+"dep": "Haute-Corse",
+"lon": 8.931,
+"lat": 42.632,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "ay--marne",
+"name": "Aÿ",
+"dep": "Marne",
+"lon": 4.04,
+"lat": 49.055,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "bar-sur-aube--aube",
+"name": "Bar-sur-Aube",
+"dep": "Aube",
+"lon": 4.714,
+"lat": 48.231,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "bar-sur-seine--aube",
+"name": "Bar-sur-Seine",
+"dep": "Aube",
+"lon": 4.389,
+"lat": 48.111,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "bitche--moselle",
+"name": "Bitche",
+"dep": "Moselle",
+"lon": 7.465,
+"lat": 49.047,
+"labels": [
+"pcc",
+"pbd"
+]
+},
+{
+"id": "bourmont--haute-marne",
+"name": "Bourmont",
+"dep": "Haute-Marne",
+"lon": 5.62,
+"lat": 48.199,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "bouxwiller--bas-rhin",
+"name": "Bouxwiller",
+"dep": "Bas-Rhin",
+"lon": 7.464,
+"lat": 48.821,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "chateauvillain--haute-marne",
+"name": "Châteauvillain",
+"dep": "Haute-Marne",
+"lon": 4.925,
+"lat": 48.03,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "chatillon-sur-saone--vosges",
+"name": "Châtillon-sur-Saône",
+"dep": "Vosges",
+"lon": 5.876,
+"lat": 47.951,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "cormicy--marne",
+"name": "Cormicy",
+"dep": "Marne",
+"lon": 3.884,
+"lat": 49.386,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "ervy-le-chatel--aube",
+"name": "Ervy-le-Châtel",
+"dep": "Aube",
+"lon": 3.9,
+"lat": 48.061,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "essoyes--aube",
+"name": "Essoyes",
+"dep": "Aube",
+"lon": 4.537,
+"lat": 48.048,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "fenetrange--moselle",
+"name": "Fénétrange",
+"dep": "Moselle",
+"lon": 7.019,
+"lat": 48.85,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "hombourg-haut--moselle",
+"name": "Hombourg-Haut",
+"dep": "Moselle",
+"lon": 6.777,
+"lat": 49.126,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "joinville--haute-marne",
+"name": "Joinville",
+"dep": "Haute-Marne",
+"lon": 5.127,
+"lat": 48.432,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "les-riceys--aube",
+"name": "Les Riceys",
+"dep": "Aube",
+"lon": 4.374,
+"lat": 47.987,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "marville--meuse",
+"name": "Marville",
+"dep": "Meuse",
+"lon": 5.451,
+"lat": 49.442,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "montsaugeon--haute-marne",
+"name": "Montsaugeon",
+"dep": "Haute-Marne",
+"lon": 5.283,
+"lat": 47.662,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "mouzon--ardennes",
+"name": "Mouzon",
+"dep": "Ardennes",
+"lon": 5.074,
+"lat": 49.593,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "mussy-sur-seine--aube",
+"name": "Mussy-sur-Seine",
+"dep": "Aube",
+"lon": 4.505,
+"lat": 47.977,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "neufchateau--vosges",
+"name": "Neufchâteau",
+"dep": "Vosges",
+"lon": 5.689,
+"lat": 48.358,
+"labels": [
+"pcc",
+"pbd"
+]
+},
+{
+"id": "nogent-sur-seine--aube",
+"name": "Nogent-sur-Seine",
+"dep": "Aube",
+"lon": 3.497,
+"lat": 48.495,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "plombieres-les-bains--vosges",
+"name": "Plombières-les-Bains",
+"dep": "Vosges",
+"lon": 6.435,
+"lat": 47.973,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "rocroi--ardennes",
+"name": "Rocroi",
+"dep": "Ardennes",
+"lon": 4.546,
+"lat": 49.925,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "saint-mihiel--meuse",
+"name": "Saint-Mihiel",
+"dep": "Meuse",
+"lon": 5.575,
+"lat": 48.887,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "sainte-menehould--marne",
+"name": "Sainte-Menehould",
+"dep": "Marne",
+"lon": 4.936,
+"lat": 49.087,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "senones--vosges",
+"name": "Senones",
+"dep": "Vosges",
+"lon": 6.966,
+"lat": 48.407,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "sezanne--marne",
+"name": "Sézanne",
+"dep": "Marne",
+"lon": 3.737,
+"lat": 48.719,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "vaucouleurs--meuse",
+"name": "Vaucouleurs",
+"dep": "Meuse",
+"lon": 5.654,
+"lat": 48.618,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "vertus--marne",
+"name": "Vertus",
+"dep": "Marne",
+"lon": 4.0,
+"lat": 48.91,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "vic-sur-seille--moselle",
+"name": "Vic-sur-Seille",
+"dep": "Moselle",
+"lon": 6.534,
+"lat": 48.773,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "vignory--haute-marne",
+"name": "Vignory",
+"dep": "Haute-Marne",
+"lon": 5.083,
+"lat": 48.276,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "chaumont-en-vexin--oise",
+"name": "Chaumont-en-Vexin",
+"dep": "Oise",
+"lon": 1.887,
+"lat": 49.276,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "le-quesnoy--nord",
+"name": "Le Quesnoy",
+"dep": "Nord",
+"lon": 3.623,
+"lat": 50.255,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "maincy--seine-et-marne",
+"name": "Maincy",
+"dep": "Seine-et-Marne",
+"lon": 2.707,
+"lat": 48.553,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "bagnoles-de-l-orne--orne",
+"name": "Bagnoles-de-l'Orne",
+"dep": "Orne",
+"lon": -0.419,
+"lat": 48.572,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "belleme--orne",
+"name": "Bellême",
+"dep": "Orne",
+"lon": 0.566,
+"lat": 48.374,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "bricquebec-en-cotentin--manche",
+"name": "Bricquebec-en-Cotentin",
+"dep": "Manche",
+"lon": -1.664,
+"lat": 49.461,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "domfront--orne",
+"name": "Domfront",
+"dep": "Orne",
+"lon": -0.66,
+"lat": 48.585,
+"labels": [
+"pcc",
+"pbd"
+]
+},
+{
+"id": "ecouche--orne",
+"name": "Écouché",
+"dep": "Orne",
+"lon": -0.137,
+"lat": 48.716,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "la-perriere--orne",
+"name": "La Perrière",
+"dep": "Orne",
+"lon": 0.43,
+"lat": 48.39,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "le-sap--orne",
+"name": "Le Sap",
+"dep": "Orne",
+"lon": 0.33,
+"lat": 48.89,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "longny-au-perche--orne",
+"name": "Longny-au-Perche",
+"dep": "Orne",
+"lon": 0.75,
+"lat": 48.53,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "mortagne-au-perche--orne",
+"name": "Mortagne-au-Perche",
+"dep": "Orne",
+"lon": 0.563,
+"lat": 48.518,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "orbec--calvados",
+"name": "Orbec",
+"dep": "Calvados",
+"lon": 0.376,
+"lat": 49.022,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "sees--orne",
+"name": "Sées",
+"dep": "Orne",
+"lon": 0.169,
+"lat": 48.601,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "touques--calvados",
+"name": "Touques",
+"dep": "Calvados",
+"lon": 0.115,
+"lat": 49.356,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "verneuil-sur-avre--eure",
+"name": "Verneuil-sur-Avre",
+"dep": "Eure",
+"lon": 0.93,
+"lat": 48.74,
+"labels": [
+"pcc",
+"pbd"
+]
+},
+{
+"id": "airvault--deux-sevres",
+"name": "Airvault",
+"dep": "Deux-Sèvres",
+"lon": -0.144,
+"lat": 46.834,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "amou--landes",
+"name": "Amou",
+"dep": "Landes",
+"lon": -0.74,
+"lat": 43.598,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "arcais--deux-sevres",
+"name": "Arçais",
+"dep": "Deux-Sèvres",
+"lon": -0.693,
+"lat": 46.299,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "benevent-l-abbaye--creuse",
+"name": "Bénévent-l'Abbaye",
+"dep": "Creuse",
+"lon": 1.63,
+"lat": 46.116,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "bourg-sur-gironde--gironde",
+"name": "Bourg-sur-Gironde",
+"dep": "Gironde",
+"lon": -0.55,
+"lat": 45.044,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "brantome-en-perigord--dordogne",
+"name": "Brantôme-en-Périgord",
+"dep": "Dordogne",
+"lon": 0.637,
+"lat": 45.361,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "cadillac-sur-garonne--gironde",
+"name": "Cadillac-sur-Garonne",
+"dep": "Gironde",
+"lon": -0.308,
+"lat": 44.642,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "celles-sur-belle--deux-sevres",
+"name": "Celles-sur-Belle",
+"dep": "Deux-Sèvres",
+"lon": -0.227,
+"lat": 46.235,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "charroux--vienne",
+"name": "Charroux",
+"dep": "Vienne",
+"lon": 0.414,
+"lat": 46.138,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "chateau-larcher--vienne",
+"name": "Château-Larcher",
+"dep": "Vienne",
+"lon": 0.302,
+"lat": 46.415,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "chef-boutonne--deux-sevres",
+"name": "Chef-Boutonne",
+"dep": "Deux-Sèvres",
+"lon": -0.083,
+"lat": 46.118,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "confolens--charente",
+"name": "Confolens",
+"dep": "Charente",
+"lon": 0.668,
+"lat": 46.028,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "coulon--deux-sevres",
+"name": "Coulon",
+"dep": "Deux-Sèvres",
+"lon": -0.592,
+"lat": 46.334,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "excideuil--dordogne",
+"name": "Excideuil",
+"dep": "Dordogne",
+"lon": 1.061,
+"lat": 45.33,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "eymoutiers--haute-vienne",
+"name": "Eymoutiers",
+"dep": "Haute-Vienne",
+"lon": 1.728,
+"lat": 45.718,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "hautefort--dordogne",
+"name": "Hautefort",
+"dep": "Dordogne",
+"lon": 1.136,
+"lat": 45.257,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "issigeac--dordogne",
+"name": "Issigeac",
+"dep": "Dordogne",
+"lon": 0.604,
+"lat": 44.729,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "la-mothe-saint-heray--deux-sevres",
+"name": "La Mothe-Saint-Héray",
+"dep": "Deux-Sèvres",
+"lon": -0.116,
+"lat": 46.35,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "labastide-d-armagnac--landes",
+"name": "Labastide-d'Armagnac",
+"dep": "Landes",
+"lon": -0.168,
+"lat": 43.945,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "le-dorat--haute-vienne",
+"name": "Le Dorat",
+"dep": "Haute-Vienne",
+"lon": 1.071,
+"lat": 46.207,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "lusignan--vienne",
+"name": "Lusignan",
+"dep": "Vienne",
+"lon": 0.115,
+"lat": 46.441,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "marans--charente-maritime",
+"name": "Marans",
+"dep": "Charente-Maritime",
+"lon": -0.975,
+"lat": 46.315,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "mauleon--deux-sevres",
+"name": "Mauléon",
+"dep": "Deux-Sèvres",
+"lon": -0.756,
+"lat": 46.951,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "melle--deux-sevres",
+"name": "Melle",
+"dep": "Deux-Sèvres",
+"lon": -0.149,
+"lat": 46.227,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "monts-sur-guesnes--vienne",
+"name": "Monts-sur-Guesnes",
+"dep": "Vienne",
+"lon": 0.191,
+"lat": 46.911,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "nanteuil-en-vallee--charente",
+"name": "Nanteuil-en-Vallée",
+"dep": "Charente",
+"lon": 0.326,
+"lat": 46.003,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "oiron--deux-sevres",
+"name": "Oiron",
+"dep": "Deux-Sèvres",
+"lon": -0.081,
+"lat": 46.928,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "saint-aulaye--dordogne",
+"name": "Saint-Aulaye",
+"dep": "Dordogne",
+"lon": 0.124,
+"lat": 45.184,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "saint-cyprien--dordogne",
+"name": "Saint-Cyprien",
+"dep": "Dordogne",
+"lon": 1.015,
+"lat": 44.888,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "saint-loup-lamaire--deux-sevres",
+"name": "Saint-Loup-Lamairé",
+"dep": "Deux-Sèvres",
+"lon": -0.152,
+"lat": 46.772,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "saint-sauvant--charente-maritime",
+"name": "Saint-Sauvant",
+"dep": "Charente-Maritime",
+"lon": -0.494,
+"lat": 45.73,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "saint-savinien--charente-maritime",
+"name": "Saint-Savinien",
+"dep": "Charente-Maritime",
+"lon": -0.686,
+"lat": 45.884,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "sauveterre-de-bearn--pyrenees-atlantiques",
+"name": "Sauveterre-de-Béarn",
+"dep": "Pyrénées-Atlantiques",
+"lon": -0.932,
+"lat": 43.412,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "sorde-l-abbaye--landes",
+"name": "Sorde-l'Abbaye",
+"dep": "Landes",
+"lon": -1.046,
+"lat": 43.522,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "treignac--correze",
+"name": "Treignac",
+"dep": "Corrèze",
+"lon": 1.798,
+"lat": 45.55,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "verteuil-sur-charente--charente",
+"name": "Verteuil-sur-Charente",
+"dep": "Charente",
+"lon": 0.227,
+"lat": 45.973,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "villebois-lavalette--charente",
+"name": "Villebois-Lavalette",
+"dep": "Charente",
+"lon": 0.284,
+"lat": 45.476,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "ambialet--tarn",
+"name": "Ambialet",
+"dep": "Tarn",
+"lon": 2.381,
+"lat": 43.929,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "bram--aude",
+"name": "Bram",
+"dep": "Aude",
+"lon": 2.116,
+"lat": 43.255,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "castillon-du-gard--gard",
+"name": "Castillon-du-Gard",
+"dep": "Gard",
+"lon": 4.558,
+"lat": 43.98,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "caunes-minervois--aude",
+"name": "Caunes-Minervois",
+"dep": "Aude",
+"lon": 2.513,
+"lat": 43.335,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "collioure--pyrenees-orientales",
+"name": "Collioure",
+"dep": "Pyrénées-Orientales",
+"lon": 3.074,
+"lat": 42.513,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "cologne--gers",
+"name": "Cologne",
+"dep": "Gers",
+"lon": 0.979,
+"lat": 43.715,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "combret--aveyron",
+"name": "Combret",
+"dep": "Aveyron",
+"lon": 2.689,
+"lat": 43.84,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "gourdon--lot",
+"name": "Gourdon",
+"dep": "Lot",
+"lon": 1.372,
+"lat": 44.733,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "ille-sur-tet--pyrenees-orientales",
+"name": "Ille-sur-Têt",
+"dep": "Pyrénées-Orientales",
+"lon": 2.622,
+"lat": 42.674,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "la-malene--lozere",
+"name": "La Malène",
+"dep": "Lozère",
+"lon": 3.312,
+"lat": 44.309,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "lacaze--tarn",
+"name": "Lacaze",
+"dep": "Tarn",
+"lon": 2.509,
+"lat": 43.741,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "laroque--herault",
+"name": "Laroque",
+"dep": "Hérault",
+"lon": 3.738,
+"lat": 43.925,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "lisle-sur-tarn--tarn",
+"name": "Lisle-sur-Tarn",
+"dep": "Tarn",
+"lon": 1.787,
+"lat": 43.891,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "lombez--gers",
+"name": "Lombez",
+"dep": "Gers",
+"lon": 0.89,
+"lat": 43.465,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "lunas--herault",
+"name": "Lunas",
+"dep": "Hérault",
+"lon": 3.197,
+"lat": 43.709,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "lupiac--gers",
+"name": "Lupiac",
+"dep": "Gers",
+"lon": 0.187,
+"lat": 43.691,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "martres-tolosane--haute-garonne",
+"name": "Martres-Tolosane",
+"dep": "Haute-Garonne",
+"lon": 0.998,
+"lat": 43.207,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "marvejols--lozere",
+"name": "Marvejols",
+"dep": "Lozère",
+"lon": 3.288,
+"lat": 44.555,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "mosset--pyrenees-orientales",
+"name": "Mosset",
+"dep": "Pyrénées-Orientales",
+"lon": 2.293,
+"lat": 42.667,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "peyreleau--aveyron",
+"name": "Peyreleau",
+"dep": "Aveyron",
+"lon": 3.212,
+"lat": 44.175,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "rennes-le-chateau--aude",
+"name": "Rennes-le-Château",
+"dep": "Aude",
+"lon": 2.283,
+"lat": 42.912,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "saint-geniez-d-olt--aveyron",
+"name": "Saint-Geniez-d'Olt",
+"dep": "Aveyron",
+"lon": 3.014,
+"lat": 44.507,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "saint-lizier--ariege",
+"name": "Saint-Lizier",
+"dep": "Ariège",
+"lon": 1.12,
+"lat": 42.997,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "severac-le-chateau--aveyron",
+"name": "Sévérac-le-Château",
+"dep": "Aveyron",
+"lon": 3.07,
+"lat": 44.32,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "sommieres--gard",
+"name": "Sommières",
+"dep": "Gard",
+"lon": 4.076,
+"lat": 43.775,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "venejan--gard",
+"name": "Vénéjan",
+"dep": "Gard",
+"lon": 4.671,
+"lat": 44.198,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "villecomtal--aveyron",
+"name": "Villecomtal",
+"dep": "Aveyron",
+"lon": 2.58,
+"lat": 44.541,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "apremont--vendee",
+"name": "Apremont",
+"dep": "Vendée",
+"lon": -1.751,
+"lat": 46.76,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "asnieres-sur-vegre--sarthe",
+"name": "Asnières-sur-Vègre",
+"dep": "Sarthe",
+"lon": -0.23,
+"lat": 47.89,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "aubigne-sur-layon--maine-et-loire",
+"name": "Aubigné-sur-Layon",
+"dep": "Maine-et-Loire",
+"lon": -0.473,
+"lat": 47.215,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "batz-sur-mer--loire-atlantique",
+"name": "Batz-sur-Mer",
+"dep": "Loire-Atlantique",
+"lon": -2.485,
+"lat": 47.286,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "bauge--maine-et-loire",
+"name": "Baugé",
+"dep": "Maine-et-Loire",
+"lon": -0.112,
+"lat": 47.566,
+"labels": [
+"pcc",
+"pbd"
+]
+},
+{
+"id": "behuard--maine-et-loire",
+"name": "Béhuard",
+"dep": "Maine-et-Loire",
+"lon": -0.657,
+"lat": 47.377,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "blaison-gohier--maine-et-loire",
+"name": "Blaison-Gohier",
+"dep": "Maine-et-Loire",
+"lon": -0.38,
+"lat": 47.4,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "chailland--mayenne",
+"name": "Chailland",
+"dep": "Mayenne",
+"lon": -0.855,
+"lat": 48.233,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "chenehutte-treves-cunault--maine-et-loire",
+"name": "Chênehutte-Trèves-Cunault",
+"dep": "Maine-et-Loire",
+"lon": -0.17,
+"lat": 47.3,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "craon--mayenne",
+"name": "Craon",
+"dep": "Mayenne",
+"lon": -0.941,
+"lat": 47.841,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "denee--maine-et-loire",
+"name": "Denée",
+"dep": "Maine-et-Loire",
+"lon": -0.61,
+"lat": 47.385,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "foussais-payre--vendee",
+"name": "Foussais-Payré",
+"dep": "Vendée",
+"lon": -0.697,
+"lat": 46.516,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "fresnay-sur-sarthe--sarthe",
+"name": "Fresnay-sur-Sarthe",
+"dep": "Sarthe",
+"lon": 0.026,
+"lat": 48.281,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "ingrandes--maine-et-loire",
+"name": "Ingrandes",
+"dep": "Maine-et-Loire",
+"lon": -0.931,
+"lat": 47.412,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "lassay-les-chateaux--mayenne",
+"name": "Lassay-les-Châteaux",
+"dep": "Mayenne",
+"lon": -0.489,
+"lat": 48.446,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "le-coudray-macouard--maine-et-loire",
+"name": "Le Coudray-Macouard",
+"dep": "Maine-et-Loire",
+"lon": -0.126,
+"lat": 47.183,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "le-croisic--loire-atlantique",
+"name": "Le Croisic",
+"dep": "Loire-Atlantique",
+"lon": -2.52,
+"lat": 47.291,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "le-lude--sarthe",
+"name": "Le Lude",
+"dep": "Sarthe",
+"lon": 0.14,
+"lat": 47.644,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "le-puy-notre-dame--maine-et-loire",
+"name": "Le Puy-Notre-Dame",
+"dep": "Maine-et-Loire",
+"lon": -0.228,
+"lat": 47.115,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "le-thoureil--maine-et-loire",
+"name": "Le Thoureil",
+"dep": "Maine-et-Loire",
+"lon": -0.27,
+"lat": 47.37,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "luche-pringe--sarthe",
+"name": "Luché-Pringé",
+"dep": "Sarthe",
+"lon": 0.097,
+"lat": 47.702,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "mallievre--vendee",
+"name": "Mallièvre",
+"dep": "Vendée",
+"lon": -0.86,
+"lat": 46.91,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "mamers--sarthe",
+"name": "Mamers",
+"dep": "Sarthe",
+"lon": 0.37,
+"lat": 48.351,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "montmirail--sarthe",
+"name": "Montmirail",
+"dep": "Sarthe",
+"lon": 0.768,
+"lat": 48.104,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "montreuil-bellay--maine-et-loire",
+"name": "Montreuil-Bellay",
+"dep": "Maine-et-Loire",
+"lon": -0.132,
+"lat": 47.128,
+"labels": [
+"pcc",
+"pbd"
+]
+},
+{
+"id": "mortagne-sur-sevre--vendee",
+"name": "Mortagne-sur-Sèvre",
+"dep": "Vendée",
+"lon": -0.941,
+"lat": 46.987,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "mouchamps--vendee",
+"name": "Mouchamps",
+"dep": "Vendée",
+"lon": -1.05,
+"lat": 46.785,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "nieul-sur-l-autise--vendee",
+"name": "Nieul-sur-l'Autise",
+"dep": "Vendée",
+"lon": -0.661,
+"lat": 46.423,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "noirmoutier-en-l-ile--vendee",
+"name": "Noirmoutier-en-l'Île",
+"dep": "Vendée",
+"lon": -2.258,
+"lat": 47.006,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "parce-sur-sarthe--sarthe",
+"name": "Parcé-sur-Sarthe",
+"dep": "Sarthe",
+"lon": -0.193,
+"lat": 47.823,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "parne-sur-roc--mayenne",
+"name": "Parné-sur-Roc",
+"dep": "Mayenne",
+"lon": -0.664,
+"lat": 48.01,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "piriac-sur-mer--loire-atlantique",
+"name": "Piriac-sur-Mer",
+"dep": "Loire-Atlantique",
+"lon": -2.51,
+"lat": 47.382,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "pouance--maine-et-loire",
+"name": "Pouancé",
+"dep": "Maine-et-Loire",
+"lon": -1.17,
+"lat": 47.74,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "pouzauges--vendee",
+"name": "Pouzauges",
+"dep": "Vendée",
+"lon": -0.822,
+"lat": 46.781,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "saint-calais--sarthe",
+"name": "Saint-Calais",
+"dep": "Sarthe",
+"lon": 0.751,
+"lat": 47.929,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "saint-denis-d-anjou--mayenne",
+"name": "Saint-Denis-d'Anjou",
+"dep": "Mayenne",
+"lon": -0.438,
+"lat": 47.791,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "saint-florent-le-vieil--maine-et-loire",
+"name": "Saint-Florent-le-Vieil",
+"dep": "Maine-et-Loire",
+"lon": -1.02,
+"lat": 47.36,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "saint-leonard-des-bois--sarthe",
+"name": "Saint-Léonard-des-Bois",
+"dep": "Sarthe",
+"lon": -0.082,
+"lat": 48.355,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "saint-pierre-sur-erve--mayenne",
+"name": "Saint-Pierre-sur-Erve",
+"dep": "Mayenne",
+"lon": -0.412,
+"lat": 48.012,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "saulges--mayenne",
+"name": "Saulges",
+"dep": "Mayenne",
+"lon": -0.408,
+"lat": 47.976,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "savennieres--maine-et-loire",
+"name": "Savennières",
+"dep": "Maine-et-Loire",
+"lon": -0.665,
+"lat": 47.404,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "sille-le-guillaume--sarthe",
+"name": "Sillé-le-Guillaume",
+"dep": "Sarthe",
+"lon": -0.132,
+"lat": 48.194,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "tiffauges--vendee",
+"name": "Tiffauges",
+"dep": "Vendée",
+"lon": -1.1,
+"lat": 47.001,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "turquant--maine-et-loire",
+"name": "Turquant",
+"dep": "Maine-et-Loire",
+"lon": 0.022,
+"lat": 47.216,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "garde-colombe--hautes-alpes",
+"name": "Garde-Colombe",
+"dep": "Hautes-Alpes",
+"lon": 5.778,
+"lat": 44.362,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "serres--hautes-alpes",
+"name": "Serres",
+"dep": "Hautes-Alpes",
+"lon": 5.711,
+"lat": 44.424,
+"labels": [
+"pcc"
+]
+},
+{
+"id": "vaison-la-romaine--vaucluse",
+"name": "Vaison-la-Romaine",
+"dep": "Vaucluse",
+"lon": 5.058,
+"lat": 44.247,
+"labels": [
+"pcc",
+"pbd"
+]
+},
+{
+"id": "brioude--haute-loire",
+"name": "Brioude",
+"dep": "Haute-Loire",
+"lon": 3.383,
+"lat": 45.293,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "chatillon-sur-chalaronne--ain",
+"name": "Châtillon-sur-Chalaronne",
+"dep": "Ain",
+"lon": 4.955,
+"lat": 46.126,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "crest--drome",
+"name": "Crest",
+"dep": "Drôme",
+"lon": 5.021,
+"lat": 44.733,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "issoire--puy-de-dome",
+"name": "Issoire",
+"dep": "Puy-de-Dôme",
+"lon": 3.239,
+"lat": 45.543,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "lapalisse--allier",
+"name": "Lapalisse",
+"dep": "Allier",
+"lon": 3.638,
+"lat": 46.265,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "le-puy-en-velay--haute-loire",
+"name": "Le Puy-en-Velay",
+"dep": "Haute-Loire",
+"lon": 3.888,
+"lat": 45.034,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "mauriac--cantal",
+"name": "Mauriac",
+"dep": "Cantal",
+"lon": 2.317,
+"lat": 45.215,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "nantua--ain",
+"name": "Nantua",
+"dep": "Ain",
+"lon": 5.614,
+"lat": 46.158,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "neris-les-bains--allier",
+"name": "Néris-les-Bains",
+"dep": "Allier",
+"lon": 2.674,
+"lat": 46.302,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "nyons--drome",
+"name": "Nyons",
+"dep": "Drôme",
+"lon": 5.13,
+"lat": 44.356,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "saint-galmier--loire",
+"name": "Saint-Galmier",
+"dep": "Loire",
+"lon": 4.318,
+"lat": 45.606,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "saint-symphorien-sur-coise--rhone",
+"name": "Saint-Symphorien-sur-Coise",
+"dep": "Rhône",
+"lon": 4.45,
+"lat": 45.631,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "thones--haute-savoie",
+"name": "Thônes",
+"dep": "Haute-Savoie",
+"lon": 6.332,
+"lat": 45.885,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "trevoux--ain",
+"name": "Trévoux",
+"dep": "Ain",
+"lon": 4.772,
+"lat": 45.941,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "vals-les-bains--ardeche",
+"name": "Vals-les-Bains",
+"dep": "Ardèche",
+"lon": 4.34,
+"lat": 44.67,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "dinan--cotes-d-armor",
+"name": "Dinan",
+"dep": "Côtes-d'Armor",
+"lon": -2.047,
+"lat": 48.444,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "fougeres--ille-et-vilaine",
+"name": "Fougères",
+"dep": "Ille-et-Vilaine",
+"lon": -1.194,
+"lat": 48.351,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "pontivy--morbihan",
+"name": "Pontivy",
+"dep": "Morbihan",
+"lon": -2.973,
+"lat": 48.073,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "saint-renan--finistere",
+"name": "Saint-Renan",
+"dep": "Finistère",
+"lon": -4.62,
+"lat": 48.425,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "vitre--ille-et-vilaine",
+"name": "Vitré",
+"dep": "Ille-et-Vilaine",
+"lon": -1.193,
+"lat": 48.118,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "autun--saone-et-loire",
+"name": "Autun",
+"dep": "Saône-et-Loire",
+"lon": 4.311,
+"lat": 46.943,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "avallon--yonne",
+"name": "Avallon",
+"dep": "Yonne",
+"lon": 3.912,
+"lat": 47.485,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "chatillon-sur-seine--cote-d-or",
+"name": "Châtillon-sur-Seine",
+"dep": "Côte-d'Or",
+"lon": 4.589,
+"lat": 47.86,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "joigny--yonne",
+"name": "Joigny",
+"dep": "Yonne",
+"lon": 3.406,
+"lat": 48.008,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "louhans--saone-et-loire",
+"name": "Louhans",
+"dep": "Saône-et-Loire",
+"lon": 5.232,
+"lat": 46.635,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "luxeuil-les-bains--haute-saone",
+"name": "Luxeuil-les-Bains",
+"dep": "Haute-Saône",
+"lon": 6.359,
+"lat": 47.824,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "pontarlier--doubs",
+"name": "Pontarlier",
+"dep": "Doubs",
+"lon": 6.382,
+"lat": 46.909,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "saint-claude--jura",
+"name": "Saint-Claude",
+"dep": "Jura",
+"lon": 5.863,
+"lat": 46.407,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "beaugency--loiret",
+"name": "Beaugency",
+"dep": "Loiret",
+"lon": 1.643,
+"lat": 47.782,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "chateaudun--eure-et-loir",
+"name": "Châteaudun",
+"dep": "Eure-et-Loir",
+"lon": 1.325,
+"lat": 48.077,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "chinon--indre-et-loire",
+"name": "Chinon",
+"dep": "Indre-et-Loire",
+"lon": 0.247,
+"lat": 47.17,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "loches--indre-et-loire",
+"name": "Loches",
+"dep": "Indre-et-Loire",
+"lon": 0.974,
+"lat": 47.12,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "mehun-sur-yevre--cher",
+"name": "Mehun-sur-Yèvre",
+"dep": "Cher",
+"lon": 2.219,
+"lat": 47.133,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "montargis--loiret",
+"name": "Montargis",
+"dep": "Loiret",
+"lon": 2.735,
+"lat": 47.995,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "nogent-le-rotrou--eure-et-loir",
+"name": "Nogent-le-Rotrou",
+"dep": "Eure-et-Loir",
+"lon": 0.807,
+"lat": 48.319,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "valencay--indre",
+"name": "Valençay",
+"dep": "Indre",
+"lon": 1.552,
+"lat": 47.159,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "bar-le-duc--meuse",
+"name": "Bar-le-Duc",
+"dep": "Meuse",
+"lon": 5.168,
+"lat": 48.758,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "commercy--meuse",
+"name": "Commercy",
+"dep": "Meuse",
+"lon": 5.546,
+"lat": 48.742,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "givet--ardennes",
+"name": "Givet",
+"dep": "Ardennes",
+"lon": 4.832,
+"lat": 50.138,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "langres--haute-marne",
+"name": "Langres",
+"dep": "Haute-Marne",
+"lon": 5.332,
+"lat": 47.864,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "luneville--meurthe-et-moselle",
+"name": "Lunéville",
+"dep": "Meurthe-et-Moselle",
+"lon": 6.508,
+"lat": 48.592,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "obernai--bas-rhin",
+"name": "Obernai",
+"dep": "Bas-Rhin",
+"lon": 7.474,
+"lat": 48.455,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "thann--haut-rhin",
+"name": "Thann",
+"dep": "Haut-Rhin",
+"lon": 7.093,
+"lat": 47.815,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "toul--meurthe-et-moselle",
+"name": "Toul",
+"dep": "Meurthe-et-Moselle",
+"lon": 5.889,
+"lat": 48.679,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "wissembourg--bas-rhin",
+"name": "Wissembourg",
+"dep": "Bas-Rhin",
+"lon": 7.958,
+"lat": 49.016,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "bergues--nord",
+"name": "Bergues",
+"dep": "Nord",
+"lon": 2.431,
+"lat": 50.967,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "gravelines--nord",
+"name": "Gravelines",
+"dep": "Nord",
+"lon": 2.143,
+"lat": 50.994,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "montreuil--pas-de-calais",
+"name": "Montreuil",
+"dep": "Pas-de-Calais",
+"lon": 1.779,
+"lat": 50.463,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "saint-amand-les-eaux--nord",
+"name": "Saint-Amand-les-Eaux",
+"dep": "Nord",
+"lon": 3.443,
+"lat": 50.442,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "saint-valery-sur-somme--somme",
+"name": "Saint-Valery-sur-Somme",
+"dep": "Somme",
+"lon": 1.616,
+"lat": 50.178,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "l-isle-adam--val-d-oise",
+"name": "L'Isle-Adam",
+"dep": "Val-d'Oise",
+"lon": 2.23,
+"lat": 49.104,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "moret-loing-et-orvanne--seine-et-marne",
+"name": "Moret-Loing-et-Orvanne",
+"dep": "Seine-et-Marne",
+"lon": 2.814,
+"lat": 48.354,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "provins--seine-et-marne",
+"name": "Provins",
+"dep": "Seine-et-Marne",
+"lon": 3.286,
+"lat": 48.563,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "aubusson--creuse",
+"name": "Aubusson",
+"dep": "Creuse",
+"lon": 2.164,
+"lat": 45.948,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "brantome--dordogne",
+"name": "Brantôme",
+"dep": "Dordogne",
+"lon": 0.637,
+"lat": 45.361,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "chauvigny--vienne",
+"name": "Chauvigny",
+"dep": "Vienne",
+"lon": 0.676,
+"lat": 46.558,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "jonzac--charente-maritime",
+"name": "Jonzac",
+"dep": "Charente-Maritime",
+"lon": -0.423,
+"lat": 45.445,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "la-rochefoucauld--charente",
+"name": "La Rochefoucauld",
+"dep": "Charente",
+"lon": 0.391,
+"lat": 45.737,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "lescar--pyrenees-atlantiques",
+"name": "Lescar",
+"dep": "Pyrénées-Atlantiques",
+"lon": -0.436,
+"lat": 43.341,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "loudun--vienne",
+"name": "Loudun",
+"dep": "Vienne",
+"lon": 0.1,
+"lat": 47.01,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "meymac--correze",
+"name": "Meymac",
+"dep": "Corrèze",
+"lon": 2.13,
+"lat": 45.55,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "saint-jean-d-angely--charente-maritime",
+"name": "Saint-Jean-d'Angély",
+"dep": "Charente-Maritime",
+"lon": -0.524,
+"lat": 45.94,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "saint-leonard-de-noblat--haute-vienne",
+"name": "Saint-Léonard-de-Noblat",
+"dep": "Haute-Vienne",
+"lon": 1.5,
+"lat": 45.842,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "saint-yrieix-la-perche--haute-vienne",
+"name": "Saint-Yrieix-la-Perche",
+"dep": "Haute-Vienne",
+"lon": 1.205,
+"lat": 45.518,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "sarlat-la-caneda--dordogne",
+"name": "Sarlat-la-Canéda",
+"dep": "Dordogne",
+"lon": 1.202,
+"lat": 44.901,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "thouars--deux-sevres",
+"name": "Thouars",
+"dep": "Deux-Sèvres",
+"lon": -0.197,
+"lat": 46.981,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "uzerche--correze",
+"name": "Uzerche",
+"dep": "Corrèze",
+"lon": 1.566,
+"lat": 45.425,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "eu--seine-maritime",
+"name": "Eu",
+"dep": "Seine-Maritime",
+"lon": 1.432,
+"lat": 50.042,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "forges-les-eaux--seine-maritime",
+"name": "Forges-les-Eaux",
+"dep": "Seine-Maritime",
+"lon": 1.575,
+"lat": 49.613,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "honfleur--calvados",
+"name": "Honfleur",
+"dep": "Calvados",
+"lon": 0.23,
+"lat": 49.41,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "pont-audemer--eure",
+"name": "Pont-Audemer",
+"dep": "Eure",
+"lon": 0.522,
+"lat": 49.344,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "amelie-les-bains-palalda--pyrenees-orientales",
+"name": "Amélie-les-Bains-Palalda",
+"dep": "Pyrénées-Orientales",
+"lon": 2.685,
+"lat": 42.448,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "figeac--lot",
+"name": "Figeac",
+"dep": "Lot",
+"lon": 2.024,
+"lat": 44.606,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "limoux--aude",
+"name": "Limoux",
+"dep": "Aude",
+"lon": 2.242,
+"lat": 43.046,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "mazamet--tarn",
+"name": "Mazamet",
+"dep": "Tarn",
+"lon": 2.389,
+"lat": 43.46,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "mende--lozere",
+"name": "Mende",
+"dep": "Lozère",
+"lon": 3.485,
+"lat": 44.53,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "pezenas--herault",
+"name": "Pézenas",
+"dep": "Hérault",
+"lon": 3.418,
+"lat": 43.461,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "revel--haute-garonne",
+"name": "Revel",
+"dep": "Haute-Garonne",
+"lon": 1.998,
+"lat": 43.469,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "rieux-volvestre--haute-garonne",
+"name": "Rieux-Volvestre",
+"dep": "Haute-Garonne",
+"lon": 1.199,
+"lat": 43.252,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "villefranche-de-rouergue--aveyron",
+"name": "Villefranche-de-Rouergue",
+"dep": "Aveyron",
+"lon": 2.035,
+"lat": 44.353,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "chateau-gontier--mayenne",
+"name": "Château-Gontier",
+"dep": "Mayenne",
+"lon": -0.736,
+"lat": 47.828,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "clisson--loire-atlantique",
+"name": "Clisson",
+"dep": "Loire-Atlantique",
+"lon": -1.273,
+"lat": 47.096,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "fontenay-le-comte--vendee",
+"name": "Fontenay-le-Comte",
+"dep": "Vendée",
+"lon": -0.801,
+"lat": 46.457,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "la-fleche--sarthe",
+"name": "La Flèche",
+"dep": "Sarthe",
+"lon": -0.069,
+"lat": 47.695,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "aups--var",
+"name": "Aups",
+"dep": "Var",
+"lon": 6.212,
+"lat": 43.62,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "biot--alpes-maritimes",
+"name": "Biot",
+"dep": "Alpes-Maritimes",
+"lon": 7.077,
+"lat": 43.629,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "greoux-les-bains--alpes-de-haute-provence",
+"name": "Gréoux-les-Bains",
+"dep": "Alpes-de-Haute-Provence",
+"lon": 5.857,
+"lat": 43.762,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "grimaud--var",
+"name": "Grimaud",
+"dep": "Var",
+"lon": 6.523,
+"lat": 43.279,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "l-argentiere-la-bessee--hautes-alpes",
+"name": "L'Argentière-la-Bessée",
+"dep": "Hautes-Alpes",
+"lon": 6.472,
+"lat": 44.781,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "ollioules--var",
+"name": "Ollioules",
+"dep": "Var",
+"lon": 5.848,
+"lat": 43.135,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "pernes-les-fontaines--vaucluse",
+"name": "Pernes-les-Fontaines",
+"dep": "Vaucluse",
+"lon": 5.041,
+"lat": 43.994,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "saint-cyr-sur-mer--var",
+"name": "Saint-Cyr-sur-Mer",
+"dep": "Var",
+"lon": 5.709,
+"lat": 43.166,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "sisteron--alpes-de-haute-provence",
+"name": "Sisteron",
+"dep": "Alpes-de-Haute-Provence",
+"lon": 5.922,
+"lat": 44.205,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "tende--alpes-maritimes",
+"name": "Tende",
+"dep": "Alpes-Maritimes",
+"lon": 7.546,
+"lat": 44.101,
+"labels": [
+"pbd"
+]
+},
+{
+"id": "aven-d-orgnac--ardeche",
+"name": "Aven d'Orgnac",
+"dep": "Ardèche",
+"lon": 4.42,
+"lat": 44.31,
+"labels": [
+"gsf"
+]
+},
+{
+"id": "chaine-des-puys-puy-de-dome--puy-de-dome",
+"name": "Chaîne des Puys - Puy de Dôme",
+"dep": "Puy-de-Dôme",
+"lon": 2.96,
+"lat": 45.77,
+"labels": [
+"gsf"
+]
+},
+{
+"id": "cirque-de-sixt-fer-a-cheval--haute-savoie",
+"name": "Cirque de Sixt-Fer-à-Cheval",
+"dep": "Haute-Savoie",
+"lon": 6.78,
+"lat": 46.05,
+"labels": [
+"gsf-projet"
+]
+},
+{
+"id": "gorges-de-l-ardeche--ardeche",
+"name": "Gorges de l'Ardèche",
+"dep": "Ardèche",
+"lon": 4.45,
+"lat": 44.33,
+"labels": [
+"gsf-projet"
+]
+},
+{
+"id": "monts-gerbier-mezenc--ardeche",
+"name": "Monts Gerbier-Mézenc",
+"dep": "Ardèche",
+"lon": 4.2,
+"lat": 44.88,
+"labels": [
+"gsf-projet"
+]
+},
+{
+"id": "puy-mary-volcan-du-cantal--cantal",
+"name": "Puy Mary - Volcan du Cantal",
+"dep": "Cantal",
+"lon": 2.68,
+"lat": 45.11,
+"labels": [
+"gsf"
+]
+},
+{
+"id": "ballon-d-alsace--territoire-de-belfort",
+"name": "Ballon d'Alsace",
+"dep": "Territoire de Belfort",
+"lon": 6.84,
+"lat": 47.82,
+"labels": [
+"gsf-projet"
+]
+},
+{
+"id": "bibracte-morvan-des-sommets--saone-et-loire",
+"name": "Bibracte - Morvan des sommets",
+"dep": "Saône-et-Loire",
+"lon": 4.04,
+"lat": 46.92,
+"labels": [
+"gsf"
+]
+},
+{
+"id": "solutre-pouilly-vergisson--saone-et-loire",
+"name": "Solutré Pouilly Vergisson",
+"dep": "Saône-et-Loire",
+"lon": 4.72,
+"lat": 46.3,
+"labels": [
+"gsf"
+]
+},
+{
+"id": "vallee-du-herisson--jura",
+"name": "Vallée du Hérisson",
+"dep": "Jura",
+"lon": 5.87,
+"lat": 46.62,
+"labels": [
+"gsf-projet"
+]
+},
+{
+"id": "vignoble-et-reculees-du-jura--jura",
+"name": "Vignoble et reculées du Jura",
+"dep": "Jura",
+"lon": 5.65,
+"lat": 46.75,
+"labels": [
+"gsf-projet"
+]
+},
+{
+"id": "cap-d-erquy-cap-frehel--cotes-d-armor",
+"name": "Cap d'Erquy - Cap Fréhel",
+"dep": "Côtes-d'Armor",
+"lon": -2.38,
+"lat": 48.66,
+"labels": [
+"gsf"
+]
+},
+{
+"id": "dunes-sauvages-de-gavres-a-quiberon--morbihan",
+"name": "Dunes sauvages de Gâvres à Quiberon",
+"dep": "Morbihan",
+"lon": -3.18,
+"lat": 47.6,
+"labels": [
+"gsf"
+]
+},
+{
+"id": "pointe-du-raz-en-cap-sizun--finistere",
+"name": "Pointe du Raz en Cap Sizun",
+"dep": "Finistère",
+"lon": -4.74,
+"lat": 48.04,
+"labels": [
+"gsf"
+]
+},
+{
+"id": "presqu-ile-de-crozon--finistere",
+"name": "Presqu'île de Crozon",
+"dep": "Finistère",
+"lon": -4.5,
+"lat": 48.25,
+"labels": [
+"gsf-projet"
+]
+},
+{
+"id": "bonifacio--corse-du-sud",
+"name": "Bonifacio",
+"dep": "Corse-du-Sud",
+"lon": 9.16,
+"lat": 41.39,
+"labels": [
+"gsf-projet"
+]
+},
+{
+"id": "conca-d-oro-patrimonio--haute-corse",
+"name": "Conca d'Oro - Patrimonio",
+"dep": "Haute-Corse",
+"lon": 9.33,
+"lat": 42.7,
+"labels": [
+"gsf"
+]
+},
+{
+"id": "iles-sanguinaires-la-parata--corse-du-sud",
+"name": "Îles Sanguinaires - La Parata",
+"dep": "Corse-du-Sud",
+"lon": 8.6,
+"lat": 41.89,
+"labels": [
+"gsf"
+]
+},
+{
+"id": "baie-de-somme--somme",
+"name": "Baie de Somme",
+"dep": "Somme",
+"lon": 1.62,
+"lat": 50.22,
+"labels": [
+"gsf"
+]
+},
+{
+"id": "deux-caps-blanc-nez-gris-nez--pas-de-calais",
+"name": "Deux Caps Blanc-Nez Gris-Nez",
+"dep": "Pas-de-Calais",
+"lon": 1.62,
+"lat": 50.89,
+"labels": [
+"gsf"
+]
+},
+{
+"id": "dunes-de-flandre--nord",
+"name": "Dunes de Flandre",
+"dep": "Nord",
+"lon": 2.5,
+"lat": 51.08,
+"labels": [
+"gsf"
+]
+},
+{
+"id": "falaises-d-etretat--seine-maritime",
+"name": "Falaises d'Étretat",
+"dep": "Seine-Maritime",
+"lon": 0.2,
+"lat": 49.71,
+"labels": [
+"gsf-projet"
+]
+},
+{
+"id": "la-hague--manche",
+"name": "La Hague",
+"dep": "Manche",
+"lon": -1.9,
+"lat": 49.7,
+"labels": [
+"gsf-projet"
+]
+},
+{
+"id": "dune-du-pilat--gironde",
+"name": "Dune du Pilat",
+"dep": "Gironde",
+"lon": -1.21,
+"lat": 44.59,
+"labels": [
+"gsf-projet"
+]
+},
+{
+"id": "estuaire-de-la-charente-rochefort--charente-maritime",
+"name": "Estuaire de la Charente - Rochefort",
+"dep": "Charente-Maritime",
+"lon": -1.0,
+"lat": 45.94,
+"labels": [
+"gsf"
+]
+},
+{
+"id": "marais-de-brouage--charente-maritime",
+"name": "Marais de Brouage",
+"dep": "Charente-Maritime",
+"lon": -1.1,
+"lat": 45.84,
+"labels": [
+"gsf-projet"
+]
+},
+{
+"id": "marais-poitevin--vendee",
+"name": "Marais poitevin",
+"dep": "Vendée",
+"lon": -0.75,
+"lat": 46.32,
+"labels": [
+"gsf"
+]
+},
+{
+"id": "vallee-de-la-vezere--dordogne",
+"name": "Vallée de la Vézère",
+"dep": "Dordogne",
+"lon": 1.02,
+"lat": 44.94,
+"labels": [
+"gsf"
+]
+},
+{
+"id": "havre-du-payre--vendee",
+"name": "Havre du Payré",
+"dep": "Vendée",
+"lon": -1.64,
+"lat": 46.43,
+"labels": [
+"gsf-projet"
+]
+},
+{
+"id": "camargue-gardoise--gard",
+"name": "Camargue gardoise",
+"dep": "Gard",
+"lon": 4.2,
+"lat": 43.55,
+"labels": [
+"gsf"
+]
+},
+{
+"id": "canal-du-midi-a-beziers--herault",
+"name": "Canal du Midi à Béziers",
+"dep": "Hérault",
+"lon": 3.2,
+"lat": 43.34,
+"labels": [
+"gsf-projet"
+]
+},
+{
+"id": "cirque-de-gavarnie--hautes-pyrenees",
+"name": "Cirque de Gavarnie",
+"dep": "Hautes-Pyrénées",
+"lon": -0.01,
+"lat": 42.7,
+"labels": [
+"gsf-projet"
+]
+},
+{
+"id": "cirque-de-navacelles--gard",
+"name": "Cirque de Navacelles",
+"dep": "Gard",
+"lon": 3.52,
+"lat": 43.89,
+"labels": [
+"gsf"
+]
+},
+{
+"id": "cite-de-carcassonne--aude",
+"name": "Cité de Carcassonne",
+"dep": "Aude",
+"lon": 2.36,
+"lat": 43.21,
+"labels": [
+"gsf-projet"
+]
+},
+{
+"id": "cite-de-minerve--herault",
+"name": "Cité de Minerve",
+"dep": "Hérault",
+"lon": 2.75,
+"lat": 43.35,
+"labels": [
+"gsf"
+]
+},
+{
+"id": "conques-vallees-du-lot-et-du-dourdou--aveyron",
+"name": "Conques - vallées du Lot et du Dourdou",
+"dep": "Aveyron",
+"lon": 2.4,
+"lat": 44.6,
+"labels": [
+"gsf-projet"
+]
+},
+{
+"id": "gorges-de-l-herault-saint-guilhem--herault",
+"name": "Gorges de l'Hérault - Saint-Guilhem",
+"dep": "Hérault",
+"lon": 3.55,
+"lat": 43.73,
+"labels": [
+"gsf"
+]
+},
+{
+"id": "gorges-du-gardon--gard",
+"name": "Gorges du Gardon",
+"dep": "Gard",
+"lon": 4.45,
+"lat": 43.95,
+"labels": [
+"gsf-projet"
+]
+},
+{
+"id": "gorges-du-tarn-de-la-jonte-et-causses--lozere",
+"name": "Gorges du Tarn, de la Jonte et Causses",
+"dep": "Lozère",
+"lon": 3.3,
+"lat": 44.27,
+"labels": [
+"gsf"
+]
+},
+{
+"id": "massif-du-canigo--pyrenees-orientales",
+"name": "Massif du Canigó",
+"dep": "Pyrénées-Orientales",
+"lon": 2.46,
+"lat": 42.52,
+"labels": [
+"gsf"
+]
+},
+{
+"id": "montsegur--ariege",
+"name": "Montségur",
+"dep": "Ariège",
+"lon": 1.83,
+"lat": 42.88,
+"labels": [
+"gsf-projet"
+]
+},
+{
+"id": "pont-du-gard--gard",
+"name": "Pont du Gard",
+"dep": "Gard",
+"lon": 4.54,
+"lat": 43.95,
+"labels": [
+"gsf-projet"
+]
+},
+{
+"id": "salagou-cirque-de-moureze--herault",
+"name": "Salagou - Cirque de Mourèze",
+"dep": "Hérault",
+"lon": 3.37,
+"lat": 43.65,
+"labels": [
+"gsf"
+]
+},
+{
+"id": "concors-sainte-victoire--bouches-du-rhone",
+"name": "Concors Sainte-Victoire",
+"dep": "Bouches-du-Rhône",
+"lon": 5.6,
+"lat": 43.53,
+"labels": [
+"gsf"
+]
+},
+{
+"id": "fontaine-de-vaucluse--vaucluse",
+"name": "Fontaine-de-Vaucluse",
+"dep": "Vaucluse",
+"lon": 5.13,
+"lat": 43.92,
+"labels": [
+"gsf-projet"
+]
+},
+{
+"id": "gorges-du-verdon--alpes-de-haute-provence",
+"name": "Gorges du Verdon",
+"dep": "Alpes-de-Haute-Provence",
+"lon": 6.35,
+"lat": 43.76,
+"labels": [
+"gsf-projet"
+]
+},
+{
+"id": "massif-de-l-esterel--var",
+"name": "Massif de l'Estérel",
+"dep": "Var",
+"lon": 6.88,
+"lat": 43.48,
+"labels": [
+"gsf-projet"
+]
+},
+{
+"id": "massif-des-ocres--vaucluse",
+"name": "Massif des Ocres",
+"dep": "Vaucluse",
+"lon": 5.3,
+"lat": 43.9,
+"labels": [
+"gsf-projet"
+]
+},
+{
+"id": "presqu-ile-de-giens-salins-d-hyeres--var",
+"name": "Presqu'île de Giens - Salins d'Hyères",
+"dep": "Var",
+"lon": 6.13,
+"lat": 43.06,
+"labels": [
+"gsf-projet"
+]
+}
+]
