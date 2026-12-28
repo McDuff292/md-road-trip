@@ -11,7 +11,7 @@ import { makeDrawer, isPhone } from './drawer.js';
 let drawer = null, sheet = null;   // volets du téléphone : liste et fiche
 import { googleLinks, googleTo, googlePlace, wazeLink, printRoadbook, trimIntro } from './export.js';
 
-export const VERSION = '2026-12-28 · 12';
+export const VERSION = '2026-12-28 · 13';
 
 const state = {
   view: 'route',
@@ -789,8 +789,9 @@ async function openPlace(p, opts = {}) {
         </div>
         ${controls(id)}
       </div>
-      ${photos.length ? `<div class="galw"><div class="gal" id="gal" tabindex="0" aria-label="Photos, faites défiler">${photos.map((ph, i) => `<figure><img src="${esc(ph.src)}" alt="${esc(ph.caption || p.name)}" loading="${i < 2 ? 'eager' : 'lazy'}" onerror="this.parentNode.remove()"></figure>`).join('')}</div>
-        ${photos.length > 1 ? `<button type="button" class="gal-b prev" data-gal="-1" aria-label="Photo précédente">‹</button><button type="button" class="gal-b next" data-gal="1" aria-label="Photo suivante">›</button><span class="gal-n" id="galn">1 / ${photos.length}</span>` : ''}</div>`
+      ${photos.length ? `<div class="galw" id="galw" tabindex="0" aria-label="Photos : balayez ou utilisez les flèches">
+        <img class="gimg" id="gimg" src="${esc(photos[0].src)}" alt="${esc(photos[0].caption || p.name)}" decoding="async">
+        ${photos.length > 1 ? `<button type="button" class="gal-b prev" data-gal="-1" aria-label="Photo précédente" hidden>‹</button><button type="button" class="gal-b next" data-gal="1" aria-label="Photo suivante">›</button><span class="gal-n" id="galn">1 / ${photos.length}</span>` : ''}</div>`
         : `<div class="ph none">${d === undefined ? 'Chargement des photos…' : 'Pas de photo trouvée'}</div>`}
       <div class="pb">
         ${own ? `<div class="own"><h3>Pourquoi s'y arrêter</h3><p class="desc">${esc(own.why)}</p>
@@ -804,15 +805,29 @@ async function openPlace(p, opts = {}) {
     $('[data-choose]', root)?.addEventListener('click', () => opts.choose());
     const here = { name: p.name, dep: p.dep || '', lat: p.lat, lon: p.lon, placeId: id || null };
     $$('[data-a]', root).forEach(b => b.addEventListener('click', () => placeAction(b.dataset.a, here, pl)));
-    const gal = $('#gal', root);
-    if (gal && photos.length > 1) {
-      const idx = () => Math.round(gal.scrollLeft / gal.clientWidth);
-      const upd = () => { const i = idx(), n = $$('#gal figure', root).length; $('#galn', root).textContent = `${i + 1} / ${n}`; $('.prev', root).hidden = i === 0; $('.next', root).hidden = i >= n - 1; };
-      const goTo = i => gal.scrollTo({ left: Math.max(0, Math.min(photos.length - 1, i)) * gal.clientWidth, behavior: 'smooth' });
-      $$('[data-gal]', root).forEach(b => b.addEventListener('click', () => goTo(idx() + +b.dataset.gal)));
-      gal.addEventListener('scroll', debounce(upd, 60));
-      gal.addEventListener('keydown', e => { if (e.key === 'ArrowRight') goTo(idx() + 1); if (e.key === 'ArrowLeft') goTo(idx() - 1); });
-      upd();
+    // Une seule photo affichée à la fois (balayage ou flèches) : pas de défilement horizontal imbriqué,
+    // que Safari sur iPhone dessinait mal dans le volet (deuxième photo coupée, reste noir).
+    const wrap = $('#galw', root), img = $('#gimg', root);
+    if (wrap) {
+      const list = photos.slice(); let i = 0;
+      const show = k => {
+        i = Math.max(0, Math.min(list.length - 1, k));
+        img.src = list[i].src; img.alt = list[i].caption || p.name;
+        const n = $('#galn', root); if (n) n.textContent = `${i + 1} / ${list.length}`;
+        const pv = $('.prev', root), nx = $('.next', root);
+        if (pv) pv.hidden = i === 0; if (nx) nx.hidden = i >= list.length - 1;
+        if (list[i + 1]) new Image().src = list[i + 1].src;   // on prépare la suivante
+      };
+      img.onerror = () => { list.splice(i, 1); if (!list.length) { wrap.outerHTML = '<div class="ph none">Pas de photo trouvée</div>'; return; } show(i); };
+      $$('[data-gal]', root).forEach(b => b.addEventListener('click', () => show(i + +b.dataset.gal)));
+      wrap.addEventListener('keydown', e => { if (e.key === 'ArrowRight') show(i + 1); if (e.key === 'ArrowLeft') show(i - 1); });
+      let x0 = null, y0 = 0;
+      wrap.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+      wrap.addEventListener('touchend', e => {
+        if (x0 === null) return; const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) show(i + (dx < 0 ? 1 : -1));
+      });
+      if (list[1]) new Image().src = list[1].src;
     }
   };
   render(undefined);
