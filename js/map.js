@@ -6,7 +6,7 @@ import * as store from './store.js';
 export const GREEN = '#0f4d2f';
 export const TRIP_COLORS = ['#0f4d2f', '#8c1f2b', '#1f4e79', '#b07a1a'];   // vert anglais, bordeaux, bleu marine, laiton
 
-let map, placesLayer, routeLayer, meLayer, hiLayer, onPlaceClick = () => {}, onMapPick = null;
+let map, placesLayer, routeLayer, meLayer, hiLayer, foundLayer, onPlaceClick = () => {}, onMapPick = null;
 
 export function initMap(el) {
   map = L.map(el, { zoomControl: true, attributionControl: true }).setView([46.6, 2.4], 5.6);
@@ -18,6 +18,7 @@ export function initMap(el) {
   routeLayer = L.layerGroup().addTo(map);
   meLayer = L.layerGroup().addTo(map);
   hiLayer = L.layerGroup().addTo(map);
+  foundLayer = L.layerGroup().addTo(map);
   map.on('click', e => { if (onMapPick) { const f = onMapPick; onMapPick = null; el.classList.remove('picking'); f({ lat: e.latlng.lat, lon: e.latlng.lng }); } });
   return map;
 }
@@ -138,6 +139,24 @@ export function highlight(p, from, { coords, onClick } = {}) {
   if (onClick) { m.on('click', onClick); m.getTooltip().on('click', onClick); }
   if (!map.getBounds().contains([p.lat, p.lon])) map.panTo([p.lat, p.lon]);
 }
+
+/** Ajoute un élément HTML par-dessus la carte (les touchers ne traversent pas jusqu'à la carte). */
+export function addOverlay(el, position = 'topright') {
+  const C = L.Control.extend({ onAdd() { L.DomEvent.disableClickPropagation(el); L.DomEvent.disableScrollPropagation(el); return el; } });
+  new C({ position }).addTo(map);
+}
+
+/** Résultat de la recherche : centre la carte, épingle le lieu et ouvre une bulle (contenu HTML fourni). */
+export function showFound(p, html, onOpen) {
+  foundLayer.clearLayers();
+  if (!p) return;
+  const m = L.marker([p.lat, p.lon], { icon: L.divIcon({ className: 'found-pin', html: '<span></span>', iconSize: [26, 34], iconAnchor: [13, 32], popupAnchor: [0, -30] }) }).addTo(foundLayer);
+  const el = document.createElement('div'); el.className = 'found-pop'; el.innerHTML = html;
+  m.bindPopup(el, { closeButton: true, autoPan: true, maxWidth: 260 });
+  map.flyTo([p.lat, p.lon], Math.max(map.getZoom(), p.placeId ? 12 : 11), { duration: 0.8 });
+  map.once('moveend', () => { m.openPopup(); onOpen?.(el); });
+}
+export const clearFound = () => foundLayer.clearLayers();
 
 export function focus(p, z = 11) { map.setView([p.lat, p.lon], Math.max(map.getZoom(), z)); }
 export function clearTrip() { routeLayer.clearLayers(); hiLayer.clearLayers(); }

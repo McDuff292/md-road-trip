@@ -3,7 +3,7 @@
   "short_name": "MD Road Trip",
   "description": "Road trips par les petites routes, avec des pauses dans les plus beaux villages de France.",
   "lang": "fr",
-  "start_url": "./#route",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#0d3b24",

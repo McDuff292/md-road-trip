@@ -8,7 +8,7 @@ import { planRoute, aroundMe, proposeLoops, exactTrip, estSpeed } from './planne
 import { describe } from './wiki.js';
 import { googleLinks, googleTo, googlePlace, wazeLink, printRoadbook } from './export.js';
 
-export const VERSION = '2026-12-26 · 8';
+export const VERSION = '2026-12-28 · 9';
 
 const state = {
   view: 'route',
@@ -47,7 +47,11 @@ async function guard(fn) {
   } finally { busy(false); }
 }
 
+/** Position de l'utilisateur : simulée tant que le réglage n'est pas passé au GPS. */
+const simPos = () => { const ps = store.settings().position; return ps?.mode === 'sim' ? ps.sim : null; };
 function locate() {
+  const sim = simPos();
+  if (sim) return Promise.resolve({ name: sim.name, lat: sim.lat, lon: sim.lon, me: true, sim: true });
   return new Promise((res, rej) => {
     if (!navigator.geolocation) return rej(new Error('Localisation non disponible sur cet appareil.'));
     navigator.geolocation.getCurrentPosition(
@@ -55,6 +59,80 @@ function locate() {
       () => rej(new Error('Position refusée ou introuvable. Autorisez la localisation ou tapez une ville.')),
       { enableHighAccuracy: false, timeout: 12000, maximumAge: 300000 });
   });
+}
+
+/** Suggestions locales : villes exactes, lieux labellisés, puis communes. */
+async function localSuggest(q, n = 8) {
+  await loadCommunes();
+  const nq = q.toLowerCase();
+  const labelled = allPlaces().filter(p => p.name.toLowerCase().includes(nq)).slice(0, 3)
+    .map(p => ({ name: p.name, dep: '', detail: `${p.dep} · ${LABELS[p.labels.find(l => l !== 'vpf') || p.labels[0]].short}`, lat: p.lat, lon: p.lon, placeId: p.id }));
+  const local = searchCommunes(q, 6).map(c => ({ name: c.name, dep: c.dep, detail: DEPS[c.dep] || c.dep, lat: c.lat, lon: c.lon }));
+  // « Rennes » = la ville, pas Rennes-le-Château ; un lieu labellisé du même nom passe devant la commune (il a une fiche).
+  const same = (a, b) => a.name.toLowerCase() === b.name.toLowerCase() && Math.abs(a.lat - b.lat) < 0.05 && Math.abs(a.lon - b.lon) < 0.05;
+  const exactL = labelled.filter(l => l.name.toLowerCase() === nq);
+  const exact = local.filter(c => c.name.toLowerCase() === nq && !labelled.some(l => same(l, c)));
+  return [...exactL, ...exact, ...labelled.filter(l => !exactL.includes(l)), ...local.filter(c => !exact.includes(c) && !labelled.some(l => same(l, c)))].slice(0, n);
+}
+/** Adresses en plus, via ORS (si une clé est réglée). */
+async function remoteSuggest(q, have = []) {
+  if (!store.settings().orsKey || q.length < 4) return [];
+  try {
+    const g = await ors.geocode(q);
+    return g.filter(x => !have.some(i => i.name === x.name)).slice(0, 4).map(x => ({ ...x, detail: x.detail || 'Adresse' }));
+  } catch { return []; }   // la recherche locale suffit
+}
+
+/** Loupe au-dessus de la carte : chercher un lieu, le voir sur la carte, puis fiche / autour d'ici / y aller. */
+function mapSearch() {
+  const box = document.createElement('div');
+  box.className = 'msearch';
+  box.innerHTML = `
+    <button type="button" class="ms-btn" aria-label="Rechercher un lieu sur la carte" aria-expanded="false">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+    <div class="ms-panel" hidden>
+      <input type="search" placeholder="Village, ville ou adresse" autocomplete="off" aria-label="Rechercher un lieu">
+      <button type="button" class="ms-x" aria-label="Fermer la recherche">×</button>
+      <ul role="listbox" hidden></ul>
+    </div>`;
+  mapx.addOverlay(box, 'topright');
+  const btn = $('.ms-btn', box), panel = $('.ms-panel', box), inp = $('input', box), ul = $('ul', box);
+  let items = [], cur = -1, seq = 0;
+  const open = on => { panel.hidden = !on; btn.hidden = on; btn.setAttribute('aria-expanded', String(on)); if (on) setTimeout(() => inp.focus(), 30); else { ul.hidden = true; inp.blur(); } };
+  const render = () => { ul.innerHTML = items.map((x, i) => `<li role="option" data-i="${i}" aria-selected="${i === cur}"><span>${esc(x.name)}</span><small>${esc(x.detail || '')}</small></li>`).join(''); ul.hidden = !items.length; };
+  const lookup = debounce(async () => {
+    const q = inp.value.trim(), my = ++seq;
+    if (q.length < 2) { items = []; render(); return; }
+    items = await localSuggest(q); if (my !== seq) return; cur = items.length ? 0 : -1; render();
+    const extra = await remoteSuggest(q, items);
+    if (my === seq && extra.length) { items = [...items, ...extra].slice(0, 10); render(); }
+  }, 180);
+  const choose = x => {
+    open(false); inp.value = '';
+    const p = x.placeId && placeById(x.placeId);
+    const where = { name: x.name, dep: x.dep || '', lat: x.lat, lon: x.lon, placeId: x.placeId || null };
+    const html = `<b>${esc(x.name)}</b><small>${esc(x.detail || '')}</small>
+      <div class="fp-acts">${p ? '<button type="button" class="btn" data-a="fiche">Fiche</button>' : ''}
+        <button type="button" class="btn" data-a="around">Autour d'ici</button>
+        <button type="button" class="btn primary" data-a="go">Y aller</button></div>`;
+    mapx.showFound(where, html, el => el.onclick = e => {
+      const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return;
+      if (a === 'fiche') openPlace(p);
+      else if (a === 'around') { mapx.clearFound(); Object.assign(state.around, { pos: where, res: null, hi: null, autoDone: false }); go('around'); runAround(); }
+      else if (a === 'go') { mapx.clearFound(); const r = state.route; r.B = where; r.trip = null; r.overrides = {};
+        locate().catch(() => null).then(me => { if (me && (!r.A || r.A.me)) r.A = me; go('route'); toast(r.A ? 'Départ et arrivée réglés : choisissez le découpage puis calculez.' : 'Arrivée réglée : choisissez le départ puis calculez.'); }); }
+    });
+  };
+  btn.onclick = () => open(true);
+  $('.ms-x', box).onclick = () => { open(false); inp.value = ''; items = []; render(); };
+  inp.addEventListener('input', lookup);
+  inp.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown' && items.length) { cur = (cur + 1) % items.length; render(); e.preventDefault(); }
+    else if (e.key === 'ArrowUp' && items.length) { cur = (cur - 1 + items.length) % items.length; render(); e.preventDefault(); }
+    else if (e.key === 'Enter') { e.preventDefault(); if (items[cur]) choose(items[cur]); }
+    else if (e.key === 'Escape') open(false);
+  });
+  ul.addEventListener('pointerdown', e => { const li = e.target.closest('li'); if (li) { e.preventDefault(); choose(items[+li.dataset.i]); } });
 }
 
 /** Champ de recherche de lieu : lieux labellisés et communes (local), adresses via ORS. */
@@ -71,7 +149,7 @@ function placeField(root, { label, get, set, allowMe = true, allowPick = true })
     </div>`;
   const inp = $('input', root), ul = $('ul', root);
   let items = [], cur = -1, seq = 0;
-  const show = v => { inp.value = v ? (v.me ? 'Ma position' : v.name) : ''; };
+  const show = v => { inp.value = v ? (v.me ? (v.sim ? `Ma position (simulée : ${v.name})` : 'Ma position') : v.name) : ''; };
   show(get());
   const close = () => { ul.hidden = true; inp.setAttribute('aria-expanded', 'false'); };
   const render = () => {
@@ -82,22 +160,10 @@ function placeField(root, { label, get, set, allowMe = true, allowPick = true })
   const lookup = debounce(async () => {
     const q = inp.value.trim(), my = ++seq;
     if (q.length < 2) { items = []; render(); return; }
-    await loadCommunes();
-    const labelled = allPlaces().filter(p => p.name.toLowerCase().includes(q.toLowerCase())).slice(0, 3)
-      .map(p => ({ name: p.name, dep: '', detail: `${p.dep} · ${LABELS[p.labels[0]].short}`, lat: p.lat, lon: p.lon, placeId: p.id }));
-    const local = searchCommunes(q, 6).map(c => ({ name: c.name, dep: c.dep, detail: DEPS[c.dep] || c.dep, lat: c.lat, lon: c.lon }));
-    const nq = q.toLowerCase();
-    const exact = local.filter(c => c.name.toLowerCase() === nq);   // « Rennes » = la ville, pas Rennes-le-Château
-    items = [...exact, ...labelled, ...local.filter(c => !exact.includes(c) && !labelled.some(l => l.name === c.name))].slice(0, 8);
+    items = await localSuggest(q);
     cur = items.length ? 0 : -1; render();
-    if (store.settings().orsKey && q.length >= 4) {
-      try {
-        const g = await ors.geocode(q);
-        if (my !== seq) return;
-        const extra = g.filter(x => !items.some(i => i.name === x.name)).slice(0, 4).map(x => ({ ...x, detail: x.detail || 'Adresse' }));
-        items = [...items, ...extra].slice(0, 10); render();
-      } catch { /* la recherche locale suffit */ }
-    }
+    const extra = await remoteSuggest(q, items);
+    if (my === seq && extra.length) { items = [...items, ...extra].slice(0, 10); render(); }
   }, 180);
   inp.addEventListener('input', lookup);
   inp.addEventListener('keydown', e => {
@@ -338,6 +404,7 @@ function viewAround() {
       <div class="lim" id="limh"><label class="lbl" for="maxh">Trajet maximum : <b id="maxhv"></b></label><input type="range" id="maxh" min="0.25" max="3" step="0.25"></div>
       <div class="lim" id="limkm"><label class="lbl" for="maxkm">Distance maximum : <b id="maxkmv"></b></label><input type="range" id="maxkm" min="10" max="250" step="10"></div>
       <button type="button" class="btn primary wide" id="go">Trouver des villages</button>
+      ${simPos() ? `<p class="hint simnote">📍 Position simulée : <b>${esc(simPos().name)}</b>. Pour utiliser le GPS du téléphone : ⚙ Réglages › Position.</p>` : ''}
     </section>
     <section class="card" id="out" hidden></section>`;
   placeField($('#fp'), { label: 'Point de départ', get: () => a.pos, set: v => { a.pos = v; a.res = null; drawZone(true); } });
@@ -355,8 +422,17 @@ function viewAround() {
   $('#go').onclick = () => runAround();
   mapx.clearTrip();
   if (a.res) renderAround(false);
-  else if (a.pos) drawZone(true);
+  else if (a.pos) { drawZone(true); autoAround(); }
   else locate().then(p => { a.pos = p; viewAround(); }).catch(() => {});
+}
+
+/** À l'ouverture de l'app : lance tout seul la recherche autour de la position (une fois). */
+function autoAround() {
+  const a = state.around;
+  if (a.autoDone || a.res || !a.pos) return;
+  a.autoDone = true;
+  if (store.settings().orsKey) runAround();
+  else toast('Ajoutez votre clé OpenRouteService (⚙) pour voir les villages à moins de 1 h 30.', 7000);
 }
 
 function runAround() {
@@ -602,6 +678,10 @@ function viewSettings() {
         <div class="fld"><label class="lbl" for="slow">Durées × (voiture ancienne)</label><input type="number" id="slow" min="1" max="1.6" step="0.05"></div>
         <div class="fld"><label class="lbl" for="det">Détour max. pour un arrêt (km)</label><input type="number" id="det" min="3" max="60" step="1"></div>
       </div>
+      <div class="fld"><span class="lbl">Position</span>
+        <div class="seg" id="posmode"><button type="button" class="seg-b" data-m="sim">Simulée</button><button type="button" class="seg-b" data-m="gps">GPS du téléphone</button></div>
+        <div id="simp" class="fld top"></div>
+        <p class="hint">Simulée : l'app fait comme si vous étiez à cet endroit (pratique depuis l'étranger). GPS : votre vraie position.</p></div>
       <div class="fld"><span class="lbl">Chez moi</span><p>${s.home ? esc(s.home.name) : 'Pas encore défini (mode Boucle).'}</p></div>
     </section>
     <section class="card">
@@ -622,6 +702,19 @@ function viewSettings() {
     const r = await ors.route([{ lat: 48.8566, lon: 2.3522 }, { lat: 49.0896, lon: 1.6356 }]);
     toast(`Clé valide : Paris → La Roche-Guyon, ${km(r.km)} avec vos options d'évitement.`);
   });
+  const ps = s.position || { mode: 'sim', sim: { name: 'Paris', lat: 48.8566, lon: 2.3522 } };
+  const resetMe = () => { const a = state.around; if (!a.pos || a.pos.me) { a.pos = null; a.res = null; a.autoDone = false; } };
+  const paintMode = () => {
+    $$('#posmode button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === (store.settings().position?.mode || 'sim')));
+    $('#simp').hidden = store.settings().position?.mode === 'gps';
+  };
+  $$('#posmode button').forEach(b => b.onclick = () => {
+    store.setSettings({ position: { ...(store.settings().position || ps), mode: b.dataset.m } }); resetMe(); paintMode();
+    toast(b.dataset.m === 'gps' ? 'Position : GPS du téléphone.' : `Position simulée : ${store.settings().position.sim.name}.`);
+  });
+  placeField($('#simp'), { label: 'Lieu simulé', allowMe: false, get: () => (store.settings().position || ps).sim,
+    set: v => { if (!v) return; store.setSettings({ position: { ...(store.settings().position || ps), sim: { name: v.name, lat: v.lat, lon: v.lon } } }); resetMe(); toast(`Position simulée : ${v.name}.`); } });
+  paintMode();
   labelChips($('#labs')); avoidChips($('#avoid'));
   $('#slow').value = s.slowFactor; $('#det').value = s.detourKm;
   $('#slow').onchange = e => { const v = parseFloat(e.target.value); if (v >= 1 && v <= 1.6) store.setSettings({ slowFactor: v }); };
@@ -718,7 +811,7 @@ function onControl(e) {
 const VIEWS = { route: viewRoute, around: viewAround, loop: viewLoop, book: viewBook, settings: viewSettings };
 
 function go(view) {
-  if (!VIEWS[view]) view = 'route';
+  if (!VIEWS[view]) view = 'around';
   state.view = view;
   $$('[data-view]').forEach(b => b.setAttribute('aria-current', b.dataset.view === view ? 'page' : 'false'));
   if (view !== 'around') mapx.showMe(null);
@@ -730,6 +823,7 @@ function go(view) {
 
 async function boot() {
   mapx.initMap($('#map'));
+  mapSearch();
   mapx.setPlaceClick(p => { if (state.view === 'around' && state.around.res) pickAround(p.id, { scroll: true }); else openPlace(p); });
   $$('[data-view]').forEach(b => b.addEventListener('click', () => go(b.dataset.view)));
   document.addEventListener('click', onControl, true);
@@ -739,7 +833,7 @@ async function boot() {
   await Promise.all([loadPlaces(), loadDescriptions()]);
   loadCommunes();
   const seeded = Object.entries(testBatches()).flatMap(([n, ids]) => store.seedVisited(`desc-test-${n}`, ids.filter(id => placeById(id))) ? ids : []);
-  go(location.hash.slice(1) || 'route');
+  go(location.hash.slice(1) || 'around');
   if (seeded.length) toast(`${seeded.length} nouveaux descriptifs à tester : ${seeded.map(id => placeById(id)?.name).filter(Boolean).join(', ')}. Ils sont dans Carnet › Villages visités (décochez « Visité » ensuite si vous voulez).`, 10000);
   else if (!store.settings().orsKey) toast('Bienvenue ! Ajoutez votre clé OpenRouteService dans les réglages (⚙) pour calculer les itinéraires.', 7000);
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').then(r => r.update()).catch(() => {});

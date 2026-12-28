@@ -86,6 +86,10 @@ Points au centre des communes, outre-mer non couvert. Le poids de chaque réseau
 
 `data/descriptions.json` : « pourquoi s'y arrêter », « à voir », un conseil et les sources, rédigés à partir de Wikipédia, de la fiche de l'association et de sites touristiques. Ils passent avant l'extrait Wikipédia dans la fiche et le road book. Les lots d'essai portent `test: <n° du lot>` ; chaque lot est ajouté une seule fois aux villages visités.
 
+### Ouverture, position et recherche
+
+L'app s'ouvre sur « Autour de moi » et cherche tout de suite les lieux à moins de 1 h 30. La position est simulée (Paris par défaut, réglable) tant que ⚙ Réglages › Position n'est pas passé sur « GPS du téléphone ». La loupe au-dessus de la carte cherche un village, une ville ou une adresse, l'épingle et propose Fiche, Autour d'ici et Y aller.
+
 ### Photos
 
 `js/wiki.js` : photo principale de l'article Wikipédia, photos de l'article, puis photos Wikimedia Commons à moins de 1,5 km. Seuls les JPEG sont gardés ; les plans, cadastres, cartes, blasons, panneaux, gravures, cartes postales et documents sont écartés (nom, légende, catégories), ainsi que les images trop petites ou anciennes. Une même image en deux tailles n'apparaît qu'une fois. 8 photos au plus.
