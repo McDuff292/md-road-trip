@@ -93,6 +93,9 @@ Points au centre des communes, outre-mer non couvert. Le poids de chaque réseau
 - Toucher un rond, une ligne de la liste ou un résultat de la barre de recherche ouvre directement la fiche (Y aller, Lieux autour, Google Maps, Waze, note, photos, descriptif).
 - « Y aller » calcule tout de suite l'itinéraire depuis la position, avec le découpage par défaut de ⚙ Réglages. Dans Itinéraire, le calcul part dès que départ et arrivée sont choisis.
 - Labels et options d'évitement se règlent seulement dans ⚙ Réglages.
+- Téléphone : onglets en bas ; à droite de la recherche, recentrer sur ma position et Réglages ; dessous, les catégories (Villages, Sites ; Musées, Restaurants, Hôtels, Architecture à venir), réglées dans `CATS` (`js/data.js`).
+- Le cercle d'Autour de moi se règle en tirant sa poignée, qui affiche la durée de route.
+- « Envie d'y aller » (case dans la fiche) donne un gros bonus d'intérêt : les itinéraires et boucles passent par ces lieux quand c'est possible.
 
 ### Photos
 

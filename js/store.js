@@ -14,7 +14,9 @@ const DEFAULTS = {
     // Position de l'utilisateur : simulée (en France, pour tester depuis l'étranger) ou GPS de l'appareil.
     position: { mode: 'sim', sim: { name: 'Paris', lat: 48.8566, lon: 2.3522 } },
     // Découpage par défaut des itinéraires (bouton « Y aller ») : un seul critère actif.
-    split: { mode: 'h', value: { n: 3, km: 150, h: 2 } }
+    split: { mode: 'h', value: { n: 3, km: 150, h: 2 } },
+    // Catégories affichées (puces sous la barre de recherche)
+    cats: { village: true, site: true }
   },
   trips: [],              // itinéraires enregistrés
   visited: {},            // id du lieu -> date ISO de visite
@@ -55,6 +57,9 @@ export function setVisited(id, on = true) { if (on) data.visited[id] = new Date(
 export const visitedIds = () => Object.keys(data.visited);
 
 export const rating = id => data.ratings[id] || 0;
+/** « Envie d'y aller » : lieux à favoriser dans les itinéraires. */
+export const isWished = id => !!(data.wishes || {})[id];
+export function setWished(id, on = true) { data.wishes = { ...(data.wishes || {}) }; if (on) data.wishes[id] = new Date().toISOString(); else delete data.wishes[id]; save(); }
 /** Ajoute une seule fois des lieux aux visités (marque tag). Renvoie true si c'est fait maintenant. */
 export function seedVisited(tag, ids) {
   if ((data.seeds || []).includes(tag)) return false;

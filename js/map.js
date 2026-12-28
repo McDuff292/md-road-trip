@@ -32,7 +32,7 @@ export function pickOnMap(fn) { onMapPick = fn; map.getContainer().classList.add
 export const invalidate = () => setTimeout(() => map.invalidateSize(), 50);
 /** Hauteur cachée en bas par un volet (téléphone) : les cadrages en tiennent compte. */
 export const setPadBottom = px => { padB = px || 0; };
-const pad = (n = 20) => ({ paddingTopLeft: [n, 70], paddingBottomRight: [n, padB + n] });
+const pad = (n = 20) => ({ paddingTopLeft: [n, topInset() + n], paddingBottomRight: [n, padB + n] });
 
 function dot(p) {
   const l = p.labels.find(x => x !== 'vpf') || p.labels[0];
@@ -40,15 +40,21 @@ function dot(p) {
   const visited = store.isVisited(p.id);
   const hollow = l === 'gsf-projet';
   const win = p.labels.includes('vpf');   // lauréat du Village préféré : anneau doré
+  const wish = store.isWished(p.id);       // « Envie d'y aller » : gros rond cerclé de bordeaux
   return L.circleMarker([p.lat, p.lon], {
     renderer: dotsRenderer, bubblingMouseEvents: false,
-    radius: win ? 7 : p.labels.length > 1 ? 5.5 : 4.5,
-    color: win ? '#d4a52a' : hollow ? c : '#fffaf0', weight: win ? 3 : hollow ? 2 : 1,
+    radius: wish ? 8 : win ? 7 : p.labels.length > 1 ? 5.5 : 4.5,
+    color: wish ? '#8c1f2b' : win ? '#d4a52a' : hollow ? c : '#fffaf0', weight: wish || win ? 3 : hollow ? 2 : 1,
     fillColor: visited ? '#9b9a92' : hollow ? '#fffaf0' : c, fillOpacity: 0.9
   });
 }
 
+let lastShow = null;
+export const zoom = () => map.getZoom();
+/** Redessine les ronds (après « Envie d'y aller »). */
+export const refreshDots = () => { if (lastShow) showPlaces(...lastShow); };
 export function showPlaces(list, faded = false) {
+  lastShow = [list, faded];
   placesLayer.clearLayers();
   list.forEach(p => {
     const m = dot(p).addTo(placesLayer);
@@ -120,15 +126,38 @@ export function showTrips(trips, { selected = -1, fit = true, onPick, onStopClic
   if (fit && bounds.length) map.fitBounds(L.latLngBounds(bounds), pad(24));
 }
 
-export function showMe(pos, radiusKm, { fit = true, keepHighlight = false } = {}) {
+export function showMe(pos, radiusKm, { fit = true, keepHighlight = false, onResize, label } = {}) {
   meLayer.clearLayers(); if (!keepHighlight) hiLayer.clearLayers();
   if (!pos) return;
-  L.circleMarker([pos.lat, pos.lon], { radius: 8, color: '#fffaf0', weight: 3, fillColor: GREEN, fillOpacity: 1 }).addTo(meLayer).bindTooltip(pos.me ? 'Ma position' : pos.name);
+  L.circleMarker([pos.lat, pos.lon], { radius: 8, color: '#fffaf0', weight: 3, fillColor: GREEN, fillOpacity: 1, interactive: false }).addTo(meLayer);
   if (radiusKm) {
     const c = L.circle([pos.lat, pos.lon], { radius: radiusKm * 1000, color: GREEN, weight: 1.5, dashArray: '4 6', fillColor: GREEN, fillOpacity: 0.05, interactive: false }).addTo(meLayer);
+    // Poignée sur le bord du cercle (à l'est) : on la tire pour agrandir ou réduire la zone ; elle affiche la durée.
+    const edge = km => { const d = km / (111.32 * Math.cos(pos.lat * Math.PI / 180)); return [pos.lat, pos.lon + d]; };
+    const h = L.marker(edge(radiusKm), {
+      draggable: !!onResize, keyboard: false, zIndexOffset: 1000, autoPan: false,
+      icon: L.divIcon({ className: 'zone-h', html: `<span class="zh-dot">⇔</span><span class="zh-lbl">${label ? label(radiusKm) : ''}</span>`, iconSize: [30, 30], iconAnchor: [15, 15] })
+    }).addTo(meLayer);
+    if (onResize) {
+      let km = radiusKm;
+      h.on('drag', e => {
+        km = Math.max(5, map.distance([pos.lat, pos.lon], e.target.getLatLng()) / 1000);
+        c.setRadius(km * 1000);
+        const el = h.getElement()?.querySelector('.zh-lbl'); if (el && label) el.textContent = label(km);
+      });
+      h.on('dragend', () => onResize(km));
+    }
     if (fit) map.fitBounds(c.getBounds(), pad(10));
   } else if (fit) map.setView([pos.lat, pos.lon], 9);
 }
+
+/** Centre un lieu dans la partie visible de la carte (sous la barre de recherche, au-dessus du volet). */
+export function centerOn(p, zoom = map.getZoom(), animate = true) {
+  const top = topInset();
+  const pt = map.project([p.lat, p.lon], zoom).add([0, (padB - top) / 2]);
+  map.setView(map.unproject(pt, zoom), zoom, { animate });
+}
+const topInset = () => { const el = map.getContainer().querySelector('.msearch'); return el ? el.offsetTop + el.offsetHeight + 8 : 0; };
 
 /**
  * Met un lieu en évidence sans bouger la carte : trait depuis le départ (ou vrai tracé s'il est fourni).

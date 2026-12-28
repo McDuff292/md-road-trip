@@ -65,9 +65,22 @@ export const allPlaces = () => places;
 export const placeById = id => byId.get(id);
 
 /** Lieux dont au moins un label est coché dans les réglages. */
+/** Catégories de lieux (puces sous la barre de recherche). Les labels actuels sont des villages ou des sites ;
+ *  musées, restaurants, hôtels et architecture viendront avec de nouvelles données. */
+export const CATS = [
+  { k: 'village', name: 'Villages', icon: '🏘', labels: ['pbv', 'pcc', 'pbd', 'ccbfc', 'cprb', 'vah', 'vpf', 'vpfc', 've'] },
+  { k: 'site', name: 'Sites', icon: '⛰', labels: ['gsf', 'gsf-projet', 'gso'] },
+  { k: 'musee', name: 'Musées', icon: '🏛', labels: [] },
+  { k: 'resto', name: 'Restaurants', icon: '🍴', labels: [] },
+  { k: 'hotel', name: 'Hôtels', icon: '🛏', labels: [] },
+  { k: 'archi', name: 'Architecture', icon: '🏰', labels: [] }
+];
+export const catOf = l => CATS.find(c => c.labels.includes(l))?.k;
+
+/** Lieux à montrer : un label coché dans Réglages et sa catégorie active sous la barre de recherche. */
 export function activePlaces() {
-  const on = store.settings().labels;
-  return places.filter(p => p.labels.some(l => on[l]));
+  const on = store.settings().labels, cats = store.settings().cats || { village: true, site: true };
+  return places.filter(p => p.labels.some(l => on[l] && cats[catOf(l)]));
 }
 
 /**
@@ -80,6 +93,7 @@ export function interest(p) {
   if (p.labels.length > 1) s += 5 * (p.labels.length - 1);
   const r = store.rating(p.id);
   if (r) s += (r - 3) * 5;
+  if (store.isWished(p.id)) s += 30;   // « Envie d'y aller » : passe devant presque tout
   const v = store.visitedAt(p.id);
   if (v) {
     const months = (Date.now() - new Date(v).getTime()) / 2.6e9;
