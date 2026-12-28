@@ -6,9 +6,9 @@ import * as ors from './ors.js';
 import * as mapx from './map.js';
 import { planRoute, aroundMe, proposeLoops, exactTrip, estSpeed } from './planner.js';
 import { describe } from './wiki.js';
-import { googleLinks, googleTo, googlePlace, wazeLink, printRoadbook } from './export.js';
+import { googleLinks, googleTo, googlePlace, wazeLink, printRoadbook, trimIntro } from './export.js';
 
-export const VERSION = '2026-12-28 · 9';
+export const VERSION = '2026-12-28 · 10';
 
 const state = {
   view: 'route',
@@ -83,56 +83,104 @@ async function remoteSuggest(q, have = []) {
   } catch { return []; }   // la recherche locale suffit
 }
 
-/** Loupe au-dessus de la carte : chercher un lieu, le voir sur la carte, puis fiche / autour d'ici / y aller. */
+/** Barre de recherche en haut de la carte : chercher un lieu, le voir sur la carte, puis fiche / autour d'ici / y aller. */
 function mapSearch() {
   const box = document.createElement('div');
   box.className = 'msearch';
   box.innerHTML = `
-    <button type="button" class="ms-btn" aria-label="Rechercher un lieu sur la carte" aria-expanded="false">
-      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
-    <div class="ms-panel" hidden>
-      <input type="search" placeholder="Village, ville ou adresse" autocomplete="off" aria-label="Rechercher un lieu">
-      <button type="button" class="ms-x" aria-label="Fermer la recherche">×</button>
-      <ul role="listbox" hidden></ul>
-    </div>`;
-  mapx.addOverlay(box, 'topright');
-  const btn = $('.ms-btn', box), panel = $('.ms-panel', box), inp = $('input', box), ul = $('ul', box);
+    <div class="ms-bar">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <input type="search" placeholder="Rechercher un village, une ville…" autocomplete="off" enterkeyhint="search" aria-label="Rechercher un lieu">
+      <button type="button" class="ms-x" aria-label="Effacer" hidden>×</button>
+    </div>
+    <ul role="listbox" hidden></ul>`;
+  mapx.addOverlay(box);
+  const inp = $('input', box), ul = $('ul', box), x = $('.ms-x', box);
   let items = [], cur = -1, seq = 0;
-  const open = on => { panel.hidden = !on; btn.hidden = on; btn.setAttribute('aria-expanded', String(on)); if (on) setTimeout(() => inp.focus(), 30); else { ul.hidden = true; inp.blur(); } };
-  const render = () => { ul.innerHTML = items.map((x, i) => `<li role="option" data-i="${i}" aria-selected="${i === cur}"><span>${esc(x.name)}</span><small>${esc(x.detail || '')}</small></li>`).join(''); ul.hidden = !items.length; };
+  const render = () => { ul.innerHTML = items.map((it, i) => `<li role="option" data-i="${i}" aria-selected="${i === cur}"><span>${esc(it.name)}</span><small>${esc(it.detail || '')}</small></li>`).join(''); ul.hidden = !items.length; };
+  const clear = () => { inp.value = ''; items = []; render(); x.hidden = true; };
   const lookup = debounce(async () => {
     const q = inp.value.trim(), my = ++seq;
+    x.hidden = !inp.value;
     if (q.length < 2) { items = []; render(); return; }
     items = await localSuggest(q); if (my !== seq) return; cur = items.length ? 0 : -1; render();
     const extra = await remoteSuggest(q, items);
     if (my === seq && extra.length) { items = [...items, ...extra].slice(0, 10); render(); }
   }, 180);
-  const choose = x => {
-    open(false); inp.value = '';
-    const p = x.placeId && placeById(x.placeId);
-    const where = { name: x.name, dep: x.dep || '', lat: x.lat, lon: x.lon, placeId: x.placeId || null };
-    const html = `<b>${esc(x.name)}</b><small>${esc(x.detail || '')}</small>
-      <div class="fp-acts">${p ? '<button type="button" class="btn" data-a="fiche">Fiche</button>' : ''}
-        <button type="button" class="btn" data-a="around">Autour d'ici</button>
-        <button type="button" class="btn primary" data-a="go">Y aller</button></div>`;
-    mapx.showFound(where, html, el => el.onclick = e => {
-      const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return;
-      if (a === 'fiche') openPlace(p);
-      else if (a === 'around') { mapx.clearFound(); Object.assign(state.around, { pos: where, res: null, hi: null, autoDone: false }); go('around'); runAround(); }
-      else if (a === 'go') { mapx.clearFound(); const r = state.route; r.B = where; r.trip = null; r.overrides = {};
-        locate().catch(() => null).then(me => { if (me && (!r.A || r.A.me)) r.A = me; go('route'); toast(r.A ? 'Départ et arrivée réglés : choisissez le découpage puis calculez.' : 'Arrivée réglée : choisissez le départ puis calculez.'); }); }
-    });
+  const choose = it => {
+    clear(); inp.blur();
+    const p = it.placeId && placeById(it.placeId);
+    if (p) { mapx.focus(p, 12); showPreview(p); return; }        // un lieu labellisé : même aperçu qu'en touchant son rond
+    const where = { name: it.name, dep: it.dep || '', lat: it.lat, lon: it.lon };
+    const html = `<b>${esc(it.name)}</b><small>${esc(it.detail || '')}</small>
+      <div class="pv-acts"><button type="button" class="btn" data-a="around">Autour d'ici</button><button type="button" class="btn primary" data-a="go">Y aller</button></div>`;
+    mapx.showFound(where, html, el => el.onclick = e => placeAction(e.target.closest('[data-a]')?.dataset.a, where));
   };
-  btn.onclick = () => open(true);
-  $('.ms-x', box).onclick = () => { open(false); inp.value = ''; items = []; render(); };
   inp.addEventListener('input', lookup);
   inp.addEventListener('keydown', e => {
     if (e.key === 'ArrowDown' && items.length) { cur = (cur + 1) % items.length; render(); e.preventDefault(); }
     else if (e.key === 'ArrowUp' && items.length) { cur = (cur - 1 + items.length) % items.length; render(); e.preventDefault(); }
     else if (e.key === 'Enter') { e.preventDefault(); if (items[cur]) choose(items[cur]); }
-    else if (e.key === 'Escape') open(false);
+    else if (e.key === 'Escape') { clear(); inp.blur(); }
   });
+  inp.addEventListener('blur', () => setTimeout(() => { ul.hidden = true; }, 150));
+  inp.addEventListener('focus', () => { if (items.length) ul.hidden = false; });
+  x.onclick = () => { clear(); inp.focus(); };
   ul.addEventListener('pointerdown', e => { const li = e.target.closest('li'); if (li) { e.preventDefault(); choose(items[+li.dataset.i]); } });
+}
+
+/** Actions communes à l'aperçu et au résultat de recherche. */
+function placeAction(a, where, p) {
+  if (!a) return;
+  if (a === 'fiche') { openPlace(p, { from: state.view === 'around' ? state.around.pos : null }); }
+  else if (a === 'around') { mapx.clearFound(); closePreview(); Object.assign(state.around, { pos: where, res: null, hi: null, autoDone: false }); go('around'); runAround(); }
+  else if (a === 'go') {
+    mapx.clearFound(); closePreview();
+    const r = state.route; r.B = where; r.trip = null; r.overrides = {};
+    const from = state.view === 'around' && state.around.pos;
+    (from ? Promise.resolve(from) : locate().catch(() => null)).then(me => {
+      if (me && (!r.A || r.A.me)) r.A = me;
+      go('route'); toast(r.A ? 'Départ et arrivée réglés : choisissez le découpage puis calculez.' : 'Arrivée réglée : choisissez le départ puis calculez.');
+    });
+  }
+}
+
+/** Aperçu d'un lieu au toucher de son rond, en volet en bas de l'écran : labels, temps de trajet, quelques mots
+ *  et une photo, pour juger si ça vaut le détour. */
+function showPreview(p) {
+  const a = state.around;
+  const res = state.view === 'around' && a.res?.items?.find(x => x.place.id === p.id);
+  const sl = a.slow?.[p.id];
+  const own = ownDesc(p.id);
+  const cut = t => t.length > 170 ? t.slice(0, t.lastIndexOf(' ', 165)) + '…' : t;
+  const where = { name: p.name, dep: p.dep, lat: p.lat, lon: p.lon, placeId: p.id };
+  const el = $('#sheet');
+  el.innerHTML = `
+    <button type="button" class="sh-x" aria-label="Fermer l'aperçu">×</button>
+    <div class="sh-top">
+      <div class="pv-img" hidden></div>
+      <div class="sh-head"><b class="pv-name">${esc(p.name)}</b><small>${esc(p.dep)}</small>
+        ${res ? `<p class="pv-time">🚗 <b>${hm(res.hours)}</b> · ${km(res.km)}<span data-pvslow>${sl ? ` · ${avoidLabel().toLowerCase()} : ${hm(sl.hours)}` : ''}</span></p>` : ''}</div>
+    </div>
+    <div class="tags">${labelTags(p.labels, p)}</div>
+    <p class="pv-txt">${own ? esc(cut(own.why)) : ''}</p>
+    <div class="pv-acts"><button type="button" class="btn" data-a="fiche">Voir la fiche</button><button type="button" class="btn primary" data-a="go">Y aller</button></div>`;
+  el.hidden = false; el.dataset.pid = p.id;
+  el.dataset.hl = res ? '' : '1';   // hors des résultats : on marque le lieu nous-mêmes
+  if (!res) mapx.highlight(p, null, { label: false });
+  mapx.reveal(p);
+  el.onclick = e => { if (e.target.closest('.sh-x')) return closePreview(); placeAction(e.target.closest('[data-a]')?.dataset.a, where, p); };
+  describe(p).then(d => {
+    if (el.hidden || el.dataset.pid !== p.id || !d) return;
+    if (!own && d.text) $('.pv-txt', el).textContent = cut(trimIntro(d.text));
+    if (d.photos?.[0]) { const box = $('.pv-img', el); box.innerHTML = `<img src="${esc(d.photos[0].src)}" alt="" onerror="this.parentNode.hidden=true">`; box.hidden = false; }
+  }).catch(() => {});
+}
+function closePreview() {
+  const el = $('#sheet'); if (!el || el.hidden) return;
+  el.hidden = true; el.innerHTML = '';
+  if (el.dataset.hl) { mapx.highlight(null); if (state.view === 'around' && state.around.hi) { const id = state.around.hi; state.around.hi = null; pickAround(id); } }
+  el.dataset.hl = '';
 }
 
 /** Champ de recherche de lieu : lieux labellisés et communes (local), adresses via ORS. */
@@ -448,22 +496,23 @@ function runAround() {
 }
 
 /** Met un village en évidence (liste + carte) et calcule son trajet par les petites routes. */
-function pickAround(id, { scroll = false } = {}) {
+function pickAround(id, { scroll = false, fromMap = false } = {}) {
   const a = state.around, p = placeById(id);
   if (!p) return;
-  if (a.hi === id) { openPlace(p, { from: a.pos }); return; }   // deuxième toucher : la fiche
+  if (a.hi === id && !fromMap) { openPlace(p, { from: a.pos }); return; }   // deuxième toucher dans la liste : la fiche
   a.hi = id;
   $$('#out [data-row]').forEach(li => li.classList.toggle('hi', li.dataset.row === id));
   const row = $(`#out [data-row="${CSS.escape(id)}"]`);
   if (scroll && row) row.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   const open = () => openPlace(p, { from: a.pos });
-  mapx.highlight(p, a.pos, { coords: a.slow[id]?.coords, onClick: open });
+  mapx.highlight(p, a.pos, { coords: a.slow[id]?.coords, onClick: open, label: !fromMap });
   if (!a.slow[id] && store.settings().orsKey) {
     ors.route([a.pos, p]).then(r => {
       a.slow[id] = r;
       const el = $(`#out [data-slow="${CSS.escape(id)}"]`);
       if (el) el.innerHTML = `${avoidLabel()} : <b>${hm(r.hours)}</b> · ${km(r.km)}`;
-      if (a.hi === id) mapx.highlight(p, a.pos, { coords: r.coords, onClick: open });
+      if (a.hi === id) mapx.highlight(p, a.pos, { coords: r.coords, onClick: open, label: !fromMap });
+      const pv = document.querySelector('#sheet [data-pvslow]'); if (pv) pv.textContent = ` · ${avoidLabel().toLowerCase()} : ${hm(r.hours)}`;
     }).catch(() => {});
   }
 }
@@ -813,6 +862,7 @@ const VIEWS = { route: viewRoute, around: viewAround, loop: viewLoop, book: view
 function go(view) {
   if (!VIEWS[view]) view = 'around';
   state.view = view;
+  closePreview();
   $$('[data-view]').forEach(b => b.setAttribute('aria-current', b.dataset.view === view ? 'page' : 'false'));
   if (view !== 'around') mapx.showMe(null);
   mapx.showPlaces(activePlaces(), view === 'route' && !!state.route.trip);
@@ -824,7 +874,8 @@ function go(view) {
 async function boot() {
   mapx.initMap($('#map'));
   mapSearch();
-  mapx.setPlaceClick(p => { if (state.view === 'around' && state.around.res) pickAround(p.id, { scroll: true }); else openPlace(p); });
+  mapx.setBackgroundClick(closePreview);
+  mapx.setPlaceClick(p => { if (state.view === 'around' && state.around.res) pickAround(p.id, { scroll: true, fromMap: true }); showPreview(p); });
   $$('[data-view]').forEach(b => b.addEventListener('click', () => go(b.dataset.view)));
   document.addEventListener('click', onControl, true);
   document.addEventListener('change', onControl, true);
@@ -833,7 +884,7 @@ async function boot() {
   await Promise.all([loadPlaces(), loadDescriptions()]);
   loadCommunes();
   const seeded = Object.entries(testBatches()).flatMap(([n, ids]) => store.seedVisited(`desc-test-${n}`, ids.filter(id => placeById(id))) ? ids : []);
-  go(location.hash.slice(1) || 'around');
+  go('around');   // l'app s'ouvre toujours sur Autour de moi, quel que soit le lien mémorisé
   if (seeded.length) toast(`${seeded.length} nouveaux descriptifs à tester : ${seeded.map(id => placeById(id)?.name).filter(Boolean).join(', ')}. Ils sont dans Carnet › Villages visités (décochez « Visité » ensuite si vous voulez).`, 10000);
   else if (!store.settings().orsKey) toast('Bienvenue ! Ajoutez votre clé OpenRouteService dans les réglages (⚙) pour calculer les itinéraires.', 7000);
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').then(r => r.update()).catch(() => {});

@@ -93,7 +93,7 @@ async function routeMap(trip) {
 }
 
 /** Enlève la phrase d'ouverture administrative de Wikipédia (« X est une commune… »). */
-function trimIntro(text) {
+export function trimIntro(text) {
   const parts = text.split(/(?<=\.)\s+/);
   while (parts.length > 1 && /est une (ancienne )?commune|commune française|située dans le département/i.test(parts[0])) parts.shift();
   const t = parts.join(' ');

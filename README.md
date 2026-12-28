@@ -88,7 +88,7 @@ Points au centre des communes, outre-mer non couvert. Le poids de chaque réseau
 
 ### Ouverture, position et recherche
 
-L'app s'ouvre sur « Autour de moi » et cherche tout de suite les lieux à moins de 1 h 30. La position est simulée (Paris par défaut, réglable) tant que ⚙ Réglages › Position n'est pas passé sur « GPS du téléphone ». La loupe au-dessus de la carte cherche un village, une ville ou une adresse, l'épingle et propose Fiche, Autour d'ici et Y aller.
+L'app s'ouvre sur « Autour de moi » et cherche tout de suite les lieux à moins de 1 h 30. La position est simulée (Paris par défaut, réglable) tant que ⚙ Réglages › Position n'est pas passé sur « GPS du téléphone ». La barre de recherche en haut de la carte cherche un village, une ville ou une adresse. Toucher le rond d'un lieu (ou le choisir dans la recherche) ouvre un aperçu en bas de l'écran : photo, labels, temps de trajet, quelques mots, Voir la fiche, Y aller.
 
 ### Photos
 

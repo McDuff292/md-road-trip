@@ -6,7 +6,7 @@ import * as store from './store.js';
 export const GREEN = '#0f4d2f';
 export const TRIP_COLORS = ['#0f4d2f', '#8c1f2b', '#1f4e79', '#b07a1a'];   // vert anglais, bordeaux, bleu marine, laiton
 
-let map, placesLayer, routeLayer, meLayer, hiLayer, foundLayer, onPlaceClick = () => {}, onMapPick = null;
+let onBg = null, map, dotsRenderer, popupOpen = false, placesLayer, routeLayer, meLayer, hiLayer, foundLayer, onPlaceClick = () => {}, onMapPick = null;
 
 export function initMap(el) {
   map = L.map(el, { zoomControl: true, attributionControl: true }).setView([46.6, 2.4], 5.6);
@@ -14,16 +14,20 @@ export function initMap(el) {
     maxZoom: 18,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
   }).addTo(map);
+  dotsRenderer = L.canvas({ tolerance: 12, padding: 0.5 });   // ronds faciles à toucher au doigt
   placesLayer = L.layerGroup().addTo(map);
   routeLayer = L.layerGroup().addTo(map);
   meLayer = L.layerGroup().addTo(map);
   hiLayer = L.layerGroup().addTo(map);
   foundLayer = L.layerGroup().addTo(map);
-  map.on('click', e => { if (onMapPick) { const f = onMapPick; onMapPick = null; el.classList.remove('picking'); f({ lat: e.latlng.lat, lon: e.latlng.lng }); } });
+  if (location.search.includes('debug')) window.__map = map;   // pour les tests
+  map.on('click', e => { if (onMapPick) { const f = onMapPick; onMapPick = null; el.classList.remove('picking'); f({ lat: e.latlng.lat, lon: e.latlng.lng }); } else onBg?.(); });
   return map;
 }
 
 export const setPlaceClick = fn => { onPlaceClick = fn; };
+/** Toucher la carte hors d'un lieu (pour fermer l'aperçu). */
+export const setBackgroundClick = fn => { onBg = fn; };
 export function pickOnMap(fn) { onMapPick = fn; map.getContainer().classList.add('picking'); }
 export const invalidate = () => setTimeout(() => map.invalidateSize(), 50);
 
@@ -34,6 +38,7 @@ function dot(p) {
   const hollow = l === 'gsf-projet';
   const win = p.labels.includes('vpf');   // lauréat du Village préféré : anneau doré
   return L.circleMarker([p.lat, p.lon], {
+    renderer: dotsRenderer, bubblingMouseEvents: false,
     radius: win ? 7 : p.labels.length > 1 ? 5.5 : 4.5,
     color: win ? '#d4a52a' : hollow ? c : '#fffaf0', weight: win ? 3 : hollow ? 2 : 1,
     fillColor: visited ? '#9b9a92' : hollow ? '#fffaf0' : c, fillOpacity: 0.9
@@ -45,7 +50,7 @@ export function showPlaces(list, faded = false) {
   list.forEach(p => {
     const m = dot(p).addTo(placesLayer);
     if (faded) m.setStyle({ fillOpacity: 0.35, opacity: 0.45 });
-    m.bindTooltip(p.name, { direction: 'top', offset: [0, -4] });
+    if (matchMedia('(hover: hover)').matches) m.bindTooltip(p.name, { direction: 'top', offset: [0, -4] });
     m.on('click', () => onPlaceClick(p));
   });
 }
@@ -117,7 +122,7 @@ export function showMe(pos, radiusKm, { fit = true, keepHighlight = false } = {}
   if (!pos) return;
   L.circleMarker([pos.lat, pos.lon], { radius: 8, color: '#fffaf0', weight: 3, fillColor: GREEN, fillOpacity: 1 }).addTo(meLayer).bindTooltip(pos.me ? 'Ma position' : pos.name);
   if (radiusKm) {
-    const c = L.circle([pos.lat, pos.lon], { radius: radiusKm * 1000, color: GREEN, weight: 1.5, dashArray: '4 6', fillColor: GREEN, fillOpacity: 0.05 }).addTo(meLayer);
+    const c = L.circle([pos.lat, pos.lon], { radius: radiusKm * 1000, color: GREEN, weight: 1.5, dashArray: '4 6', fillColor: GREEN, fillOpacity: 0.05, interactive: false }).addTo(meLayer);
     if (fit) map.fitBounds(c.getBounds(), { padding: [10, 10] });
   } else if (fit) map.setView([pos.lat, pos.lon], 9);
 }
@@ -126,33 +131,36 @@ export function showMe(pos, radiusKm, { fit = true, keepHighlight = false } = {}
  * Met un lieu en évidence sans bouger la carte : trait depuis le départ (ou vrai tracé s'il est fourni).
  * onClick : appelé quand on touche le lieu mis en évidence (ouvre la fiche).
  */
-export function highlight(p, from, { coords, onClick } = {}) {
+export function highlight(p, from, { coords, onClick, label = true } = {}) {
   hiLayer.clearLayers();
   if (!p) return;
   if (coords?.length) {
     const line = coords.map(([lon, lat]) => [lat, lon]);
-    L.polyline(line, { color: '#fffaf0', weight: 7, opacity: 0.9 }).addTo(hiLayer);
-    L.polyline(line, { color: GREEN, weight: 4, opacity: 0.95 }).addTo(hiLayer);
-  } else if (from) L.polyline([[from.lat, from.lon], [p.lat, p.lon]], { color: GREEN, weight: 2.5, dashArray: '6 6', opacity: 0.9 }).addTo(hiLayer);
-  const m = L.circleMarker([p.lat, p.lon], { radius: 13, color: GREEN, weight: 3, fillColor: '#f2b632', fillOpacity: 0.9 }).addTo(hiLayer)
-    .bindTooltip(p.name + (onClick ? ' ›' : ''), { permanent: true, direction: 'top', offset: [0, -12], className: 'hi-tip', interactive: !!onClick });
-  if (onClick) { m.on('click', onClick); m.getTooltip().on('click', onClick); }
+    L.polyline(line, { color: '#fffaf0', weight: 7, opacity: 0.9, interactive: false }).addTo(hiLayer);
+    L.polyline(line, { color: GREEN, weight: 4, opacity: 0.95, interactive: false }).addTo(hiLayer);
+  } else if (from) L.polyline([[from.lat, from.lon], [p.lat, p.lon]], { color: GREEN, weight: 2.5, dashArray: '6 6', opacity: 0.9, interactive: false }).addTo(hiLayer);
+  const m = L.circleMarker([p.lat, p.lon], { radius: 13, color: GREEN, weight: 3, fillColor: '#f2b632', fillOpacity: 0.9, interactive: !!onClick && label }).addTo(hiLayer);
+  if (label) m.bindTooltip(p.name + (onClick ? ' ›' : ''), { permanent: true, direction: 'top', offset: [0, -12], className: 'hi-tip', interactive: !!onClick });
+  if (onClick && label) { m.on('click', onClick); m.getTooltip().on('click', onClick); }
   if (!map.getBounds().contains([p.lat, p.lon])) map.panTo([p.lat, p.lon]);
 }
 
 /** Ajoute un élément HTML par-dessus la carte (les touchers ne traversent pas jusqu'à la carte). */
-export function addOverlay(el, position = 'topright') {
-  const C = L.Control.extend({ onAdd() { L.DomEvent.disableClickPropagation(el); L.DomEvent.disableScrollPropagation(el); return el; } });
-  new C({ position }).addTo(map);
+export function addOverlay(el) {
+  L.DomEvent.disableClickPropagation(el); L.DomEvent.disableScrollPropagation(el);
+  map.getContainer().appendChild(el);
 }
+
+/** Centre doucement un lieu au-dessus de l'aperçu (qui cache le bas de l'écran). */
+export function reveal(p) { if (!map.getBounds().pad(-0.15).contains([p.lat, p.lon])) map.panTo([p.lat, p.lon]); }
 
 /** Résultat de la recherche : centre la carte, épingle le lieu et ouvre une bulle (contenu HTML fourni). */
 export function showFound(p, html, onOpen) {
   foundLayer.clearLayers();
   if (!p) return;
-  const m = L.marker([p.lat, p.lon], { icon: L.divIcon({ className: 'found-pin', html: '<span></span>', iconSize: [26, 34], iconAnchor: [13, 32], popupAnchor: [0, -30] }) }).addTo(foundLayer);
+  const m = L.marker([p.lat, p.lon], { interactive: true, icon: L.divIcon({ className: 'found-pin', html: '<span></span>', iconSize: [26, 34], iconAnchor: [13, 32], popupAnchor: [0, -30] }) }).addTo(foundLayer);
   const el = document.createElement('div'); el.className = 'found-pop'; el.innerHTML = html;
-  m.bindPopup(el, { closeButton: true, autoPan: true, maxWidth: 260 });
+  m.bindPopup(el, { closeButton: true, autoPan: true, maxWidth: 260, autoPanPaddingTopLeft: [10, 70] });
   map.flyTo([p.lat, p.lon], Math.max(map.getZoom(), p.placeId ? 12 : 11), { duration: 0.8 });
   map.once('moveend', () => { m.openPopup(); onOpen?.(el); });
 }
