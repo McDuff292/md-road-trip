@@ -151,6 +151,14 @@ export function showMe(pos, radiusKm, { fit = true, keepHighlight = false, onRes
   } else if (fit) map.setView([pos.lat, pos.lon], 9);
 }
 
+/** Cadre ce qui est dessiné : 'route' (itinéraire ou boucles) ou 'zone' (cercle d'Autour de moi). Renvoie false s'il n'y a rien. */
+export function fitWhat(what) {
+  const g = what === 'route' ? routeLayer : meLayer, b = L.latLngBounds([]);
+  g.eachLayer(l => { if (l.getBounds) b.extend(l.getBounds()); else if (l.getLatLng) b.extend(l.getLatLng()); });
+  if (!b.isValid()) return false;
+  map.fitBounds(b, pad(16)); return true;
+}
+
 /** Centre un lieu dans la partie visible de la carte (sous la barre de recherche, au-dessus du volet). */
 export function centerOn(p, zoom = map.getZoom(), animate = true) {
   const top = topInset();

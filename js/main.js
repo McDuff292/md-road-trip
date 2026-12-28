@@ -11,7 +11,7 @@ import { makeDrawer, isPhone } from './drawer.js';
 let drawer = null, sheet = null;   // volets du téléphone : liste et fiche
 import { googleLinks, googleTo, googlePlace, wazeLink, printRoadbook, trimIntro } from './export.js';
 
-export const VERSION = '2026-12-28 · 14';
+export const VERSION = '2026-12-28 · 15';
 
 const state = {
   view: 'route',
@@ -943,8 +943,11 @@ function onControl(e) {
 
 const VIEWS = { route: viewRoute, around: viewAround, loop: viewLoop, book: viewBook, settings: viewSettings };
 
-function go(view) {
+function go(view, { tab = false } = {}) {
   if (!VIEWS[view]) view = 'around';
+  const again = tab && state.view === view;
+  // Autour de moi touché alors qu'on regarde autour d'une autre ville : on revient à ma position
+  if (again && view === 'around' && state.around.pos && !state.around.pos.me) Object.assign(state.around, { pos: null, res: null, hi: null, autoDone: false });
   state.view = view;
   closePlace();
   $$('[data-view]').forEach(b => b.setAttribute('aria-current', b.dataset.view === view ? 'page' : 'false'));
@@ -952,8 +955,19 @@ function go(view) {
   mapx.showPlaces(activePlaces(), view === 'route' && !!state.route.trip);
   VIEWS[view]();
   $('#panel').scrollTop = 0;
-  if (isPhone()) drawer.set({ around: 'mini', route: state.route.trip ? 'mini' : 'half', loop: 'half' }[view] || 'full');
+  if (isPhone()) drawer.set({ around: 'mini', route: state.route.trip ? 'mini' : 'half', loop: state.loop.proposals?.length ? 'mini' : 'half' }[view] || 'full');
   if (location.hash.slice(1) !== view) history.replaceState(null, '', '#' + view);
+  if (tab) frameView(view);
+}
+
+/** En touchant un onglet, la carte se cadre sur ce qui compte : la zone autour de moi, l'itinéraire ou les boucles,
+ *  sinon ma position. */
+function frameView(view) {
+  requestAnimationFrame(() => {
+    if (view === 'around') { if (state.around.pos) mapx.fitWhat('zone'); return; }   // sans position, viewAround la cherche et cadre
+    if ((view === 'route' && state.route.trip) || (view === 'loop' && state.loop.proposals?.length)) { if (mapx.fitWhat('route')) return; }
+    if (view === 'route' || view === 'loop') locate().then(me => { mapx.showMe(me, 0, { fit: false }); mapx.centerOn(me, 10); }).catch(() => {});
+  });
 }
 
 async function boot() {
@@ -973,7 +987,7 @@ async function boot() {
     onDismiss: () => closePlace()
   });
   $('#sheet').addEventListener('click', e => { if (e.target.closest('[data-close]')) closePlace(); });
-  $$('[data-view]').forEach(b => b.addEventListener('click', () => go(b.dataset.view)));
+  $$('[data-view]').forEach(b => b.addEventListener('click', () => go(b.dataset.view, { tab: true })));
   document.addEventListener('click', onControl, true);
   document.addEventListener('change', onControl, true);
   $('#place').addEventListener('click', e => { if (e.target.id === 'place' || e.target.closest('[data-close]')) closePlace(); });
