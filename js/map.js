@@ -6,7 +6,7 @@ import * as store from './store.js';
 export const GREEN = '#0f4d2f';
 export const TRIP_COLORS = ['#0f4d2f', '#8c1f2b', '#1f4e79', '#b07a1a'];   // vert anglais, bordeaux, bleu marine, laiton
 
-let onBg = null, map, dotsRenderer, popupOpen = false, placesLayer, routeLayer, meLayer, hiLayer, foundLayer, onPlaceClick = () => {}, onMapPick = null;
+let padB = 0, onBg = null, map, dotsRenderer, popupOpen = false, placesLayer, routeLayer, meLayer, hiLayer, foundLayer, onPlaceClick = () => {}, onMapPick = null;
 
 export function initMap(el) {
   map = L.map(el, { zoomControl: true, attributionControl: true }).setView([46.6, 2.4], 5.6);
@@ -30,6 +30,9 @@ export const setPlaceClick = fn => { onPlaceClick = fn; };
 export const setBackgroundClick = fn => { onBg = fn; };
 export function pickOnMap(fn) { onMapPick = fn; map.getContainer().classList.add('picking'); }
 export const invalidate = () => setTimeout(() => map.invalidateSize(), 50);
+/** Hauteur cachée en bas par un volet (téléphone) : les cadrages en tiennent compte. */
+export const setPadBottom = px => { padB = px || 0; };
+const pad = (n = 20) => ({ paddingTopLeft: [n, 70], paddingBottomRight: [n, padB + n] });
 
 function dot(p) {
   const l = p.labels.find(x => x !== 'vpf') || p.labels[0];
@@ -105,7 +108,7 @@ export function showTrip(trip, { fit = true, onStopClick, color } = {}) {
   routeLayer.clearLayers(); hiLayer.clearLayers();
   if (!trip) return;
   const line = drawTrip(trip, { onStopClick, color });
-  if (fit) map.fitBounds(L.latLngBounds(line), { padding: [30, 30] });
+  if (fit) map.fitBounds(L.latLngBounds(line), pad(30));
 }
 
 /** Plusieurs propositions à la fois, une couleur chacune ; celle choisie passe au premier plan. */
@@ -114,7 +117,7 @@ export function showTrips(trips, { selected = -1, fit = true, onPick, onStopClic
   const bounds = [];
   trips.forEach((t, i) => { if (i !== selected) bounds.push(...drawTrip(t, { color: TRIP_COLORS[i % 4], weight: selected < 0 ? 4 : 3, opacity: selected < 0 ? 0.85 : 0.35, markers: false, onLineClick: () => onPick?.(i), onHover: h => onHover?.(h ? i : -1) })); });
   if (selected >= 0) bounds.push(...drawTrip(trips[selected], { color: TRIP_COLORS[selected % 4], weight: 5, onStopClick }));
-  if (fit && bounds.length) map.fitBounds(L.latLngBounds(bounds), { padding: [24, 24] });
+  if (fit && bounds.length) map.fitBounds(L.latLngBounds(bounds), pad(24));
 }
 
 export function showMe(pos, radiusKm, { fit = true, keepHighlight = false } = {}) {
@@ -123,7 +126,7 @@ export function showMe(pos, radiusKm, { fit = true, keepHighlight = false } = {}
   L.circleMarker([pos.lat, pos.lon], { radius: 8, color: '#fffaf0', weight: 3, fillColor: GREEN, fillOpacity: 1 }).addTo(meLayer).bindTooltip(pos.me ? 'Ma position' : pos.name);
   if (radiusKm) {
     const c = L.circle([pos.lat, pos.lon], { radius: radiusKm * 1000, color: GREEN, weight: 1.5, dashArray: '4 6', fillColor: GREEN, fillOpacity: 0.05, interactive: false }).addTo(meLayer);
-    if (fit) map.fitBounds(c.getBounds(), { padding: [10, 10] });
+    if (fit) map.fitBounds(c.getBounds(), pad(10));
   } else if (fit) map.setView([pos.lat, pos.lon], 9);
 }
 
@@ -142,7 +145,7 @@ export function highlight(p, from, { coords, onClick, label = true } = {}) {
   const m = L.circleMarker([p.lat, p.lon], { radius: 13, color: GREEN, weight: 3, fillColor: '#f2b632', fillOpacity: 0.9, interactive: !!onClick && label }).addTo(hiLayer);
   if (label) m.bindTooltip(p.name + (onClick ? ' ›' : ''), { permanent: true, direction: 'top', offset: [0, -12], className: 'hi-tip', interactive: !!onClick });
   if (onClick && label) { m.on('click', onClick); m.getTooltip().on('click', onClick); }
-  if (!map.getBounds().contains([p.lat, p.lon])) map.panTo([p.lat, p.lon]);
+  reveal(p);
 }
 
 /** Ajoute un élément HTML par-dessus la carte (les touchers ne traversent pas jusqu'à la carte). */
@@ -152,7 +155,14 @@ export function addOverlay(el) {
 }
 
 /** Centre doucement un lieu au-dessus de l'aperçu (qui cache le bas de l'écran). */
-export function reveal(p) { if (!map.getBounds().pad(-0.15).contains([p.lat, p.lon])) map.panTo([p.lat, p.lon]); }
+export function reveal(p) {
+  const pt = map.latLngToContainerPoint([p.lat, p.lon]), sz = map.getSize();
+  const bottom = sz.y - padB - 40, top = 90;
+  if (pt.y > bottom || pt.y < top || pt.x < 30 || pt.x > sz.x - 30) {
+    const ty = top + (bottom - top) / 2;
+    map.panBy([pt.x - sz.x / 2, pt.y - ty], { animate: true });
+  }
+}
 
 /** Résultat de la recherche : centre la carte, épingle le lieu et ouvre une bulle (contenu HTML fourni). */
 export function showFound(p, html, onOpen) {
@@ -166,5 +176,5 @@ export function showFound(p, html, onOpen) {
 }
 export const clearFound = () => foundLayer.clearLayers();
 
-export function focus(p, z = 11) { map.setView([p.lat, p.lon], Math.max(map.getZoom(), z)); }
+export function focus(p, z = 11) { map.setView([p.lat, p.lon], Math.max(map.getZoom(), z), { animate: false }); reveal(p); }
 export function clearTrip() { routeLayer.clearLayers(); hiLayer.clearLayers(); }

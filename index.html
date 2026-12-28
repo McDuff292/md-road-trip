@@ -19,7 +19,7 @@
 <body>
 <div id="app">
   <header class="bar">
-    <a class="brand" href="#route"><img src="icons/icon-192.png" alt="" width="28" height="28">MD Road Trip</a>
+    <a class="brand" href="#around"><img src="icons/icon-192.png" alt="" width="28" height="28">MD Road Trip</a>
     <nav class="tabs" aria-label="Modes">
       <button type="button" data-view="around">Autour de moi</button>
       <button type="button" data-view="route">Itinéraire</button>
@@ -30,7 +30,15 @@
   </header>
   <div class="body">
     <div id="map" aria-label="Carte"></div>
-    <main id="panel" tabindex="-1"></main>
+    <section id="drawer" class="drawer">
+      <div class="grip" role="button" tabindex="0" aria-label="Agrandir ou réduire la liste"><span></span></div>
+      <main id="panel" tabindex="-1"></main>
+    </section>
+    <section id="sheet" class="drawer sheet" hidden aria-label="Fiche du lieu">
+      <div class="grip" role="button" tabindex="0" aria-label="Agrandir ou réduire la fiche"><span></span></div>
+      <button type="button" class="sh-x" data-close aria-label="Fermer la fiche">✕</button>
+      <div id="sheet-body" class="sh-body"></div>
+    </section>
   </div>
 </div>
 
@@ -40,8 +48,7 @@
 </dialog>
 
 <div id="busy" hidden><div class="spin" aria-hidden="true"></div><span id="busy-msg" role="status"></span></div>
-<div id="sheet" class="sheet" hidden></div>
-  <div id="toast" role="status" aria-live="polite" hidden></div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
 <div id="print" aria-hidden="true"></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>

@@ -86,9 +86,13 @@ Points au centre des communes, outre-mer non couvert. Le poids de chaque réseau
 
 `data/descriptions.json` : « pourquoi s'y arrêter », « à voir », un conseil et les sources, rédigés à partir de Wikipédia, de la fiche de l'association et de sites touristiques. Ils passent avant l'extrait Wikipédia dans la fiche et le road book. Les lots d'essai portent `test: <n° du lot>` ; chaque lot est ajouté une seule fois aux villages visités.
 
-### Ouverture, position et recherche
+### Écran du téléphone
 
-L'app s'ouvre sur « Autour de moi » et cherche tout de suite les lieux à moins de 1 h 30. La position est simulée (Paris par défaut, réglable) tant que ⚙ Réglages › Position n'est pas passé sur « GPS du téléphone ». La barre de recherche en haut de la carte cherche un village, une ville ou une adresse. Toucher le rond d'un lieu (ou le choisir dans la recherche) ouvre un aperçu en bas de l'écran : photo, labels, temps de trajet, quelques mots, Voir la fiche, Y aller.
+- Carte plein écran ; la liste (`#drawer`) et la fiche d'un lieu (`#sheet`) sont des volets qui montent du bas, à tirer par la poignée (`js/drawer.js`). Sur grand écran : liste à gauche, carte à droite, fiche en fenêtre.
+- L'app s'ouvre toujours sur « Autour de moi » et cherche tout de suite les lieux à moins de 1 h 30. La position est simulée (Paris par défaut) tant que ⚙ Réglages › Position n'est pas passé sur « GPS du téléphone ».
+- Toucher un rond, une ligne de la liste ou un résultat de la barre de recherche ouvre directement la fiche (Y aller, Lieux autour, Google Maps, Waze, note, photos, descriptif).
+- « Y aller » calcule tout de suite l'itinéraire depuis la position, avec le découpage par défaut de ⚙ Réglages. Dans Itinéraire, le calcul part dès que départ et arrivée sont choisis.
+- Labels et options d'évitement se règlent seulement dans ⚙ Réglages.
 
 ### Photos
 

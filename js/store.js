@@ -12,7 +12,9 @@ const DEFAULTS = {
     detourKm: 20,         // écart max. entre la route et un arrêt
     home: null,           // { name, lat, lon }
     // Position de l'utilisateur : simulée (en France, pour tester depuis l'étranger) ou GPS de l'appareil.
-    position: { mode: 'sim', sim: { name: 'Paris', lat: 48.8566, lon: 2.3522 } }
+    position: { mode: 'sim', sim: { name: 'Paris', lat: 48.8566, lon: 2.3522 } },
+    // Découpage par défaut des itinéraires (bouton « Y aller ») : un seul critère actif.
+    split: { mode: 'h', value: { n: 3, km: 150, h: 2 } }
   },
   trips: [],              // itinéraires enregistrés
   visited: {},            // id du lieu -> date ISO de visite
