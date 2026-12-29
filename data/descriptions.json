@@ -322,5 +322,828 @@
       }
     ],
     "test": 2
+  },
+  "melle--ille-et-vilaine": {
+    "why": "Un bourg de granit au milieu d'un bocage à l'habitat très dispersé, près de Louvigné-du-Désert, qui a fait du développement durable son fil conducteur depuis plus de trente ans. On y vient pour l'église, le bourg-jardin et un circuit commenté à travers la campagne.",
+    "see": [
+      "L'église Saint-Martin, en granite et ardoise : nef et porche sud du XVe siècle, chœur du XVIe (une sablière porte la date 1529), haut de la façade ouest refait en 1781.",
+      "L'Espace Melléco, centre d'interprétation consacré au patrimoine, à l'environnement et au développement durable.",
+      "Le circuit Pierres & Nature (9 km, fléché, 24 panneaux) : étang de Boulay, Roche au Diable, moulin, manoirs de la Haute Vairie et des Bas Domaines.",
+      "L'ancienne carrière de la Beurrière, aujourd'hui noyée, dont le granite a servi au pont Alexandre-III à Paris."
+    ],
+    "tip": "Le circuit Pierres & Nature part de la place Saint-Martin ; comptez environ 3 h pour la boucle entière, ou faites seulement la première partie de 5 km (le parcours des énergies). Le petit circuit « Bourg-jardin » fait 1 km.",
+    "sources": [
+      {
+        "title": "Tourisme Bretagne – Mellé",
+        "url": "https://www.tourismebretagne.com/selon-mes-envies/culture-et-patrimoine-de-bretagne/les-communes-du-patrimoine-rural-de-bretagne/melle/"
+      },
+      {
+        "title": "Wikipédia – Mellé",
+        "url": "https://fr.wikipedia.org/wiki/Mell%C3%A9"
+      },
+      {
+        "title": "Inventaire du patrimoine de Bretagne – Église Saint-Martin de Mellé",
+        "url": "https://relecture.patrimoine.bzh/dossier/pdf/b68e507d-ddc2-4caf-b25c-65e3064b11d3/eglise-paroissiale-saint-martin-melle.pdf"
+      },
+      {
+        "title": "Louvigné-du-Désert – Fiche rando Pierres & Nature",
+        "url": "https://www.louvignedudesert.org/media/fiche_rando_pierre_et_nature_melle.pdf"
+      }
+    ]
+  },
+  "saint-georges-de-reintembault--ille-et-vilaine": {
+    "why": "Un bourg de granit dans un bocage de haies sur talus, de chemins creux et de chaos rocheux, au nord de Fougères. Il a vécu de la toile de lin et de chanvre au XVIIIe siècle, exportée jusqu'en Espagne, et a vu naître le prédicateur Julien Maunoir. Halte pratique : boulangerie, boucherie, supermarché et pharmacie.",
+    "see": [
+      "L'église Saint-Georges, néogothique et en granite : nef et chœur des années 1870 sur des plans d'Aristide Tourneux, clocher-porche de 1885 dessiné par Arthur Regnault.",
+      "La maison natale de Julien Maunoir (1606-1683), missionnaire déclaré bienheureux en 1951, et sa chapelle du XVIIe siècle.",
+      "Le parc de Colas, près de l'ancien moulin à eau : refuge LPO et sculptures en granit issues de symposiums.",
+      "Le jardin botanique de Moulanou, ouvert de mai à septembre sur réservation."
+    ],
+    "tip": "Le circuit « De la toile à l'agri-culture » part du moulin de Colas (fléché depuis la mairie) et raconte l'époque des tisserands ; une variante de 4,5 km permet une balade courte.",
+    "sources": [
+      {
+        "title": "Tourisme Bretagne – Saint-Georges-de-Reintembault",
+        "url": "https://www.tourismebretagne.com/selon-mes-envies/culture-et-patrimoine-de-bretagne/les-communes-du-patrimoine-rural-de-bretagne/saint-georges-de-reintembault/"
+      },
+      {
+        "title": "Wikipédia – Saint-Georges-de-Reintembault",
+        "url": "https://fr.wikipedia.org/wiki/St-Georges-de-Reintembault"
+      },
+      {
+        "title": "Inventaire du patrimoine de Bretagne – Église Saint-Georges",
+        "url": "https://relecture.patrimoine.bzh/dossier/pdf/1409a46d-2f91-47fe-bb4a-93a63710db52/eglise-paroissiale-saint-georges-rue-de-l-eglise-saint-georges-de-reintembault.pdf"
+      },
+      {
+        "title": "Cirkwi – Circuit de la toile à l'agri-culture",
+        "url": "https://www.cirkwi.com/fr/circuit/23206-circuit-de-la-toile-a-l-agri-culture"
+      }
+    ]
+  },
+  "fougeres--ille-et-vilaine": {
+    "why": "Une ville sur deux niveaux : en bas, au bord du Nançon, le château et les vieux quartiers de moulins et de tanneries ; en haut, sur le plateau, la ville derrière ses remparts. Place forte aux confins de la Bretagne, du Maine et de la Normandie, elle a inspiré Les Chouans à Balzac. Une demi-journée suffit pour le château et la ville haute.",
+    "see": [
+      "Le château, fondé en 1020 et bâti du XIIe au XVe siècle : 2 hectares, 13 tours, et le chemin de ronde de la tour Mélusine (30 m de haut, murs de 3,50 m).",
+      "Le beffroi de 1397, présenté comme le plus ancien de Bretagne, dont la cloche sonne chaque jour.",
+      "L'église gothique Saint-Sulpice et son retable en granite, puis la porte Notre-Dame (XVe siècle), seule des quatre portes fortifiées encore debout.",
+      "Le jardin public de la ville haute, près de l'église Saint-Léonard, pour le panorama sur le château et le quartier médiéval."
+    ],
+    "tip": "Les billets du château se prennent à La Coursive, pas à l'entrée de la forteresse. Un circuit balisé en brun (2 km, 15 étapes) part de la place du Théâtre et relie ville haute et château. L'A84 passe juste à l'ouest de la ville.",
+    "sources": [
+      {
+        "title": "Tourisme Bretagne – Fougères",
+        "url": "https://www.tourismebretagne.com/destinations/les-10-destinations/rennes-et-les-portes-de-bretagne/fougeres/"
+      },
+      {
+        "title": "Wikipédia – Fougères",
+        "url": "https://fr.wikipedia.org/wiki/Fougeres"
+      },
+      {
+        "title": "Château de Fougères – Histoire de la ville",
+        "url": "https://chateau-fougeres.com/en/town-of-art-and-history/history-of-fougeres/"
+      },
+      {
+        "title": "Destination Fougères – Circuit découverte",
+        "url": "https://www.destination-fougeres.bzh/en/les-incontournables/visitez-la-ville-de-fougeres-en-circuit-decouverte/"
+      }
+    ]
+  },
+  "vitre--ille-et-vilaine": {
+    "why": "Ancienne baronnie sur les pentes de la Vilaine, Vitré a gardé son château sur éperon, une partie de son enceinte et des rues de maisons à pans de bois et à porches. Sa richesse venait des marchands de toile, qui commerçaient dans toute l'Europe à partir du XVe siècle. En une demi-journée : château, vieilles rues, Notre-Dame et remparts.",
+    "see": [
+      "Le château sur son éperon rocheux, occupé depuis le XIe siècle et reconstruit aux XIIIe-XVe siècles ; il abrite la mairie et un musée.",
+      "La rue de la Baudrairie, ruelle pavée des artisans du cuir aux maisons en encorbellement, et la rue d'En-Bas avec l'hôtel du Bol d'Or (XVIe siècle).",
+      "L'église Notre-Dame (XVIe-XVIIe siècles), sa chaire extérieure et sa façade sud à sept pignons, puis le jardin des Bénédictins voisin.",
+      "Les remparts conservés au nord, la poterne Saint-Pierre, seule des quatre portes encore debout, et la vue depuis les Tertres Noirs."
+    ],
+    "tip": "La gare est sur la ligne Paris-Brest, à 20-30 minutes de Rennes ou de Laval en train. Le château des Rochers-Sévigné, où Madame de Sévigné a écrit près de 300 lettres, est à environ 7 km ; la Roche-aux-Fées d'Essé se combine aussi.",
+    "sources": [
+      {
+        "title": "Tourisme Bretagne – Vitré",
+        "url": "https://www.tourismebretagne.com/destinations/les-10-destinations/rennes-et-les-portes-de-bretagne/vitre/"
+      },
+      {
+        "title": "Wikipédia – Vitré",
+        "url": "https://fr.wikipedia.org/wiki/Vitr%C3%A9_(Ille-et-Vilaine)"
+      },
+      {
+        "title": "Vitré Communauté – Guide de poche",
+        "url": "https://www.vitrecommunaute.org/medias/2019/05/Guide-de-poche-okBD.pdf"
+      }
+    ]
+  },
+  "cogles--ille-et-vilaine": {
+    "why": "Un village du Coglais tout au bord de la Normandie, autrefois le bourg le plus prospère du secteur et régulièrement distingué pour son fleurissement. Depuis 2017, il fait partie de la commune des Portes du Coglais. On y vient pour le bourg de granit autour de l'église et pour une courte balade le long du Tronçon, la rivière-frontière.",
+    "see": [
+      "L'église Saint-Jean-Baptiste, ancien prieuré de Saint-Melaine de Rennes : vestiges romans du XIIe siècle dans le mur nord, bras nord du transept daté 1652, clocher coiffé à l'impériale.",
+      "Dans l'église, des dalles funéraires dont la plus ancienne date de 1625.",
+      "Le bourg : maison du début du XVIIe face au portail, maisons à boutique de la rue du Roch (1862 et 1869), mairie-école de 1856, lavoir couvert en 1909.",
+      "La Potelais : grotte de Lourdes de 1879 et sa chapelle, la Roche-du-Diable qui borne Bretagne et Normandie, et un chêne tricentenaire classé arbre remarquable."
+    ],
+    "tip": "La balade de la Potelais (4,8 km, balisage jaune) part du lavoir, sur la route de La Selle-en-Coglès, et suit les méandres du Tronçon. De novembre à avril, prévoyez de bonnes chaussures : les berges sont boueuses.",
+    "sources": [
+      {
+        "title": "Tourisme Bretagne – Coglès",
+        "url": "https://www.tourismebretagne.com/selon-mes-envies/culture-et-patrimoine-de-bretagne/les-communes-du-patrimoine-rural-de-bretagne/cogles/"
+      },
+      {
+        "title": "Ille-et-Vilaine Tourisme – Balade du patrimoine à Coglès",
+        "url": "https://cdt35.media.tourinsoft.eu/upload/Balade-du-patrimoine-a-Cogles.pdf"
+      },
+      {
+        "title": "Inventaire du patrimoine de Bretagne – Église Saint-Jean de Coglès",
+        "url": "https://relecture.patrimoine.bzh/dossier/pdf/399ef147-d842-43db-9ffe-888f7f791a89/prieure-de-benedictins-eglise-paroissiale-saint-jean-cogles-fusionnee-en-les-portes-du-coglais-en-2017.pdf"
+      },
+      {
+        "title": "Cirkwi – Balade de la Potelais",
+        "url": "https://www.cirkwi.com/fr/circuit/55895-balade-de-la-potelais"
+      }
+    ]
+  },
+  "champeaux--ille-et-vilaine": {
+    "why": "Un petit village du pays de Vitré organisé autour d'une place-cloître où se font face la collégiale, le puits et la mairie. La collégiale fondée par la famille d'Espinay au XVe siècle garde des vitraux, des stalles et des tombeaux de la Renaissance. Gérard de Nerval y a situé un roman resté inachevé.",
+    "see": [
+      "La collégiale Sainte-Marie-Madeleine, classée en 1910 et restaurée en 2015-2016 : chœur du XVIe siècle, huit verrières des années 1528-1529, stalles sculptées.",
+      "Le tombeau de Guy d'Espinay et de Louise de Goulaine, réalisé en 1553 par Jean de Lespine.",
+      "La place du Cloître et son puits de 1601 ; l'ensemble collégiale-cloître est un site classé depuis 1964.",
+      "Le menhir de quartzite d'environ 4 m et la chapelle Saint-Job (1512), qui fait face aux ruines de la chapelle Saint-Abraham."
+    ],
+    "tip": "Le circuit de la vallée du Palet (6,8 km, environ 1 h 45) part de la place du Cloître ; le plan d'eau de la Cantache (25 ha) est tout proche pour une pause. Vitré n'est qu'à une dizaine de kilomètres.",
+    "sources": [
+      {
+        "title": "Tourisme Bretagne – Champeaux",
+        "url": "https://www.tourismebretagne.com/selon-mes-envies/culture-et-patrimoine-de-bretagne/les-communes-du-patrimoine-rural-de-bretagne/champeaux/"
+      },
+      {
+        "title": "Wikipédia – Champeaux (Ille-et-Vilaine)",
+        "url": "https://fr.wikipedia.org/wiki/Champeaux_(Ille-et-Vilaine)"
+      },
+      {
+        "title": "Inventaire du patrimoine de Bretagne – Collégiale de Champeaux",
+        "url": "https://relecture.patrimoine.bzh/dossier/pdf/d2fdc8a2-dd6b-4bea-83c6-91455faf82e9/ancienne-collegiale-actuellement-eglise-sainte-marie-madeleine-place-de-la-collegiale-champeaux.pdf"
+      }
+    ]
+  },
+  "la-guerche-de-bretagne--ille-et-vilaine": {
+    "why": "Une petite ville des Marches de Bretagne, au sud de Vitré, connue pour son marché du mardi matin, attesté depuis 1121, qui occupe plusieurs places. Autour de la basilique, les maisons à porches et à pans de bois rappellent l'époque où ses toiles de chanvre partaient jusqu'en Russie pour les voiles des navires.",
+    "see": [
+      "La basilique Notre-Dame : stalles sculptées entre 1505 et 1522 avec des scènes profanes, vitraux anciens au sud et tour-porche de 1869 haute de plus de 65 m.",
+      "La place Charles-de-Gaulle et ses maisons à porches des XVIe-XVIIe siècles, avec une fontaine qui rappelle la sécheresse de 1766-1767.",
+      "La rue des Chapelles, dont les pignons portent des têtes, des monstres et des animaux sculptés.",
+      "Le jardin Henri-Lassourd (3 ha) autour de la motte de l'ancien château, avec son ruisseau, ses cascades et un arboretum."
+    ],
+    "tip": "Venez un mardi matin pour le marché : alimentation place Charles-de-Gaulle, volailles place du Guesclin, animaux sur le champ de foire. Le parcours patrimoine (3,9 km) part du 4 rue du Cheval Blanc ; la Roche-aux-Fées d'Essé est proche.",
+    "sources": [
+      {
+        "title": "Tourisme Bretagne – La Guerche-de-Bretagne",
+        "url": "https://www.tourismebretagne.com/destinations/les-10-destinations/rennes-et-les-portes-de-bretagne/la-guerche-de-bretagne/"
+      },
+      {
+        "title": "Petites Cités de Caractère – La Guerche-de-Bretagne (dépliant)",
+        "url": "https://www.petitescitesdecaractere.com/sites/default/files/la_guerche-de-bretagne.pdf"
+      },
+      {
+        "title": "Ille-et-Vilaine Tourisme – La Guerche-de-Bretagne",
+        "url": "https://www.ille-et-vilaine-tourisme.bzh/partez-a-la-decouverte-de-lille-et-vilaine/culture-et-patrimoine/la-guerche-de-bretagne/"
+      }
+    ]
+  },
+  "saint-ouen-la-rouerie--ille-et-vilaine": {
+    "why": "Un village de bocage et de vallées boisées sur la limite de la Normandie, au sud du Mont-Saint-Michel, rattaché à Val-Couesnon depuis 2019. C'est le pays du marquis de la Rouërie, qui combattit en Amérique pendant la guerre d'Indépendance avant de fonder la chouannerie bretonne en 1792.",
+    "see": [
+      "Le château de la Rouërie, au nord du bourg : bâtiment actuel des XVIIe-XIXe siècles sur les fondations d'une place forte, inscrit monument historique, propriété privée.",
+      "L'église Saint-Ouen, en granite, achevée en 1887 : sa tour n'a jamais reçu sa flèche faute d'argent ; retable et fonts baptismaux attribués au XVIe siècle.",
+      "La fontaine à Guillaume et l'oratoire Notre-Dame-de-Bon-Secours, à la source.",
+      "Les vallées de la Loysance et du Tronçon, leurs anciens moulins et leurs chemins creux."
+    ],
+    "tip": "Le circuit « Au pays du marquis de la Rouërie » (environ 9 km, balisage jaune) passe en vue du château et par le moulin de la Vallée ; prudence aux traversées de la D296, très fréquentée.",
+    "sources": [
+      {
+        "title": "Tourisme Bretagne – Saint-Ouën-la-Rouërie",
+        "url": "https://www.tourismebretagne.com/selon-mes-envies/culture-et-patrimoine-de-bretagne/les-communes-du-patrimoine-rural-de-bretagne/saint-ouen-la-rouerie/"
+      },
+      {
+        "title": "Wikipédia – Château de la Rouërie",
+        "url": "https://fr.wikipedia.org/wiki/Ch%C3%A2teau_de_la_Rou%C3%ABrie"
+      },
+      {
+        "title": "Inventaire du patrimoine de Bretagne – Église Saint-Ouen",
+        "url": "https://relecture.patrimoine.bzh/dossier/pdf/0d2f34fe-e0d8-404c-8b79-00f029f5cc4c/eglise-paroissiale-saint-ouen-saint-ouen-la-rouerie-fusionnee-en-val-couesnon-en-2019.pdf"
+      },
+      {
+        "title": "Visorando – Au pays du marquis de la Rouërie",
+        "url": "https://www.visorando.com/en/walk-au-pays-du-marquis-de-la-rouerie/"
+      }
+    ]
+  },
+  "tremblay--ille-et-vilaine": {
+    "why": "Un bourg du Couesnon à 25 km du Mont-Saint-Michel, là où se rejoignent les routes Rennes–Mont-Saint-Michel et Fougères–Dol, rattaché à Val-Couesnon depuis 2019. Son centre ancien, paisible, se groupe autour d'une église priorale dont le chevet et le transept remontent au XIe siècle.",
+    "see": [
+      "L'église priorale Saint-Martin, donnée vers 1058 à l'abbaye Saint-Florent : chevet roman à cinq fenêtres, tour de croisée, porche sud du XVe siècle ; inscrite en 1926.",
+      "La maison de la Garenne (1568), ancien relais de poste avec cadran solaire, et la porte du Pontavice (XVe siècle).",
+      "La motte féodale de la Chattière, haute d'environ 8 m.",
+      "L'ancienne voie ferrée Vitré–Mont-Saint-Michel, devenue voie verte."
+    ],
+    "tip": "La boucle d'Organtine (9,5 km, départ place de l'église) passe par la maison de l'anatomiste Bertin, la lande et un lavoir. À vélo, la véloroute Fougères–Mont-Saint-Michel traverse la commune.",
+    "sources": [
+      {
+        "title": "Tourisme Bretagne – Tremblay",
+        "url": "https://www.tourismebretagne.com/selon-mes-envies/culture-et-patrimoine-de-bretagne/les-communes-du-patrimoine-rural-de-bretagne/tremblay/"
+      },
+      {
+        "title": "Wikipédia – Tremblay (Ille-et-Vilaine)",
+        "url": "https://fr.wikipedia.org/wiki/Tremblay_(Ille-et-Vilaine)"
+      },
+      {
+        "title": "Inventaire du patrimoine de Bretagne – Église Saint-Martin de Tremblay",
+        "url": "https://relecture.patrimoine.bzh/dossier/pdf/2f08db09-eb30-4171-8577-edc66862ee83/prieure-benedictin-saint-martin-eglise-paroissiale-saint-martin-tremblay-fusionnee-en-val-couesnon-en-2019.pdf"
+      }
+    ]
+  },
+  "antrain--ille-et-vilaine": {
+    "why": "Une petite cité au confluent du Couesnon et de la Loysance, longtemps porte d'entrée vers le Mont-Saint-Michel. Draperies et tanneries l'ont enrichie au Moyen Âge, avec un âge d'or au XVIe siècle qui se lit dans ses maisons, ses manoirs et son château. Commune déléguée de Val-Couesnon depuis 2019.",
+    "see": [
+      "L'église Saint-André, romane du XIIe siècle : tour de croisée, « porte des femmes » en plein cintre au sud, charpente du chevet datée 1542 et stalles du XVIe.",
+      "Le château de Bonnefontaine (XVIe siècle), ses tourelles et son parc dessiné par Denis Bühler et Édouard André ; classé en 1943.",
+      "Les maisons à pans de bois, le quartier de la Loysance, le lavoir et les ponts anciens.",
+      "Une anecdote : le whisky Biniou, fabriqué ici, servi à l'Élysée en 1983 alors que la production venait de s'arrêter."
+    ],
+    "tip": "Le parcours d'interprétation part de la Maison des Patrimoines ; à vélo, on se gare au lavoir de la Loysance et on monte la courte côte à pied. La voie verte Fougères–Antrain arrive ici.",
+    "sources": [
+      {
+        "title": "Tourisme Bretagne – Antrain",
+        "url": "https://www.tourismebretagne.com/selon-mes-envies/culture-et-patrimoine-de-bretagne/les-communes-du-patrimoine-rural-de-bretagne/antrain/"
+      },
+      {
+        "title": "Inventaire du patrimoine de Bretagne – Église Saint-André d'Antrain",
+        "url": "https://relecture.patrimoine.bzh/dossier/pdf/97d9d69e-b7a0-4b7e-a95d-79872dce0213/eglise-paroissiale-saint-andre-rue-de-l-eglise-antrain-fusionnee-en-val-couesnon-en-2019.pdf"
+      },
+      {
+        "title": "France Vélo Tourisme – Antrain",
+        "url": "https://www.francevelotourisme.com/loisirs/villages-de-caractere/antrain"
+      },
+      {
+        "title": "Wikipédia (en) – Château de Bonnefontaine",
+        "url": "https://en.wikipedia.org/wiki/Ch%C3%A2teau_de_Bonnefontaine_(Ille-et-Vilaine)"
+      }
+    ]
+  },
+  "saint-aubin-du-cormier--ille-et-vilaine": {
+    "why": "Une cité perchée sur un éperon boisé au-dessus de la vallée du Couesnon, entre Rennes, Fougères et Vitré. C'est ici, en 1488, que la défaite bretonne face aux armées royales a sonné la fin de l'indépendance du duché. Les ruines du château, l'étang des anciennes douves et un marché ancien en font une étape tranquille.",
+    "see": [
+      "Les ruines du château bâti en 1223-1225 pour Pierre de Dreux : il en reste un donjon éventré depuis la destruction ordonnée par Charles VIII en 1491.",
+      "L'étang, ancienne partie des douves remise en eau en 1947 : tour à pied ou à vélo, vue sur les clochers depuis la rive sud.",
+      "La place Alexandre-Veillard, la maison de la Rose rouge (vers 1614), la halle de 1877 et l'église romano-byzantine de 1899-1902.",
+      "Le jardin médiéval, où les plantes médicinales poussent en carrés entourés de plessis."
+    ],
+    "tip": "À 3 km, le bois de Rumignon (GR 37, espace naturel sensible) cache les rochers de grès de la Roche Piquée, classés en 1911. Fougères, Vitré et Châteaugiron se combinent facilement.",
+    "sources": [
+      {
+        "title": "Tourisme Bretagne – Saint-Aubin-du-Cormier",
+        "url": "https://www.tourismebretagne.com/destinations/les-10-destinations/rennes-et-les-portes-de-bretagne/saint-aubin-du-cormier/"
+      },
+      {
+        "title": "Petites Cités de Caractère – Saint-Aubin-du-Cormier (dépliant)",
+        "url": "https://www.petitescitesdecaractere.com/sites/default/files/saint-aubin-du-cormier.pdf"
+      }
+    ]
+  },
+  "saint-christophe-de-valains--ille-et-vilaine": {
+    "why": "Un tout petit village entre bois et rivières, à 37 km de Rennes et 35 km du Mont-Saint-Michel, qui a gardé un bâti traditionnel soigné et attire surtout les randonneurs. Son église en partie du XIIe siècle et le manoir de la Bélinaye, resté quelque cinq siècles dans la même famille, font l'essentiel de la visite.",
+    "see": [
+      "L'église Saint-Christophe : maçonnerie du XIIe siècle dans la nef, chapelle des seigneurs de la Belinaye au XVe, clocher à flèche polygonale.",
+      "Le château de la Bélinaye (première moitié du XVIIe siècle), privé : façades inscrites, escalier signalé par un dôme à l'impériale, et un tulipier de Virginie classé.",
+      "Le chêne de la Liberté, à la Basse Haye, qui rappelle la révolution de 1848, avec vue sur la vallée de la Minette et ses anciens moulins."
+    ],
+    "tip": "Le petit circuit du bourg (environ 500 m) part de la place du Tailleur avec un jeu d'indices pour les enfants ; pour marcher davantage, le sentier des Picaous fait 5 km et le GR 39 traverse la commune.",
+    "sources": [
+      {
+        "title": "Tourisme Bretagne – Saint-Christophe-de-Valains",
+        "url": "https://www.tourismebretagne.com/selon-mes-envies/culture-et-patrimoine-de-bretagne/les-communes-du-patrimoine-rural-de-bretagne/saint-christophe-de-valains/"
+      },
+      {
+        "title": "Inventaire du patrimoine de Bretagne – Église Saint-Christophe",
+        "url": "https://relecture.patrimoine.bzh/dossier/pdf/bdf0bd80-1328-4792-8151-f42242de060a/eglise-paroissiale-saint-christophe-saint-christophe-de-valains.pdf"
+      },
+      {
+        "title": "POP (Mérimée) – Château de la Bélinaye",
+        "url": "https://pop.culture.gouv.fr/notice/merimee/PA00090770"
+      }
+    ]
+  },
+  "la-fontenelle--ille-et-vilaine": {
+    "why": "Un village de granit au-dessus de la vallée du Couesnon, calme et champêtre, rattaché à Val-Couesnon depuis 2019. C'est le pays natal de l'organiste et compositeur Jean Langlais, aveugle dès l'enfance, titulaire de l'orgue de Sainte-Clotilde à Paris. La tradition dit que l'on aperçoit le Mont-Saint-Michel par temps clair.",
+    "see": [
+      "L'église Saint-Samson, probablement du XVIe siècle et remaniée au XVIIIe, avec un clocher-porche du XIXe siècle.",
+      "La fontaine Saint-Samson, près du Vieux Presbytère, réputée guérisseuse, et les deux colonnes, seul reste de l'enclos démantelé en 1948.",
+      "La maison natale de Jean Langlais (1907-1991), sur le circuit de la Roche ; un festival à son nom propose des concerts d'orgue l'été.",
+      "L'ancienne carrière de La Porte, dont le granit « blanc royal » a servi à achever l'église de Cancale en 1935."
+    ],
+    "tip": "Le circuit de la Roche (8,5 km, environ 2 h 30) part du parking du cimetière : panorama sur la vallée du Couesnon et les clochers d'Antrain et de Tremblay, puis la croix du Chêne, d'où l'on verrait le Mont.",
+    "sources": [
+      {
+        "title": "Tourisme Bretagne – La Fontenelle",
+        "url": "https://www.tourismebretagne.com/selon-mes-envies/culture-et-patrimoine-de-bretagne/les-communes-du-patrimoine-rural-de-bretagne/la-fontenelle/"
+      },
+      {
+        "title": "Tourisme Bretagne – Circuit de la Roche (fiche rando)",
+        "url": "https://www.tourismebretagne.com/app/uploads/crt-bretagne/2023/03/Rando-12-La-Fontenelle-Circuit_de_la_Roche.pdf"
+      },
+      {
+        "title": "Inventaire du patrimoine de Bretagne – Église Saint-Samson",
+        "url": "https://relecture.patrimoine.bzh/dossier/pdf/363977de-6feb-4e3c-95ea-7e09b2a994e6/eglise-paroissiale-saint-samson-la-fontenelle-fusionnee-en-val-couesnon-en-2019.pdf"
+      },
+      {
+        "title": "Les Amis de Jean Langlais – La Fontenelle",
+        "url": "https://www.lesamisdejeanlanglais.fr/en/la-fontenelle/"
+      }
+    ]
+  },
+  "pleine-fougeres--ille-et-vilaine": {
+    "why": "Une commune entre terre et mer aux portes de la Normandie, dont l'architecture rurale emprunte aux codes normands. Marais, chemins creux, bocage et landes offrent des vues sur le Mont-Saint-Michel, à quelques kilomètres. Le bourg, sur une crête, a gardé maisons de maître, villas et anciennes devantures en bois.",
+    "see": [
+      "L'église Saint-Martin-de-Tours, néo-classique du XIXe siècle, avec l'enfeu des seigneurs de Montlouët (XVIIe) et un gisant exposé sur la façade sud.",
+      "La halle-mairie à grandes arcades de la fin du XIXe siècle, qui abrite le musée Henri Onnée, une ferme miniature montrant la vie vers 1900.",
+      "Le menhir de la Roche-Buquet et son dicton : « quand Roche-Buquet tombera, la fin du monde arrivera ».",
+      "Le marais du Mesnil, quelque 190 ha de marais inhabités du Couesnon, à parcourir sur une boucle de 9 km."
+    ],
+    "tip": "Le GR 37 (Mont-Saint-Michel–Fougères) et la voie verte EV4 passent par la commune. À combiner avec Vieux-Viel, sur sa « falaise morte », et Broualan, dont l'église du XVe siècle est monument historique.",
+    "sources": [
+      {
+        "title": "Tourisme Bretagne – Pleine-Fougères",
+        "url": "https://www.tourismebretagne.com/selon-mes-envies/culture-et-patrimoine-de-bretagne/les-communes-du-patrimoine-rural-de-bretagne/pleine-fougeres/"
+      },
+      {
+        "title": "Inventaire du patrimoine de Bretagne – Présentation de Pleine-Fougères",
+        "url": "https://relecture.patrimoine.bzh/dossier/pdf/29b2bbc5-09e9-473a-9641-bc760313f573/presentation-de-la-commune-de-pleine-fougeres.pdf"
+      },
+      {
+        "title": "Inventaire du patrimoine de Bretagne – Le bourg de Pleine-Fougères",
+        "url": "https://relecture.patrimoine.bzh/dossier/pdf/8ab7c7fb-eaf6-4456-8619-73ca7bf75d6b/le-bourg-de-pleine-fougeres.pdf"
+      },
+      {
+        "title": "Saint-Malo Tourisme – Pépites de patrimoine",
+        "url": "https://www.saint-malo-tourisme.co.uk/our-8-preserved-treasures/lecrin-sauvage-regional-nature-reserve/heritage-nuggets-from-the-wilderness/"
+      }
+    ]
+  },
+  "chateaugiron--ille-et-vilaine": {
+    "why": "Une petite cité aux portes de Rennes, bâtie autour d'une forteresse médiévale sur un éperon au-dessus de la Yaigne. Elle s'est enrichie du XVIe au XIXe siècle avec les « noyales », des toiles de chanvre pour les voiles des navires, et en garde de belles maisons à pans de bois.",
+    "see": [
+      "Le château : donjon de 38 m, tour de l'Horloge dont la cloche Henriette sonne depuis 1666, logis devenu hôtel de ville en 1978.",
+      "La chapelle castrale, devenue le centre d'art contemporain Les 3 CHA, avec des peintures murales du XIIe au XVIIIe siècle.",
+      "La rue de la Madeleine, la plus ancienne, et ses maisons en encorbellement des XVe-XVIe siècles, aux marques de marchands sculptées.",
+      "Les halles de 1858, où se vendaient les noyales, aujourd'hui médiathèque, et le tour de l'étang au pied du château."
+    ],
+    "tip": "Le château ne se visite qu'en visite guidée, pendant les vacances scolaires : réservez à l'office de tourisme, 2 rue Nationale. Le circuit du patrimoine n° 1 part du parking du château.",
+    "sources": [
+      {
+        "title": "Petites Cités de Caractère – Châteaugiron (dépliant)",
+        "url": "https://www.petitescitesdecaractere.com/sites/default/files/chateaugiron_2017.pdf"
+      },
+      {
+        "title": "Tourisme Bretagne – Châteaugiron",
+        "url": "https://www.tourismebretagne.com/destinations/les-10-destinations/rennes-et-les-portes-de-bretagne/chateaugiron/"
+      },
+      {
+        "title": "Tourisme Bretagne – Château de Châteaugiron",
+        "url": "https://www.tourismebretagne.com/offres/chateau-de-chateaugiron-chateaugiron-fr-1969223/"
+      },
+      {
+        "title": "Routard – Châteaugiron",
+        "url": "https://www.routard.com/fr/guide/france/bretagne/ille-et-vilaine/chateaugiron"
+      }
+    ]
+  },
+  "dol-de-bretagne--ille-et-vilaine": {
+    "why": "Une ancienne cité épiscopale, capitale religieuse sous Nominoë au IXe siècle, au bord du marais de Dol. La cathédrale gothique et une grande rue commerçante à porches en font une étape vivante, et le Mont-Dol tout proche ouvre la vue sur la baie. Label Village étape, sur la RN176 : commerces et services à portée.",
+    "see": [
+      "La cathédrale Saint-Samson (XIIIe siècle), en granit, à face nord fortifiée : 77 stalles du XIVe et grande verrière de la fin du XIIIe, la plus ancienne de Bretagne.",
+      "La maison des Petits Palets et ses trois arcades, donnée pour la plus ancienne maison romane de Bretagne, et la Grande Rue des Stuarts à porches et piliers.",
+      "La promenade des Remparts (XIIIe-XVe siècles), avec vue sur le marais et le Mont-Dol.",
+      "Le menhir du Champ-Dolent, haut de plus de 9 m, à 2 km au sud."
+    ],
+    "tip": "Montez au Mont-Dol (65 m, à 3 km) : vue de Cancale à Granville et moulin du XIXe siècle au mécanisme encore en état de marche. Le marché se tient le samedi matin dans la Grande Rue des Stuarts.",
+    "sources": [
+      {
+        "title": "Petites Cités de Caractère – Dol-de-Bretagne (dépliant)",
+        "url": "https://www.petitescitesdecaractere.com/sites/default/files/dol-de-bretagne.pdf"
+      },
+      {
+        "title": "Tourisme Bretagne – Dol-de-Bretagne et le Mont-Dol",
+        "url": "https://www.tourismebretagne.com/destinations/les-10-destinations/cap-frehel-saint-malo-baie-du-mont-saint-michel/dol-de-bretagne-et-le-mont-dol/"
+      },
+      {
+        "title": "Saint-Malo Tourisme – Les incontournables de Dol",
+        "url": "https://www.saint-malo-tourisme.co.uk/our-8-preserved-treasures/dol-de-bretagne-la-cite-rayonnante/the-must-sees-in-the-radiant-city/"
+      },
+      {
+        "title": "JDS – Marché de Dol-de-Bretagne",
+        "url": "https://www.jds.fr/saint-malo/foires-et-salons/marches/marche-de-dol-de-bretagne-1597730_A"
+      }
+    ]
+  },
+  "combourg--ille-et-vilaine": {
+    "why": "Une petite cité autrefois aux limites de la Bretagne et de la Normandie, dominée par la forteresse de granit où Chateaubriand a passé une partie de sa jeunesse. Un même sentier relie l'église, les rives du lac, le château et son parc, et les maisons anciennes se groupent autour de la place.",
+    "see": [
+      "Le château et ses quatre tours (XIIIe-XVe siècles), dont la tour du Chat où logeait le jeune Chateaubriand ; le chemin de ronde donne sur le parc et le lac.",
+      "Le lac Tranquille, nommé par Chateaubriand qui y naviguait en barque, avec deux parcours d'interprétation sur la rive.",
+      "La maison de la Lanterne (1597), le Relais des Princes à pans de bois (XVIe siècle) et la Maison du Pendu, hôtel gothique à tourelle octogonale.",
+      "L'église Notre-Dame, néogothique, consacrée en 1887, parfois surnommée « la cathédrale »."
+    ],
+    "tip": "Le marché a lieu le lundi matin, place Albert-Parent. À proximité, le Jardin de Granit et la Maison des Fées à Mesnil-Roc'h, et l'église des Iffs.",
+    "sources": [
+      {
+        "title": "Petites Cités de Caractère – Combourg (dépliant)",
+        "url": "https://www.petitescitesdecaractere.com/sites/default/files/combourg.pdf"
+      },
+      {
+        "title": "Tourisme Bretagne – Combourg",
+        "url": "https://www.tourismebretagne.com/destinations/les-10-destinations/cap-frehel-saint-malo-baie-du-mont-saint-michel/combourg/"
+      },
+      {
+        "title": "Saint-Malo Tourisme – Combourg, la forteresse romantique",
+        "url": "https://saint-malo-tourisme.co.uk/our-8-preserved-treasures/combourg-the-romantic-fortress"
+      },
+      {
+        "title": "Tourisme Bretagne – Marché de Combourg",
+        "url": "https://www.tourismebretagne.com/preparer-mon-sejour/agenda/marche-de-combourg-combourg-fr-2275636/"
+      }
+    ]
+  },
+  "hede-bazouges--ille-et-vilaine": {
+    "why": "Un bourg sur un plateau de granit, avec les ruines de son château et, au pied de la butte, l'escalier d'eau du canal d'Ille-et-Rance : onze écluses en un peu plus de 2 km. Une bonne étape pour se dégourdir les jambes sur le chemin de halage, entre maisons éclusières et étang.",
+    "see": [
+      "Les onze écluses (27 m de dénivelé), toujours manœuvrées à la main, et la Maison du canal installée dans une maison éclusière.",
+      "Les ruines du château, au donjon carré des XIIe-XIIIe siècles, démoli sur ordre d'Henri IV en 1598.",
+      "L'église Notre-Dame, de la fin du XIe ou du début du XIIe siècle : portail roman à double archivolte et fonts baptismaux du XVIe placés dehors.",
+      "Le chemin des Roquets, environ 2 km taillés dans l'éperon, avec vue sur des jardins suspendus et une ancienne carrière."
+    ],
+    "tip": "Marché le mardi matin. Le circuit des chalets et de l'étang (11 km) part de l'écluse de la Magdeleine, et une voie verte longe le canal. Les Iffs et Combourg sont tout près.",
+    "sources": [
+      {
+        "title": "Tourisme Bretagne – Hédé-Bazouges",
+        "url": "https://www.tourismebretagne.com/selon-mes-envies/culture-et-patrimoine-de-bretagne/les-communes-du-patrimoine-rural-de-bretagne/hede-bazouges/"
+      },
+      {
+        "title": "Tourisme Bretagne – Les onze écluses d'Hédé-Bazouges",
+        "url": "https://www.tourismebretagne.com/destinations/les-10-destinations/cap-frehel-saint-malo-baie-du-mont-saint-michel/les-onze-ecluses-dhede-bazouges-et-le-canal-dille-et-rance/"
+      },
+      {
+        "title": "Wikipédia – Château de Hédé",
+        "url": "https://fr.wikipedia.org/wiki/Ch%C3%A2teau_de_H%C3%A9d%C3%A9"
+      },
+      {
+        "title": "Wikipédia – Église Notre-Dame de Hédé-Bazouges",
+        "url": "https://fr.wikipedia.org/wiki/%C3%89glise_Notre-Dame_de_H%C3%A9d%C3%A9-Bazouges"
+      }
+    ]
+  },
+  "les-iffs--ille-et-vilaine": {
+    "why": "Un minuscule village de la Bretagne romantique, entre Rennes et Saint-Malo, qui tire son nom des ifs centenaires de son enclos. Il cache une église gothique dotée d'un ensemble majeur de vitraux du XVIe siècle et, tout près, le château de Montmuran, où Du Guesclin fut armé chevalier en 1354.",
+    "see": [
+      "L'église Saint-Ouen, gothique du XVe siècle, classée en 1906 : voûtes à liernes, gargouilles et corbeaux à têtes de singe.",
+      "Ses verrières de la première moitié du XVIe siècle, dont la Passion et le Jugement dernier dans la maîtresse-vitre et l'histoire de Suzanne.",
+      "Le château de Montmuran : deux tours du XIIe siècle, châtelet du XIVe à mâchicoulis avec herse et ponts-levis, logis du XVIIe.",
+      "La fontaine Saint-Fiacre, sur la route de Saint-Brieuc-des-Iffs, dont l'eau était réputée faire pleuvoir."
+    ],
+    "tip": "L'église est ouverte tous les jours de 10 h à 19 h. Montmuran se visite surtout les après-midi d'été : vérifiez les horaires avant de venir. Le circuit de Montmuran (6,9 km) relie le bourg, l'église et le château.",
+    "sources": [
+      {
+        "title": "Tourisme Bretagne – Les Iffs",
+        "url": "https://www.tourismebretagne.com/selon-mes-envies/culture-et-patrimoine-de-bretagne/les-communes-du-patrimoine-rural-de-bretagne/les-iffs/"
+      },
+      {
+        "title": "Wikipédia – Église Saint-Ouen des Iffs",
+        "url": "https://fr.wikipedia.org/wiki/%C3%89glise_Saint-Ouen_des_Iffs"
+      },
+      {
+        "title": "Wikipédia – Château de Montmuran",
+        "url": "https://fr.wikipedia.org/wiki/Ch%C3%A2teau_de_Montmuran"
+      },
+      {
+        "title": "Inventaire du patrimoine de Bretagne – Présentation des Iffs",
+        "url": "https://relecture.patrimoine.bzh/dossier/pdf/e4f5d37a-9a59-42c7-9ce0-09677655f237/presentation-de-la-commune-des-iffs.pdf"
+      }
+    ]
+  },
+  "saint-suliac--ille-et-vilaine": {
+    "why": "Un ancien village de sauniers et de marins accroché au-dessus de l'estuaire de la Rance, avec des ruettes de granit qui descendent vers le port. Plus Beau Village de France depuis 1999, il se découvre à pied, du bourg jusqu'aux pointes qui s'avancent dans la Rance.",
+    "see": [
+      "L'église du XIIIe siècle, son clocher massif, son porche orné et son vitrail du pèlerinage des Terre-Neuvas.",
+      "Les ruettes et leurs maisons de granit, dont les plus anciennes datent du XVIIe siècle ; la Grande Ruchée doit son nom au bruit des métiers à tisser.",
+      "L'oratoire de Grainfollet, élevé par des marins revenus sains et saufs en 1894 : belvédère sur la Rance au coucher du soleil, procession le 15 août.",
+      "Le mont Garrot (73 m) et sa vue jusqu'au Mont-Saint-Michel par temps clair, puis le moulin à marée de Beauchet."
+    ],
+    "tip": "La balade de la presqu'île (10 km, départ du port) est submergée à pleine mer par grande marée : regardez l'horaire des marées avant de partir. Fête « Saint-Suliac autrefois » début août. Village préféré des Français : en lice en 2012.",
+    "sources": [
+      {
+        "title": "Les Plus Beaux Villages de France – Saint-Suliac",
+        "url": "https://www.les-plus-beaux-villages-de-france.org/en/our-villages/saint-suliac/"
+      },
+      {
+        "title": "Tourisme Bretagne – Saint-Suliac et la vallée de la Rance",
+        "url": "https://www.tourismebretagne.com/destinations/les-10-destinations/cap-frehel-saint-malo-baie-du-mont-saint-michel/saint-suliac-et-la-vallee-de-la-rance/"
+      },
+      {
+        "title": "Tourisme Bretagne – La presqu'île de Saint-Suliac",
+        "url": "https://www.tourismebretagne.com/preparer-mon-sejour/bouger-visiter/balades-et-randos/la-presquile-de-saint-suliac-saint-suliac-fr-2149681/"
+      },
+      {
+        "title": "Saint-Malo Tourisme – Les ruettes de Saint-Suliac",
+        "url": "https://saint-malo-tourisme.co.uk/our-8-preserved-treasures/saint-suliac-les-joyaux-de-la-rance/stroll-through-the-maze-of-ruettes-of-saint-suliac"
+      },
+      {
+        "title": "Wikipédia – Église de Saint-Suliac",
+        "url": "https://fr.wikipedia.org/wiki/%C3%89glise_de_Saint-Suliac"
+      }
+    ]
+  },
+  "becherel--ille-et-vilaine": {
+    "why": "Une petite cité de granit perchée à plus de 175 m au-dessus de la vallée de la Rance, ancienne place forte puis ville du lin et du chanvre. Depuis la première fête du livre en 1989, elle est devenue une cité du livre : librairies et bouquinistes occupent les vieilles maisons.",
+    "see": [
+      "Les maisons de granit des XVIe-XVIIIe siècles, de la rue de la Filanderie à la place des Halles, dont la Maison du Gouverneur, seule bâtisse de la ville en tuffeau.",
+      "Le jardin du Thabor, dédale d'escaliers et de murets sur l'emplacement de l'ancien château, avec vue sur la campagne.",
+      "Les vestiges du donjon du XIIe siècle et des remparts, et le lavoir couvert.",
+      "Le château de Caradeuc (XVIIIe siècle), dont le parc est surnommé le « Versailles breton »."
+    ],
+    "tip": "Le marché du livre a lieu le premier dimanche de chaque mois, et la Fête du livre à Pâques. Depuis Rennes, la route qui monte est sinueuse. Les Iffs et le château de Montmuran sont tout proches.",
+    "sources": [
+      {
+        "title": "Wikipédia – Bécherel",
+        "url": "https://fr.wikipedia.org/wiki/Becherel"
+      },
+      {
+        "title": "Tourisme Bretagne – Bécherel",
+        "url": "https://www.tourismebretagne.com/destinations/les-10-destinations/rennes-et-les-portes-de-bretagne/becherel/"
+      },
+      {
+        "title": "Tourisme Bretagne – À la découverte du patrimoine de Bécherel",
+        "url": "https://www.tourismebretagne.com/preparer-mon-sejour/bouger-visiter/balades-et-randos/a-la-decouverte-du-patrimoine-becherel-becherel-fr-2184842/"
+      }
+    ]
+  },
+  "dinard--ille-et-vilaine": {
+    "why": "Un village de pêcheurs devenu, à partir des années 1850, une station balnéaire de la Belle Époque prisée des Anglais, face à Saint-Malo. On y vient pour ses grandes villas, ses plages et la promenade du Clair de Lune, à suivre à pied au bord de l'eau.",
+    "see": [
+      "La promenade du Clair de Lune, environ 1 km piéton de la pointe du Moulinet à la plage du Prieuré, avec une palmeraie des années 1930 et la vue sur Saint-Malo intra-muros.",
+      "Les villas, près de 400 protégées ; la villa Les Roches Brunes, classée monument historique, ouvre lors d'événements culturels.",
+      "La plage de l'Écluse et ses tentes rayées bleu et blanc, et Saint-Énogat, berceau de Dinard.",
+      "La pointe de la Malouine, lotissement de villas lancé dès 1880."
+    ],
+    "tip": "En été, la ville est très fréquentée : venez hors saison, ou filez à pied vers Saint-Lunaire et Saint-Briac par le chemin des Douaniers. Le bateau-bus pour Saint-Malo évite de reprendre la voiture. Marché le mardi, le jeudi et le samedi matin aux Halles.",
+    "sources": [
+      {
+        "title": "Dinard Émeraude Tourisme – Découvrir Dinard",
+        "url": "https://www.dinardemeraudetourisme.com/en/explore/8-emerald-paradises/discover-dinard/"
+      },
+      {
+        "title": "Dinard Émeraude Tourisme – Promenade du Clair de Lune",
+        "url": "https://www.dinardemeraudetourisme.com/en/unmissables/dinard-clair-de-lune-promenade/"
+      },
+      {
+        "title": "Dinard Émeraude Tourisme – Marchés de Dinard",
+        "url": "https://www.dinardemeraudetourisme.com/en/to-see-and-do/markets/dinard-markets/"
+      },
+      {
+        "title": "Tourisme Bretagne – Dinard, Saint-Briac et Saint-Lunaire",
+        "url": "https://www.tourismebretagne.com/destinations/les-10-destinations/cap-frehel-saint-malo-baie-du-mont-saint-michel/dinard-saint-briac-et-saint-lunaire/"
+      }
+    ]
+  },
+  "montfort-sur-meu--ille-et-vilaine": {
+    "why": "Une petite ville de pierre pourpre au confluent du Meu et du Garun, en lisière de la forêt de Brocéliande, à 30 km à l'ouest de Rennes. Ancienne place forte des seigneurs de Montfort, elle garde une tour de défense du XIVe siècle, des restes de remparts et la maison natale de saint Louis-Marie Grignion de Montfort.",
+    "see": [
+      "La tour du Papegaut (fin du XIVe siècle), aux mâchicoulis intacts, et les restes de remparts inscrits en 1926.",
+      "L'abbaye Saint-Jacques, fondée en 1152, bâtie en poudingue, la « pierre de Montfort » qui vaut au pays son surnom de pays pourpre.",
+      "Les maisons des XVIe-XVIIe siècles de la rue de la Saulnerie et de la place de la Cohue ; au n° 15 de la rue, la maison natale de Grignion de Montfort se visite sur demande.",
+      "Le confluent et son déversoir du XIXe siècle, avec une vue sur la ville."
+    ],
+    "tip": "Marché le vendredi matin, place des Douves. La tour du Papegaut est en restauration en 2026 : demandez à l'office de tourisme si la montée est possible. Le lac de Trémelin et Paimpont se combinent facilement.",
+    "sources": [
+      {
+        "title": "Wikipédia – Montfort-sur-Meu",
+        "url": "https://fr.wikipedia.org/wiki/Montfort_(Ille-et-Vilaine)"
+      },
+      {
+        "title": "Wikipédia – Remparts de Montfort-sur-Meu",
+        "url": "https://fr.wikipedia.org/wiki/Remparts_de_Montfort-sur-Meu"
+      },
+      {
+        "title": "Tourisme Bretagne – Montfort-sur-Meu",
+        "url": "https://www.tourismebretagne.com/destinations/les-10-destinations/destination-broceliande/montfort-sur-meu/"
+      },
+      {
+        "title": "Petites Cités de Caractère – Montfort-sur-Meu (dépliant)",
+        "url": "https://www.petitescitesdecaractere.com/sites/default/files/montfort-sur-meu.pdf"
+      }
+    ]
+  },
+  "dinan--cotes-d-armor": {
+    "why": "Une cité médiévale ceinte d'environ 3 km de remparts, perchée au-dessus du port de la Rance. Une demi-journée permet d'en faire le tour : château, tour de l'Horloge, basilique, maisons à pans de bois, puis la descente par la rue du Jerzual jusqu'au port.",
+    "see": [
+      "Les remparts du XIIIe siècle et le château du XIVe, dont la tour Ducale offre la vue sur la Rance.",
+      "La tour de l'Horloge (XVe siècle, 43 m) : 158 marches jusqu'à une vue à 360°.",
+      "La basilique Saint-Sauveur, commencée au XIIe siècle, asymétrique et inachevée, qui garde le cœur de Du Guesclin ; le jardin anglais voisin domine le viaduc et le port.",
+      "La rue du Jerzual, très raide, bordée de maisons à pans de bois et d'ateliers d'artisans, qui descend au port par la porte du Jerzual (XIVe siècle)."
+    ],
+    "tip": "D'avril à septembre, le centre est piéton de 11 h à 23 h : laissez la voiture dans un parking extra-muros gratuit (10 à 15 min à pied) ou prenez les navettes gratuites DINAMO. Depuis le port, le chemin de halage mène à Léhon et son abbaye en 2 km.",
+    "sources": [
+      {
+        "title": "Tourisme Bretagne – Dinan",
+        "url": "https://www.tourismebretagne.com/decouvrir/sites-emblematiques/dinan"
+      },
+      {
+        "title": "Dinan-Cap Fréhel Tourisme – Ville d'art et d'histoire",
+        "url": "https://www.dinan-capfrehel.com/en/?p=4100"
+      },
+      {
+        "title": "Dinan-Cap Fréhel Tourisme – Questions pratiques",
+        "url": "https://www.dinan-capfrehel.com/en/?p=3803"
+      },
+      {
+        "title": "Routard – Dinan",
+        "url": "https://www.routard.com/fr/mag/idee-week-end/a/bretagne-dinan-l-escale-de-charme-des-cotes-d-armor"
+      }
+    ]
+  },
+  "trefumel--cotes-d-armor": {
+    "why": "Un petit village de la vallée de la Rance, au cœur du pays des Faluns : ses maisons et son église sont bâties en partie avec un calcaire coquillier né d'une mer disparue il y a environ 15 millions d'années. Le lin et l'exploitation des faluns l'ont enrichi au XVIIe siècle.",
+    "see": [
+      "L'église Sainte-Agnès, romane (vers 1100), inscrite en 1964 : intérieur parementé de falun, clocher du XVe porté par quatre poteaux de bois, coquille fossile sur la façade ouest.",
+      "Dans l'église, des fonts baptismaux de 1679 et des pierres tombales armoriées du XVe siècle.",
+      "La Maison des Faluns, point d'information, et la carrière à ciel ouvert de La Perchais avec son observatoire géologique.",
+      "Le château de la Rivière-Bintinaye (vers 1760), en pierre de falun, privé et non visitable."
+    ],
+    "tip": "La balade « Tréfumel, joyau du pays des Faluns » part de l'église. À combiner avec Saint-Juvat et Guenroc, autres villages des Faluns, ou avec Bécherel et Dinan.",
+    "sources": [
+      {
+        "title": "Tourisme Bretagne – Tréfumel",
+        "url": "https://www.tourismebretagne.com/selon-mes-envies/culture-et-patrimoine-de-bretagne/les-communes-du-patrimoine-rural-de-bretagne/trefumel/"
+      },
+      {
+        "title": "Wikipédia – Église Sainte-Agnès de Tréfumel",
+        "url": "https://fr.wikipedia.org/wiki/%C3%89glise_Sainte-Agn%C3%A8s_de_Tr%C3%A9fumel"
+      },
+      {
+        "title": "Région Bretagne – Église Sainte-Agnès de Tréfumel",
+        "url": "https://bretagne.bzh/app/uploads/Plaquette_Eglise_sainte_Agnes_Trefumel-web.pdf"
+      },
+      {
+        "title": "Côtes d'Armor Tourisme – Balade du patrimoine à Tréfumel",
+        "url": "https://cdt22.media.tourinsoft.eu/upload/Balade-du-patrimoine---Trefumel.pdf"
+      }
+    ]
+  },
+  "saint-juvat--cotes-d-armor": {
+    "why": "Un village fleuri du pays des Faluns, dont les maisons mêlent calcaire coquillier et terre crue. Ses façades portent encore les outils et symboles des métiers du lin et du chanvre, qui l'ont fait prospérer aux XVIIe et XVIIIe siècles. Quatre fleurs depuis 1988.",
+    "see": [
+      "L'église, construite pour l'essentiel au XIVe siècle, avec un chœur roman, un portail ouest du XIIe remployé et des arcades du XVIe dans la nef.",
+      "La croix de cimetière en granit, inscrite monument historique : le Christ entre les deux larrons d'un côté, la Vierge et deux saintes femmes de l'autre.",
+      "Les maisons en falun et en bauge, où l'on repère des fossiles dans la maçonnerie et des symboles de métiers sur les façades.",
+      "La mairie-école de 1895, construite sous la IIIe République."
+    ],
+    "tip": "Le premier week-end de juillet, la Journée du bâti en terre propose démonstrations et ateliers. Plusieurs boucles, de 2 à 11 km, partent du bourg ; la Maison des Faluns de Tréfumel est voisine.",
+    "sources": [
+      {
+        "title": "Tourisme Bretagne – Saint-Juvat",
+        "url": "https://www.tourismebretagne.com/selon-mes-envies/culture-et-patrimoine-de-bretagne/les-communes-du-patrimoine-rural-de-bretagne/saint-juvat/"
+      },
+      {
+        "title": "Côtes d'Armor Tourisme – Balade du patrimoine à Saint-Juvat",
+        "url": "https://cdt22.media.tourinsoft.eu/upload/Balade-du-patrimoine---Saint-Juvat.pdf"
+      },
+      {
+        "title": "POP (Mérimée) – Église de Saint-Juvat",
+        "url": "https://pop.culture.gouv.fr/notice/merimee/IA00004878"
+      },
+      {
+        "title": "Wikipédia – Croix de cimetière de Saint-Juvat",
+        "url": "https://fr.wikipedia.org/wiki/Croix_de_cimeti%C3%A8re_de_Saint-Juvat"
+      }
+    ]
+  },
+  "loheac--ille-et-vilaine": {
+    "why": "Un bourg aux ruelles, manoirs et façades décorées, au sud-ouest de Rennes, devenu le village de l'automobile : musée, circuit et rallycross depuis 1976. Une halte évidente en voiture ancienne, avec un vrai patrimoine de bourg en prime.",
+    "see": [
+      "Le Manoir de l'automobile, à la sortie du bourg vers Lieuron : plus de 400 véhicules exposés, ouvert toute l'année.",
+      "L'église Saint-André, néo-romane, élevée en 1890 par Arthur Regnault, aux voûtes pyramidales inspirées de Saint-Ours de Loches.",
+      "Rue de la Poste, un manoir à porte Renaissance dont le fronton est daté 1559, et le puits de Rublard, qui selon la légende ne tarit jamais.",
+      "Le château de la Barre, hôtel particulier des XVIIe-XIXe siècles."
+    ],
+    "tip": "Le rallycross a lieu fin août ou début septembre et attire des dizaines de milliers de spectateurs : évitez ces jours-là si vous cherchez le calme. Le circuit du patrimoine (1 km) part de la place de la mairie ; brocante automobile le premier week-end d'octobre.",
+    "sources": [
+      {
+        "title": "Tourisme Bretagne – Lohéac",
+        "url": "https://www.tourismebretagne.com/selon-mes-envies/culture-et-patrimoine-de-bretagne/les-communes-du-patrimoine-rural-de-bretagne/loheac/"
+      },
+      {
+        "title": "Wikipédia – Lohéac",
+        "url": "https://fr.wikipedia.org/wiki/Loheac"
+      },
+      {
+        "title": "Wikipédia – Épreuve de rallycross de Lohéac",
+        "url": "https://fr.wikipedia.org/wiki/%C3%89preuve_de_rallycross_de_Loh%C3%A9ac"
+      },
+      {
+        "title": "Inventaire du patrimoine de Bretagne – Église Saint-André de Lohéac",
+        "url": "https://relecture.patrimoine.bzh/dossier/pdf/c327c195-b8ca-4462-a8c3-5b4683db027f/eglise-paroissiale-saint-andre-rue-de-la-poste-loheac.pdf"
+      },
+      {
+        "title": "Connexion France – Lohéac",
+        "url": "https://www.connexionfrance.com/magazine/this-charming-breton-village-is-known-for-its-thrilling-rallycross-events/754282"
+      }
+    ]
+  },
+  "guenroc--cotes-d-armor": {
+    "why": "Un tout petit village de la vallée de la Rance, dont le nom breton signifie « roche blanche », d'après la crête de quartz qui le domine. Maisons en pierre des Faluns, rivière et retenue de Rophemel : un arrêt pour marcher au bord de l'eau plutôt que pour visiter des monuments.",
+    "see": [
+      "Le rocher de quartz blanc au-dessus du bourg, surmonté d'une croix de mission de 1861.",
+      "L'église Saint-Gervais-et-Saint-Protais et son « Diable de Guenroc », statue qui, selon la légende, aurait tué ceux qui l'avaient renversée à la Révolution.",
+      "La retenue et le barrage de Rophemel, construits au début des années 1930, qui ont englouti neuf moulins de la Rance.",
+      "La fontaine de Jarnouen, la croix des Défas et la statue du Christ Roi."
+    ],
+    "tip": "La balade « La vallée de la Rance » (10 km, 3 h 30) part de la place de l'église et passe au bord de l'eau et sur les rochers. Tréfumel et Saint-Juvat, autres villages des Faluns, sont à quelques kilomètres.",
+    "sources": [
+      {
+        "title": "Tourisme Bretagne – Guenroc",
+        "url": "https://www.tourismebretagne.com/selon-mes-envies/culture-et-patrimoine-de-bretagne/les-communes-du-patrimoine-rural-de-bretagne/guenroc/"
+      },
+      {
+        "title": "Cirkwi – Barrage de Rophemel",
+        "url": "https://www.cirkwi.com/fr/point-interet/216258-barrage-de-rophemel"
+      },
+      {
+        "title": "Visorando – La Rance et l'étang de Rophemel",
+        "url": "https://www.visorando.com/en/walk-la-rance-et-l-etang-de-rophemel/"
+      },
+      {
+        "title": "France-Voyage – Guenroc",
+        "url": "https://www.france-voyage.com/cities-towns/guenroc-5106.htm"
+      }
+    ]
+  },
+  "saint-meloir-des-bois--cotes-d-armor": {
+    "why": "Un village d'environ 250 habitants, fleuri de quatre fleurs, qui a gardé son enclos paroissial avec le cimetière autour de l'église. Sur la place, des colonnes antiques rappellent la voie romaine qui reliait Corseul à Vannes. Un arrêt court, plein de petites histoires.",
+    "see": [
+      "L'église Saint-Méloir (1828-1838), sa Vierge à l'oiseau médiévale venue de l'ancienne chapelle et son orgue venu d'un hôpital de Leicester, en Angleterre.",
+      "Les quatre colonnes antiques de la place, dont une borne milliaire dédiée à l'empereur Victorinus.",
+      "L'enclos et son if imposant, et les fonts baptismaux à baldaquin en granite (XIXe siècle), inscrits monument historique.",
+      "Le mémorial du lieutenant Jan Gert Von Tangen, pilote norvégien de la RAF tombé en 1943 dans le bois de Couavra."
+    ],
+    "tip": "Le petit circuit « Un patrimoine nature » (1,4 km, 30 min) part de la place de l'église ; « Le chemin du mémorial » fait 11 km. Le jardin botanique du Gouty se visite sur réservation.",
+    "sources": [
+      {
+        "title": "Tourisme Bretagne – Saint-Méloir-des-Bois",
+        "url": "https://www.tourismebretagne.com/selon-mes-envies/culture-et-patrimoine-de-bretagne/les-communes-du-patrimoine-rural-de-bretagne/saint-meloir-des-bois/"
+      },
+      {
+        "title": "Côtes d'Armor Tourisme – Balade du patrimoine à Saint-Méloir-des-Bois",
+        "url": "https://cdt22.media.tourinsoft.eu/upload/Balade-du-patrimoine---Saint-Meloir-des-Bois.pdf"
+      },
+      {
+        "title": "POP (Mérimée) – Église Saint-Méloir",
+        "url": "https://pop.culture.gouv.fr/notice/merimee/IA22133449"
+      },
+      {
+        "title": "Wikipédia – Fonts baptismaux de Saint-Méloir-des-Bois",
+        "url": "https://fr.wikipedia.org/wiki/Fonts_baptismaux_de_Saint-M%C3%A9loir-des-Bois"
+      },
+      {
+        "title": "Cirkwi – Place de l'église de Saint-Méloir-des-Bois",
+        "url": "https://www.cirkwi.com/fr/point-interet/185469-place-de-l-eglise-des-vestiges-romains-a-l-enclos-paroissial"
+      }
+    ]
+  },
+  "paimpont--ille-et-vilaine": {
+    "why": "La porte de la forêt de Brocéliande, à environ 40 km à l'ouest de Rennes : un bourg de grès et de schiste pourpre serré autour d'une abbaye, au bord d'un grand étang. C'est le point de départ naturel vers les lieux de la légende arthurienne.",
+    "see": [
+      "L'abbaye Notre-Dame : abbatiale gothique commencée en 1199, classée en 1966, nef « en coque de bateau renversée » et trésor avec le bras reliquaire de saint Judicaël (XVe).",
+      "L'étang de Paimpont, 86 ha, le plus grand de la forêt, au pied de l'abbaye.",
+      "Les forges de Paimpont, dont les hauts fourneaux se sont arrêtés à la fin du XIXe siècle ; le site se parcourt librement.",
+      "Les lieux de la légende à combiner : Val sans Retour, fontaine de Barenton, tombeau de Merlin, château de Comper et son Centre de l'Imaginaire arthurien."
+    ],
+    "tip": "Accès par la RN24, sortie Plélan-le-Grand/Paimpont. La forêt est en grande partie privée : restez sur les sentiers balisés et renseignez-vous sur les périodes de chasse. La boucle du Cannée (10 km) part de l'abbaye.",
+    "sources": [
+      {
+        "title": "Tourisme Bretagne – Paimpont",
+        "url": "https://www.tourismebretagne.com/selon-mes-envies/culture-et-patrimoine-de-bretagne/les-communes-du-patrimoine-rural-de-bretagne/paimpont/"
+      },
+      {
+        "title": "Wikipédia – Abbaye Notre-Dame de Paimpont",
+        "url": "https://fr.wikipedia.org/wiki/Abbaye_Notre-Dame_de_Paimpont"
+      },
+      {
+        "title": "Wikipédia – Forêt de Paimpont",
+        "url": "https://fr.wikipedia.org/wiki/For%C3%AAt_de_Paimpont"
+      },
+      {
+        "title": "Wikivoyage – Brocéliande",
+        "url": "https://fr.wikivoyage.org/wiki/Broc%C3%A9liande"
+      },
+      {
+        "title": "Routard – Paimpont",
+        "url": "https://www.routard.com/fr/guide/france/bretagne/ille-et-vilaine/paimpont"
+      }
+    ]
   }
 }
