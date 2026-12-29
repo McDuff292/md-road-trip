@@ -136,14 +136,14 @@ export function showMe(pos, radiusKm, { fit = true, keepHighlight = false, onRes
     const edge = km => { const d = km / (111.32 * Math.cos(pos.lat * Math.PI / 180)); return [pos.lat, pos.lon + d]; };
     const h = L.marker(edge(radiusKm), {
       draggable: !!onResize, keyboard: false, zIndexOffset: 1000, autoPan: false,
-      icon: L.divIcon({ className: 'zone-h', html: `<span class="zh-dot">⇔</span><span class="zh-lbl">${label ? label(radiusKm) : ''}</span>`, iconSize: [30, 30], iconAnchor: [15, 15] })
+      icon: L.divIcon({ className: 'zone-h', html: `<span class="zh-dot">⇔</span><span class="zh-lbl">${label ? label(radiusKm, false) : ''}</span>`, iconSize: [30, 30], iconAnchor: [15, 15] })
     }).addTo(meLayer);
     if (onResize) {
       let km = radiusKm;
       h.on('drag', e => {
         km = Math.max(5, map.distance([pos.lat, pos.lon], e.target.getLatLng()) / 1000);
         c.setRadius(km * 1000);
-        const el = h.getElement()?.querySelector('.zh-lbl'); if (el && label) el.textContent = label(km);
+        const el = h.getElement()?.querySelector('.zh-lbl'); if (el && label) el.textContent = label(km, true);
       });
       h.on('dragend', () => onResize(km));
     }

@@ -4,14 +4,14 @@ import { LABELS, CATS, DEPS, labelLink, labelText, loadDescriptions, ownDesc, te
 import * as store from './store.js';
 import * as ors from './ors.js';
 import * as mapx from './map.js';
-import { planRoute, aroundMe, proposeLoops, exactTrip, estSpeed } from './planner.js';
+import { planRoute, aroundMe, proposeLoops, exactTrip, estSpeed, crowSpeed, ROAD_FACTOR } from './planner.js';
 import { describe } from './wiki.js';
 import { makeDrawer, isPhone } from './drawer.js';
 
 let drawer = null, sheet = null;   // volets du téléphone : liste et fiche
 import { googleLinks, googleTo, googlePlace, wazeLink, printRoadbook, trimIntro } from './export.js';
 
-export const VERSION = '2026-12-28 · 15';
+export const VERSION = '2026-12-29 · 16';
 
 const state = {
   view: 'route',
@@ -431,15 +431,24 @@ function renderRoute(fit = false) {
 
 /* ---------- mode autour de moi ---------- */
 
-/** Rayon de la zone dessinée : distance choisie, ou ce qu'on parcourt en ce temps (estimation). */
-const aroundRadius = a => a.limit === 'km' ? a.maxKm : a.maxH * 70;
+/* Rayon du cercle (km à vol d'oiseau). Pendant qu'on le règle : estimé avec la même vitesse que le calcul sans clé
+   (58 km/h sur la route, route = vol d'oiseau × 1,3, réglage « voiture lente » compris). Après le calcul : calé sur
+   le lieu gardé le plus éloigné, pour qu'il n'y ait pas de bande vide au bord. */
+const kmToH = k => Math.min(3, Math.max(0.25, Math.round(k / crowSpeed() * 4) / 4));
+const kmToRoadKm = k => Math.min(250, Math.max(10, Math.round(k * ROAD_FACTOR / 10) * 10));
+const estRadius = a => a.limit === 'km' ? a.maxKm / ROAD_FACTOR : a.maxH * crowSpeed();
+const aroundRadius = a => {
+  const r = a.res, cur = a.limit === 'h' ? a.maxH : a.maxKm;
+  return r?.zoneKm && r.limit === a.limit && r.value === cur ? r.zoneKm : estRadius(a);
+};
 /** Cercle d'Autour de moi : sa poignée montre la durée de route et se tire pour changer la zone. */
 function zoneOpts(a) {
   return {
-    label: k => a.limit === 'km' ? km(k) : `≈ ${hm(Math.max(0.25, Math.round(k / 70 * 4) / 4))} de route`,
+    // Au repos, la poignée affiche la valeur choisie ; pendant qu'on la tire, celle qui correspond au rayon.
+    label: (k, dragging) => a.limit === 'km' ? km(dragging ? kmToRoadKm(k) : a.maxKm) : `≈ ${hm(dragging ? kmToH(k) : a.maxH)} de route`,
     onResize: k => {
-      if (a.limit === 'km') a.maxKm = Math.min(250, Math.max(10, Math.round(k / 10) * 10));
-      else a.maxH = Math.min(3, Math.max(0.25, Math.round(k / 70 * 4) / 4));
+      if (a.limit === 'km') a.maxKm = kmToRoadKm(k);
+      else a.maxH = kmToH(k);
       a.res = null; a.hi = null; a.autoDone = true;
       viewAround(); runAround();
     }
@@ -559,7 +568,7 @@ function renderAround(fit) {
   };
   out.onkeydown = e => { const h = e.target.closest('[data-hi]'); if (h && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); tapPlace(placeById(h.dataset.hi)); } };
   mapx.showPlaces(items.map(x => x.place));
-  mapx.showMe(a.pos, a.res.limit === 'km' ? a.res.value : a.res.value * 70, { fit, ...zoneOpts(a) });
+  mapx.showMe(a.pos, aroundRadius(a), { fit, ...zoneOpts(a) });
   if (a.hi) { const id = a.hi; a.hi = null; pickAround(id); }
 }
 

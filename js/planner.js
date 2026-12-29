@@ -10,6 +10,9 @@ const DETOUR_ROAD = 1.3;   // un arrêt à x km de la route rallonge chaque éta
 
 /** Vitesse moyenne estimée sans autoroute (km/h), corrigée pour une voiture ancienne. */
 export const estSpeed = () => 58 / (store.settings().slowFactor || 1);
+/** Km de route par km à vol d'oiseau, et vitesse estimée à vol d'oiseau (km/h) : sert au cercle d'Autour de moi. */
+export const ROAD_FACTOR = ROAD;
+export const crowSpeed = () => estSpeed() / ROAD;
 
 const stopFromPlace = (p, extra = {}) => ({ placeId: p.id, name: p.name, dep: p.dep, lat: p.lat, lon: p.lon, labels: p.labels, ...extra });
 
@@ -196,7 +199,9 @@ export async function aroundMe(pos, maxHours, maxKm) {
   if (!res) res = near.map(x => ({ km: x.d * ROAD, hours: x.d * ROAD / estSpeed() }));
   const items = near.map((x, i) => ({ place: x.p, km: res[i].km, hours: res[i].hours, interest: interest(x.p) }))
     .filter(x => x.hours != null && x.hours <= maxHours && (!maxKm || x.km <= maxKm));
-  return { items, estimated };
+  // Rayon du cercle après calcul : jusqu'au lieu gardé le plus éloigné (petite marge pour que son rond reste dedans).
+  const far = items.reduce((m, x) => Math.max(m, hav(pos, x.place)), 0);
+  return { items, estimated, zoneKm: items.length ? far * 1.06 + 4 : null };
 }
 
 /* ---------- boucles ---------- */

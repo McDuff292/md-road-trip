@@ -329,7 +329,8 @@ dialog#place::backdrop { background: rgb(10 15 20 / .5); }
 .zone-h { cursor: grab; }
 .zh-dot { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 50%; background: var(--accent); color: #fbf6ea;
   font-size: 15px; box-shadow: 0 0 0 3px #fffaf0, 0 2px 8px rgb(0 0 0 / .35); }
-.zh-lbl { position: absolute; left: 50%; bottom: 36px; transform: translateX(-50%); white-space: nowrap; background: var(--card); color: var(--ink);
+.zh-lbl { position: absolute; right: 0; bottom: 36px;   /* calée à droite sur la poignée : ne sort pas de l'écran quand le cercle le remplit */
+   white-space: nowrap; background: var(--card); color: var(--ink);
   font-size: 12.5px; font-weight: 700; padding: 2px 8px; border-radius: 10px; box-shadow: 0 1px 6px rgb(0 0 0 / .25); }
 .zh-lbl:empty { display: none; }
 .vis-chk.wish { color: #8c1f2b; font-weight: 600; }
