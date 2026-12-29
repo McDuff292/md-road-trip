@@ -11,12 +11,12 @@ import { makeDrawer, isPhone } from './drawer.js';
 let drawer = null, sheet = null;   // volets du téléphone : liste et fiche
 import { googleLinks, googleTo, googlePlace, wazeLink, printRoadbook, trimIntro } from './export.js';
 
-export const VERSION = '2026-12-29 · 16';
+export const VERSION = '2026-12-29 · 17';
 
 const state = {
   view: 'route',
   route: { A: null, B: null, vias: [], mode: 'h', value: { n: 3, km: 150, h: 2 }, overrides: {}, trip: null },
-  around: { pos: null, limit: 'h', maxH: 1.5, maxKm: 120, sort: 'interest', res: null, hi: null, slow: {} },
+  around: { pos: null, limit: 'h', maxH: 1.5, maxKm: 120, sort: 'interest', res: null, hi: null, slow: {}, slowErr: {}, slowBusy: {} },
   loop: { home: null, weekend: false, days: 3, fridayH: 1.5, dailyMode: 'h', daily: { h: 4, km: 220 }, spacing: 90, proposals: [], sel: -1 },
   busy: false
 };
@@ -504,7 +504,7 @@ function runAround() {
     busy(true, 'Calcul des temps de trajet…');
     a.res = await aroundMe(a.pos, a.limit === 'h' ? a.maxH : Infinity, a.limit === 'km' ? a.maxKm : null);
     a.res.limit = a.limit; a.res.value = a.limit === 'h' ? a.maxH : a.maxKm;
-    a.hi = null; a.slow = {};
+    a.hi = null; a.slow = {}; a.slowErr = {}; a.slowBusy = {};
     if (isPhone()) { drawer.set('mini'); const f = $('#aform'); if (f) f.open = false; }
     renderAround(true);
   });
@@ -520,16 +520,40 @@ function pickAround(id, { scroll = false, fromMap = false } = {}) {
   if (scroll && row && !isPhone()) { const pn = $('#panel'), r0 = row.getBoundingClientRect(), p0 = pn.getBoundingClientRect();
     if (r0.top < p0.top || r0.bottom > p0.bottom) pn.scrollTo({ top: pn.scrollTop + r0.top - p0.top - 60, behavior: 'smooth' }); }
   const open = () => openPlace(p, { from: a.pos });
-  mapx.highlight(p, a.pos, { coords: a.slow[id]?.coords, onClick: open, label: !fromMap });
-  if (!a.slow[id] && store.settings().orsKey) {
-    ors.route([a.pos, p]).then(r => {
-      a.slow[id] = r;
-      const el = $(`#out [data-slow="${CSS.escape(id)}"]`);
-      if (el) el.innerHTML = `${avoidLabel()} : <b>${hm(r.hours)}</b> · ${km(r.km)}`;
-      if (a.hi === id) mapx.highlight(p, a.pos, { coords: r.coords, onClick: open, label: !fromMap });
-      const pv = document.querySelector(`[data-pvslow="${CSS.escape(id)}"]`); if (pv) pv.textContent = `${avoidLabel()} : ${hm(r.hours)} · ${km(r.km)}`;
-    }).catch(() => {});
+  // Vrai tracé dès qu'on l'a ; rien pendant le calcul ; pointillé seulement si la route n'a pas pu être calculée.
+  const draw = () => { if (a.hi === id) mapx.highlight(p, a.slowErr[id] ? a.pos : null, { coords: a.slow[id]?.coords, onClick: open, label: !fromMap }); };
+  if (!store.settings().orsKey) a.slowErr[id] = 'nokey';
+  else if (!a.slow[id] && !a.slowBusy[id]) {
+    delete a.slowErr[id];
+    const { slow, slowErr, slowBusy } = a;   // une nouvelle recherche remplace ces objets : une réponse tardive n'y touche pas
+    slowBusy[id] = true;
+    ors.route([a.pos, p]).then(r => { slow[id] = r; }, e => { slowErr[id] = e.message || 'Erreur inconnue.'; })
+      .then(() => {
+        delete slowBusy[id];
+        if (a.slow !== slow) return;
+        draw(); paintSlow(id);
+      });
   }
+  draw(); paintSlow(id);
+}
+
+/** Ligne de la fiche sur le trajet par les petites routes : temps, calcul en cours, ou raison de l'échec. */
+function slowHtml(id) {
+  const a = state.around, sl = a.slow[id], err = a.slowErr[id];
+  if (sl) return `<small>${avoidLabel()} : ${hm(sl.hours)} · ${km(sl.km)}</small>`;
+  if (err === 'nokey') return `<span class="slow-err">Trait et durée estimés : il manque la clé OpenRouteService sur cet appareil.</span><button type="button" class="btn" data-slowfix="key">Ajouter la clé pour voir la vraie route</button>`;
+  if (err) return `<span class="slow-err">Vraie route non calculée. ${esc(err)}</span><button type="button" class="btn" data-slowfix="retry">Réessayer</button>`;
+  return a.slowBusy[id] ? '<small>Tracé de la route en cours…</small>' : '';
+}
+function paintSlow(id) {
+  const el = document.querySelector(`[data-pvslow="${CSS.escape(id)}"]`);
+  if (el) el.innerHTML = slowHtml(id);
+}
+function onSlowFix(e) {
+  const b = e.target.closest('[data-slowfix]'); if (!b) return;
+  const id = b.closest('[data-pvslow]').dataset.pvslow;
+  if (b.dataset.slowfix === 'key') { go('settings'); $('#key')?.focus(); }
+  else pickAround(id, { fromMap: true });
 }
 
 const avoidLabel = () => {
@@ -734,6 +758,7 @@ function viewSettings() {
       <h2>Réglages</h2>
       <div class="fld"><label class="lbl" for="key">Clé OpenRouteService</label>
         <div class="pf"><input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="Collez votre clé ici"><button type="button" class="btn" id="test">Tester</button></div>
+        ${s.orsKey ? '<button type="button" class="btn ghost" id="copykey">Copier la clé (pour un autre appareil)</button>' : '<p class="hint warn">Pas de clé sur cet appareil. Chaque appareil garde la sienne : si elle marche déjà ailleurs, copiez-la depuis les réglages de cet autre appareil.</p>'}
         <p class="hint">Gratuite : créez un compte sur <a href="https://openrouteservice.org/dev/#/signup" target="_blank" rel="noopener">openrouteservice.org</a>, puis créez un token. Il reste dans ce navigateur et n'est jamais publié.</p></div>
       <div id="labs" class="fld"></div>
       <div id="avoid" class="fld"></div>
@@ -762,9 +787,15 @@ function viewSettings() {
       <p class="hint">Version ${VERSION}</p>
     </section>`;
   $('#key').value = s.orsKey;
-  $('#key').onchange = e => { store.setSettings({ orsKey: e.target.value.replace(/\s+/g, '') }); toast('Clé enregistrée.'); };
+  // Nouvelle clé : les résultats estimés d'Autour de moi sont à refaire avec les vraies routes.
+  const setKey = v => { const k = v.replace(/\s+/g, ''); if (k === store.settings().orsKey) return false; store.setSettings({ orsKey: k }); Object.assign(state.around, { res: null, hi: null, autoDone: false }); return true; };
+  $('#key').onchange = e => { if (setKey(e.target.value)) toast('Clé enregistrée.'); };
+  $('#copykey')?.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(store.settings().orsKey); toast('Clé copiée. Collez-la dans les réglages de l\'autre appareil.'); }
+    catch { toast('Copie refusée par le navigateur.'); }
+  });
   $('#test').onclick = () => guard(async () => {
-    store.setSettings({ orsKey: $('#key').value.replace(/\s+/g, '') });
+    setKey($('#key').value);
     busy(true, 'Test de la clé…');
     const r = await ors.route([{ lat: 48.8566, lon: 2.3522 }, { lat: 49.0896, lon: 1.6356 }]);
     toast(`Clé valide : Paris → La Roche-Guyon, ${km(r.km)} avec vos options d'évitement.`);
@@ -829,13 +860,12 @@ async function openPlace(p, opts = {}) {
   const own = ownDesc(id);
   const a = state.around, res = id && state.view === 'around' && a.res?.items?.find(x => x.place.id === id);
   const render = d => {
-    const sl = id && a.slow?.[id];
     const photos = d?.photos || [];
     root.innerHTML = `
       <div class="pb pb-head">
         <h2 id="place-title">${esc(p.me ? 'Ma position' : p.name)}</h2>
         <p class="meta">${esc(p.me ? '' : placeLabel(p))}</p>
-        ${res ? `<p class="pv-time">🚗 <b>${hm(res.hours)}</b> · ${km(res.km)} <small data-pvslow="${esc(id)}">${sl ? `${avoidLabel()} : ${hm(sl.hours)} · ${km(sl.km)}` : ''}</small></p>` : ''}
+        ${res ? `<p class="pv-time">🚗 <b>${a.res.estimated ? '≈ ' : ''}${hm(res.hours)}</b> · ${a.res.estimated ? '≈ ' : ''}${km(res.km)}</p><div class="pv-slow" data-pvslow="${esc(id)}">${slowHtml(id)}</div>` : ''}
         ${pl ? `<div class="tags">${pl.labels.includes('vpf') ? badge(pl) : ''}${pl.labels.filter(l => l !== 'vpf' && LABELS[l]).map(l => { const u = labelLink(pl, l); return u
           ? `<a class="tag" style="--c:${LABELS[l].color}" href="${esc(u)}" target="_blank" rel="noopener" title="${LABELS[l].page ? 'Page du village' : 'Site'} : ${esc(LABELS[l].name)}">${esc(labelText(pl, l))} ↗</a>`
           : `<span class="tag" style="--c:${LABELS[l].color}">${esc(labelText(pl, l))}</span>`; }).join('')}</div>` : p.free ? '<p class="hint">Arrêt libre : commune la plus proche du point idéal de pause, sans label.</p>' : ''}
@@ -998,6 +1028,7 @@ async function boot() {
   $('#sheet').addEventListener('click', e => { if (e.target.closest('[data-close]')) closePlace(); });
   $$('[data-view]').forEach(b => b.addEventListener('click', () => go(b.dataset.view, { tab: true })));
   document.addEventListener('click', onControl, true);
+  document.addEventListener('click', onSlowFix);
   document.addEventListener('change', onControl, true);
   $('#place').addEventListener('click', e => { if (e.target.id === 'place' || e.target.closest('[data-close]')) closePlace(); });
   window.addEventListener('hashchange', () => go(location.hash.slice(1)));

@@ -286,7 +286,10 @@ dialog#place::backdrop { background: rgb(10 15 20 / .5); }
 .pb-head .meta { margin: 0 0 6px; color: var(--mute); }
 .pb-head .tags { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0 10px; }
 .pv-time { margin: 4px 0 4px; font-size: 14px; }
-.pv-time small { display: block; color: var(--mute); font-size: 12.5px; }
+.pv-slow { margin: 0 0 6px; font-size: 13px; }
+.pv-slow:empty { display: none; }
+.pv-slow small { color: var(--mute); font-size: 12.5px; }
+.pv-slow .slow-err { display: block; margin-bottom: 6px; color: light-dark(#8a4b00, #ffb366); }
 .qacts { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 4px -16px 8px; padding: 0 16px; }
 .qacts .btn { flex: none; white-space: nowrap; padding: 9px 14px; border-radius: 22px; }
 #place .pb-head { padding: 16px 16px 0; }
