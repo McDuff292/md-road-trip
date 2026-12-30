@@ -1145,5 +1145,708 @@
         "url": "https://www.routard.com/fr/guide/france/bretagne/ille-et-vilaine/paimpont"
       }
     ]
+  },
+  "concoret--morbihan": {
+    "why": "Au bord de la forêt de Paimpont, un village de schiste pourpre longtemps réputé pour ses « sorciers ». La légende dit que la pierre doit sa couleur au sang des fées, et que Viviane vit dans le lac de Comper. On y vient autant pour les histoires que pour les chemins.",
+    "see": [
+      "Le château de Comper : manoir des XVIIe et XIXe siècles au bord de l'étang, qui abrite le Centre de l'Imaginaire arthurien.",
+      "Le chêne à Guillotin, donné pour plus de mille ans : l'abbé Guillotin, prêtre réfractaire, s'y serait caché en 1791.",
+      "L'église Saint-Laurent, élevée en 1903 à la place de celle du XVe siècle, et dont la longue restauration s'est achevée en 2021.",
+      "Les Trois Roches de Trébran, gros blocs de poudingue qui seraient un ancien sanctuaire préhistorique."
+    ],
+    "tip": "Le « Chemin buissonnier » (4 km, environ 2 h 30) part de la place de l'église ; un circuit de 11 km va jusqu'au château de Comper. Paimpont et Tréhorenteuc complètent bien la journée en Brocéliande.",
+    "sources": [
+      {
+        "title": "Tourisme Bretagne – Concoret",
+        "url": "https://www.tourismebretagne.com/selon-mes-envies/culture-et-patrimoine-de-bretagne/les-communes-du-patrimoine-rural-de-bretagne/concoret/"
+      },
+      {
+        "title": "Wikipédia – Concoret",
+        "url": "https://fr.wikipedia.org/wiki/Concoret"
+      }
+    ]
+  },
+  "jugon-les-lacs--cotes-d-armor": {
+    "why": "Une petite cité serrée entre deux rivières, l'Arguenon et la Rosette, au pied d'une colline boisée et d'un grand étang. Les tanneurs et les teinturiers ont laissé des lavoirs et des quais, les voyageurs des auberges. Une halte au vert entre Dinan et Saint-Brieuc.",
+    "see": [
+      "La place du Martray et l'hôtel Sevoy (1634), maison Renaissance à tour d'escalier polygonale.",
+      "La maison de la Tête Noire, de la fin du XVIe siècle, seule façade à pans de bois encore visible dans le bourg.",
+      "L'église Notre-Dame-et-Saint-Étienne, refaite en 1850 autour d'un clocher du XIVe siècle au toit en bâtière, rare en Bretagne.",
+      "Le grand étang et ses sentiers, avec la base nautique et la Maison Pêche et Nature."
+    ],
+    "tip": "Des circuits de tous niveaux font le tour des lacs, à pied ou à VTT. À combiner avec les ruines du château de la Hunaudaye, avec leurs douves et leur pont-levis. L'emplacement du château de Jugon, lui, est une propriété privée.",
+    "sources": [
+      {
+        "title": "Tourisme Bretagne – Jugon-les-Lacs",
+        "url": "https://www.tourismebretagne.com/destinations/les-10-destinations/baie-de-saint-brieuc-paimpol-les-caps/jugon-les-lacs/"
+      },
+      {
+        "title": "Petites Cités de Caractère – Jugon-les-Lacs",
+        "url": "https://www.petitescitesdecaractere.com/sites/default/files/jugon-les-lacs.pdf"
+      },
+      {
+        "title": "Wikipédia – Jugon-les-Lacs",
+        "url": "https://fr.wikipedia.org/wiki/Jugon-les-Lacs"
+      }
+    ]
+  },
+  "cap-d-erquy-cap-frehel--cotes-d-armor": {
+    "why": "Deux caps de grès rose, des landes et des plages sauvages entre les deux. Au cap Fréhel, la falaise tombe d'environ 70 m dans la mer et les oiseaux nichent à portée de jumelles ; au cap d'Erquy, on marche entre pins, bruyères et anciennes carrières.",
+    "see": [
+      "Le phare du cap Fréhel (1950), que l'on monte par environ 145 marches, à côté de la vieille tour Vauban de 1701.",
+      "Les falaises de la réserve ornithologique : guillemots de Troïl, cormorans huppés, mouettes tridactyles et quelques pingouins torda.",
+      "Le fort La Latte, château du XIVe siècle sur son rocher, modernisé sous Louis XIV et ouvert à la visite par la famille qui l'a restauré.",
+      "Au cap d'Erquy, les « lacs bleus », anciennes carrières de grès, le corps de garde de 1744 et le four à boulets de 1794."
+    ],
+    "tip": "Au cap Fréhel, le parking est payant toute l'année pour les voitures, gratuit pour les motos. L'été, venez avant 11 h 30 ou après 17 h. Le GR 34 relie le cap au fort La Latte (2 h 15 aller-retour). Ajoncs en fleur au printemps, bruyère à partir de juin.",
+    "sources": [
+      {
+        "title": "Dinan-Cap Fréhel Tourisme – Cap Fréhel",
+        "url": "https://www.dinan-capfrehel.com/en/?p=3631"
+      },
+      {
+        "title": "Routard – La Côte d'Émeraude autour du cap Fréhel",
+        "url": "https://www.routard.com/fr/mag/reportage/a/bretagne-la-cote-d-emeraude-autour-du-cap-frehel"
+      },
+      {
+        "title": "Wikipédia – Cap Fréhel",
+        "url": "https://fr.wikipedia.org/wiki/Cap_Fréhel"
+      },
+      {
+        "title": "Wikipédia – Cap d'Erquy",
+        "url": "https://fr.wikipedia.org/wiki/Cap_d%27Erquy"
+      },
+      {
+        "title": "Wikipédia – Fort la Latte",
+        "url": "https://fr.wikipedia.org/wiki/Fort_la_Latte"
+      }
+    ]
+  },
+  "trehorenteuc--morbihan": {
+    "why": "À peine plus de cent habitants, et pourtant l'une des portes les plus fréquentées de Brocéliande. Le village doit beaucoup à l'abbé Gillard, qui restaura l'église à partir de 1942 en y mêlant le Graal et la foi chrétienne. Le Val sans Retour commence juste à côté.",
+    "see": [
+      "L'église Sainte-Onenne, dite « église du Graal », avec sa mosaïque du Cerf blanc (1955) et ses vitraux commandés par l'abbé Gillard.",
+      "Le Val sans Retour, où la fée Morgane enfermait les amants infidèles, et son étang, le Miroir aux Fées.",
+      "L'Arbre d'Or de François Davin, mémorial de la forêt après l'incendie de 1990.",
+      "Le Jardin aux Moines, tertre néolithique d'environ 25 m sur 6, sur la commune voisine de Néant-sur-Yvel."
+    ],
+    "tip": "Le circuit du Val sans Retour (4 km, environ 1 h 30) part de l'office de tourisme, qui propose aussi des balades contées. Si vous venez pour l'église, renseignez-vous sur ses heures d'ouverture. Concoret et Paimpont sont les étapes voisines.",
+    "sources": [
+      {
+        "title": "Tourisme Bretagne – Tréhorenteuc",
+        "url": "https://www.tourismebretagne.com/selon-mes-envies/culture-et-patrimoine-de-bretagne/les-communes-du-patrimoine-rural-de-bretagne/trehorenteuc/"
+      },
+      {
+        "title": "Wikipédia – Tréhorenteuc",
+        "url": "https://fr.wikipedia.org/wiki/Tréhorenteuc"
+      }
+    ]
+  },
+  "peillac--morbihan": {
+    "why": "Un bourg perché sur les landes de Lanvaux, avec l'Oust et le canal de Nantes à Brest en contrebas. Au milieu du XXe siècle, le pont d'Oust lui valait le surnom de « paradis des pêcheurs ». On y vient pour le bord de l'eau, les chapelles et les ateliers d'artisans.",
+    "see": [
+      "L'église Saint-Sabulin et sa statue classée du XVIe siècle, qui représente saint Sabulin ou saint Aubin.",
+      "La chapelle Notre-Dame-de-Liesse à Maubran, reconstruite au XVIe siècle (1586 sur le linteau), avec un lavoir entouré de trois fontaines.",
+      "Le pont d'Oust et l'écluse de Limur, avec sa maison éclusière bâtie entre 1838 et 1841.",
+      "Le Grand Logis, bâtiment du XVIIe siècle devenu médiathèque, et les Ateliers des Métiers d'Art."
+    ],
+    "tip": "« Le chemin de ronde » (8,5 km, environ 2 h) part de la place de l'église et descend au pont d'Oust, où l'on trouve aussi piscine, mini-golf et canoë. La Fête des fruits de l'automne a lieu le 3e week-end d'octobre. Redon est à une dizaine de kilomètres.",
+    "sources": [
+      {
+        "title": "Tourisme Bretagne – Peillac",
+        "url": "https://www.tourismebretagne.com/selon-mes-envies/culture-et-patrimoine-de-bretagne/les-communes-du-patrimoine-rural-de-bretagne/peillac/"
+      },
+      {
+        "title": "Wikipédia – Peillac",
+        "url": "https://fr.wikipedia.org/wiki/Peillac"
+      }
+    ]
+  },
+  "saint-alban--cotes-d-armor": {
+    "why": "Une commune verte et tranquille, tout près de la mer, où des peintres, un verrier et des sculpteurs ont installé leurs ateliers. Sa chapelle du XIVe siècle, dont le grand porche semble être resté inachevé, mérite le détour depuis la côte de Pléneuf et d'Erquy.",
+    "see": [
+      "La chapelle Saint-Jacques-le-Majeur, du XIVe siècle, classée dès 1912 : nef à voûte de bois et porche aux piles prévues pour porter un haut clocher.",
+      "Dans la chapelle, une Vierge à l'Enfant en granit du XIVe siècle, avec une petite donatrice en prière à ses pieds.",
+      "L'église du bourg et sa verrière du XIVe siècle, classée monument historique.",
+      "La croix percée, attribuée au VIe siècle, et les ateliers d'artistes et d'artisans."
+    ],
+    "tip": "La chapelle se visite avec un guide en juillet et août ; son pardon a lieu fin juillet. La balade de la vallée de la Flora (3 km, 1 h 30) part près de l'église. À combiner avec le cap d'Erquy.",
+    "sources": [
+      {
+        "title": "Tourisme Bretagne – Saint-Alban",
+        "url": "https://www.tourismebretagne.com/selon-mes-envies/culture-et-patrimoine-de-bretagne/les-communes-du-patrimoine-rural-de-bretagne/saint-alban/"
+      },
+      {
+        "title": "POP (Mérimée) – Chapelle Saint-Jacques-le-Majeur",
+        "url": "https://pop.culture.gouv.fr/notice/merimee/PA00089579"
+      },
+      {
+        "title": "POP (Palissy) – Vierge à l'Enfant et donatrice",
+        "url": "https://pop.culture.gouv.fr/notice/palissy/PM22002318"
+      },
+      {
+        "title": "Guide Tourisme France – Église de Saint-Alban",
+        "url": "https://www.guide-tourisme-france.com/VISITER/eglise--saint-alban-28479.htm"
+      }
+    ]
+  },
+  "malestroit--morbihan": {
+    "why": "La « Perle de l'Oust », une cité de marchands et de tanneurs où la rivière et le canal de Nantes à Brest se confondent. Le charme tient aux façades à pans de bois et à leurs sculptures moqueuses : une truie qui file, un lièvre qui joue du biniou.",
+    "see": [
+      "La place du Bouffay, avec la maison de la Truie qui file et la maison du Pélican, aux décors sculptés de la fin du Moyen Âge.",
+      "L'église Saint-Gilles, romane puis gothique, avec un bœuf sculpté sous le porche et des peintures médiévales sur les voûtes.",
+      "La chapelle de la Madeleine, en ruine, qui garde un rare clocher-mur roman.",
+      "Le chemin de halage, l'écluse et l'île Notre-Dame, au bord de l'Oust."
+    ],
+    "tip": "Un circuit d'interprétation fait le tour de la vieille ville, à prolonger à pied ou à vélo sur le halage, à plat. Le pardon de saint Gilles a lieu fin août. Josselin et les landes de Monteneuf sont de bonnes étapes suivantes.",
+    "sources": [
+      {
+        "title": "Tourisme Bretagne – Malestroit",
+        "url": "https://www.tourismebretagne.com/destinations/les-10-destinations/destination-broceliande/malestroit/"
+      },
+      {
+        "title": "Petites Cités de Caractère – Malestroit",
+        "url": "https://www.petitescitesdecaractere.com/sites/default/files/malestroit.pdf"
+      },
+      {
+        "title": "Wikipédia – Malestroit",
+        "url": "https://fr.wikipedia.org/wiki/Malestroit"
+      }
+    ]
+  },
+  "rochefort-en-terre--morbihan": {
+    "why": "Un village de pierre et de fleurs sur son éperon rocheux, au-dessus de la vallée du Gueuzon. Le concours des fenêtres fleuries y date de 1911, peu après l'arrivée d'Alfred Klots, le peintre américain qui releva le château. Village préféré des Français en 2016, il est très couru.",
+    "see": [
+      "Le château : ruines médiévales et logis recomposé au début du XXe siècle par Alfred Klots avec des matériaux de récupération ; vue sur les toits depuis le parc.",
+      "La collégiale Notre-Dame-de-la-Tronchaye, surtout du XVe siècle, à façade gothique flamboyant, stalles du XVIe et calvaire sur le parvis.",
+      "La grande rue et ses maisons anciennes, dont le Café Breton (XVIe siècle, à tourelle).",
+      "Le musée Naïa, plus de 300 œuvres d'art fantastique et visionnaire, dans l'enceinte du château."
+    ],
+    "tip": "Venez le matin : l'après-midi, la foule est nette. La vieille ville est piétonne en saison, on se gare donc à l'extérieur. Le tour du village (6 km, environ 2 h, balisage jaune) part de l'étang du Moulin Neuf. Illuminations réputées à Noël.",
+    "sources": [
+      {
+        "title": "Les Plus Beaux Villages de France – Rochefort-en-Terre",
+        "url": "https://www.les-plus-beaux-villages-de-france.org/en/our-villages/rochefort-en-terre/"
+      },
+      {
+        "title": "Tourisme Bretagne – Rochefort-en-Terre",
+        "url": "https://www.tourismebretagne.com/destinations/les-10-destinations/bretagne-sud-golfe-du-morbihan/rochefort-en-terre/"
+      },
+      {
+        "title": "Wikipédia – Rochefort-en-Terre",
+        "url": "https://fr.wikipedia.org/wiki/Rochefort-en-Terre"
+      },
+      {
+        "title": "Camping-car.com – Se rendre à Rochefort-en-Terre",
+        "url": "https://www.camping-car.com/tourisme/actus-des-aires/28585-se-rendre-a-rochefort-en-terre-56-en-camping-car/"
+      }
+    ]
+  },
+  "moncontour--cotes-d-armor": {
+    "why": "Une ancienne place forte du Penthièvre, tassée sur sa butte derrière ses remparts : moins d'un demi-kilomètre carré, mais une vraie vie de bourg. Le commerce des toiles de lin et de chanvre a payé les hôtels de granit du XVIIIe siècle, que l'on découvre au fil des venelles.",
+    "see": [
+      "L'église Saint-Mathurin et ses vitraux du XVIe siècle (Enfance du Christ, Arbre de Jessé, saint Yves, sainte Barbe), derrière une façade à l'italienne de 1786.",
+      "Les remparts, la tour Mognet (XVe siècle) et la poterne Saint-Jean, reste des fortifications du XIVe.",
+      "L'hôtel de Kerjégu, aujourd'hui mairie, et l'hôtel de Clézieux.",
+      "Le chemin en sous-bois vers la chapelle Notre-Dame-du-Haut, à une vingtaine de minutes à pied."
+    ],
+    "tip": "Stationnement gratuit toute l'année. Un sentier d'interprétation de 1,4 km fait le tour de la cité. Petit marché de producteurs le mardi en fin d'après-midi, au pied de l'église. Les marcheurs peuvent pousser jusqu'au Mont Bel-Air, point culminant des Côtes-d'Armor (17 km).",
+    "sources": [
+      {
+        "title": "Les Plus Beaux Villages de France – Moncontour",
+        "url": "https://www.les-plus-beaux-villages-de-france.org/en/our-villages/moncontour/"
+      },
+      {
+        "title": "Tourisme Bretagne – Moncontour",
+        "url": "https://www.tourismebretagne.com/destinations/les-10-destinations/baie-de-saint-brieuc-paimpol-les-caps/moncontour/"
+      },
+      {
+        "title": "Petites Cités de Caractère – Église Saint-Mathurin de Moncontour",
+        "url": "https://petitescitesdecaractere.com/sites/default/files/a_la_decouverte_de_ledifice_moncontour_eglise.pdf"
+      },
+      {
+        "title": "Wikipédia – Moncontour (Côtes-d'Armor)",
+        "url": "https://fr.wikipedia.org/wiki/Moncontour_(C%C3%B4tes-d%27Armor)"
+      },
+      {
+        "title": "SNCF Connect – Moncontour",
+        "url": "https://www.sncf-connect.com/article/bretagne-moncontour-plus-beau-village-de-france-84080"
+      }
+    ]
+  },
+  "la-roche-bernard--morbihan": {
+    "why": "Une toute petite cité portuaire accrochée à son rocher, au-dessus de la Vilaine. Des ruelles en pente descendent vers le vieux port, ses entrepôts et ses terrasses. En 1629, un chantier naval y entreprit la Couronne, grand vaisseau de la marine royale.",
+    "see": [
+      "Le vieux quartier et la rue de la Saulnerie, bordés de maisons et d'entrepôts surtout du XVIe siècle.",
+      "La maison du Canon (1599), aujourd'hui mairie, avec un canon de L'Inflexible, vaisseau perdu lors de la bataille des Cardinaux.",
+      "Le château des Basses-Fosses (XVIe-XVIIe siècles), aux caves creusées dans le roc, qui abrite le musée de la Vilaine maritime.",
+      "Le Rocher et ses deux canons du Juste, coulé en 1759, au-dessus de la rivière."
+    ],
+    "tip": "Marché le jeudi matin. Le circuit des Ponts (5,7 km) offre les meilleures vues, avec une passerelle piétonne à 40 m au-dessus de l'eau. Montez aux belvédères pour le coucher du soleil. Festival photo de juillet à octobre.",
+    "sources": [
+      {
+        "title": "Tourisme Bretagne – La Roche-Bernard",
+        "url": "https://www.tourismebretagne.com/destinations/les-10-destinations/bretagne-sud-golfe-du-morbihan/la-roche-bernard/"
+      },
+      {
+        "title": "Wikipédia – La Roche-Bernard",
+        "url": "https://fr.wikipedia.org/wiki/La_Roche-Bernard"
+      }
+    ]
+  },
+  "josselin--morbihan": {
+    "why": "Un château au bord de l'Oust, forteresse côté rivière et dentelle de pierre côté cour, toujours habité par les Rohan. Au-dessus, la ville garde ses ruelles, ses maisons à pans de bois et une basilique de pèlerinage. Une demi-journée passe vite.",
+    "see": [
+      "Le château : forteresse d'Olivier de Clisson au XIVe siècle, puis demeure des Rohan à la façade intérieure gothique flamboyant, avec ses jardins.",
+      "La basilique Notre-Dame-du-Roncier, qui abrite les gisants d'Olivier de Clisson et de Marguerite de Rohan ; son clocher de 1949 offre un panorama sur la ville.",
+      "La maison des Cariatides (1538) et la maison des Porches, du XVIe siècle, où se trouve l'office de tourisme.",
+      "Le quartier Sainte-Croix, sur l'autre rive, et sa chapelle à nef romane du XIe siècle."
+    ],
+    "tip": "Des visites guidées, théâtralisées en été, partent à la découverte de la ville. Vérifiez les jours d'ouverture du château hors saison. Le pardon de Notre-Dame-du-Roncier a lieu le 8 septembre. Malestroit se rejoint par le canal.",
+    "sources": [
+      {
+        "title": "Tourisme Bretagne – Josselin",
+        "url": "https://www.tourismebretagne.com/destinations/les-10-destinations/destination-broceliande/josselin/"
+      },
+      {
+        "title": "Petites Cités de Caractère – Josselin",
+        "url": "https://www.petitescitesdecaractere.com/sites/default/files/josselin.pdf"
+      },
+      {
+        "title": "Wikipédia – Josselin",
+        "url": "https://fr.wikipedia.org/wiki/Josselin_(Morbihan)"
+      }
+    ]
+  },
+  "langast--cotes-d-armor": {
+    "why": "Un bourg rural de la vallée du Lié, où l'on pousse la porte de l'église pour une surprise : des peintures romanes et des maçonneries en arête de poisson, parmi les plus anciennes de Bretagne. Leur date exacte fait encore débat. Autour, des moulins et des rochers.",
+    "see": [
+      "L'église Saint-Gal : fresques romanes sur les grandes arcades, murs en opus spicatum et vitrail du XVIe siècle.",
+      "La chapelle Saint-Jean, de la fin du XVe ou du début du XVIe siècle, classée monument historique.",
+      "La Roche-au-Cerf, sur le Lié : un moulin à eau, un vieux gué et des rochers d'escalade."
+    ],
+    "tip": "La balade « Vers la Roche-au-Cerf » (12 km, 3 h) part du bourg, à l'étang de Fromelin, et suit le Lié. En juillet et août, on loue kayaks et VTT à la base de Pontgamp. La commune s'appelle aujourd'hui Plouguenast-Langast, utile pour le GPS.",
+    "sources": [
+      {
+        "title": "Tourisme Bretagne – Langast",
+        "url": "https://www.tourismebretagne.com/selon-mes-envies/culture-et-patrimoine-de-bretagne/les-communes-du-patrimoine-rural-de-bretagne/langast/"
+      },
+      {
+        "title": "Wikipédia – Langast",
+        "url": "https://fr.wikipedia.org/wiki/Langast"
+      }
+    ]
+  },
+  "le-guerno--morbihan": {
+    "why": "Un petit bourg marqué par les Hospitaliers, qui accueillaient ici les pèlerins de Saint-Jacques et gardaient un fragment de la Vraie Croix. Son église a une particularité : une chaire à prêcher à l'extérieur, face à la place. Le parc animalier de Branféré est à deux pas.",
+    "see": [
+      "L'église Sainte-Anne, des XVe et XVIe siècles, avec sa tour poivrière Renaissance et sa chaire extérieure.",
+      "La croix du cimetière, portée par une colonne cannelée d'un seul bloc, haute de 5 m.",
+      "Les fontaines Sainte-Anne (1784) et Sainte-Marie (1787).",
+      "Le château de Branféré (XVIIe et XIXe siècles), dans son parc botanique et animalier."
+    ],
+    "tip": "Visites guidées de l'église le mardi en juillet et août. Le circuit « Les Hospitaliers » (11 km, environ 2 h 30) part de la place et longe le parc de Branféré, qui occupe une journée à lui seul. La Roche-Bernard et Noyal-Muzillac sont voisins.",
+    "sources": [
+      {
+        "title": "Tourisme Bretagne – Le Guerno",
+        "url": "https://www.tourismebretagne.com/selon-mes-envies/culture-et-patrimoine-de-bretagne/les-communes-du-patrimoine-rural-de-bretagne/le-guerno/"
+      },
+      {
+        "title": "Wikipédia – Le Guerno",
+        "url": "https://fr.wikipedia.org/wiki/Le_Guerno"
+      }
+    ]
+  },
+  "cruguel--morbihan": {
+    "why": "Un village de pierre sur sa colline, près de Josselin, sans grand monument mais avec de beaux détails : une fontaine-lavoir où une lavandière est toujours à son poste, un vieil if, un moulin à vent. Une pause paisible à l'écart des routes touristiques.",
+    "see": [
+      "La fontaine Saint-Brieuc, inscrite monument historique, et son lavoir au centre du bourg.",
+      "La chapelle Saint-Yves et son if plusieurs fois centenaire.",
+      "Le moulin à vent des Timbrieux, inscrit en 1996.",
+      "À la Ville-au-Lau, une maison Renaissance dont une poutre porte la date de 1614."
+    ],
+    "tip": "La boucle « Les Picouras » (6,8 km, environ 2 h) part de la place de l'école et passe par chemins creux, bois et hameaux. Le premier samedi de juillet, la course Cruguel-Josselin (12 km) anime la route. À combiner avec Josselin et le calvaire de Guéhenno.",
+    "sources": [
+      {
+        "title": "Tourisme Bretagne – Cruguel",
+        "url": "https://www.tourismebretagne.com/selon-mes-envies/culture-et-patrimoine-de-bretagne/les-communes-du-patrimoine-rural-de-bretagne/cruguel/"
+      },
+      {
+        "title": "Wikipédia – Cruguel",
+        "url": "https://fr.wikipedia.org/wiki/Cruguel"
+      }
+    ]
+  },
+  "noyal-muzillac--morbihan": {
+    "why": "À quelques kilomètres de l'océan, un bourg qui a gardé les maisons de ses notables des XVIe et XVIIe siècles, avec tours et lucarnes Renaissance. Autour, une campagne de vallons, de rivières et de chapelles cachées.",
+    "see": [
+      "Le centre du bourg et ses logis à lucarnes Renaissance, dont la Maison du Patrimoine, datée de 1602.",
+      "L'église Saint-Martin : quelques voûtes du XIe siècle, des arcades et des chapiteaux gothiques du XVe.",
+      "La chapelle de Brangolo (date de 1590 gravée dans la pierre) et ses peintures murales.",
+      "La chapelle de Benguë, incendiée en 1793, avec son retable en pierre blanche."
+    ],
+    "tip": "Le sentier botanique de la Michochêne (2,5 km, 40 min) convient à tous ; « Des 3 rivières » (16 km, 4 h) part de la place de la mairie. Les Noces bretonnes ont lieu le premier dimanche d'août. Le Guerno est tout proche.",
+    "sources": [
+      {
+        "title": "Tourisme Bretagne – Noyal-Muzillac",
+        "url": "https://www.tourismebretagne.com/selon-mes-envies/culture-et-patrimoine-de-bretagne/les-communes-du-patrimoine-rural-de-bretagne/noyal-muzillac/"
+      },
+      {
+        "title": "Wikipédia – Noyal-Muzillac",
+        "url": "https://fr.wikipedia.org/wiki/Noyal-Muzillac"
+      }
+    ]
+  },
+  "guehenno--morbihan": {
+    "why": "Un village de granit que l'on vient voir pour son calvaire du XVIe siècle, présenté comme le seul calvaire monumental du Morbihan. Démonté à la Révolution, il a été relevé en 1853 grâce à l'abbé Jacquot, qui en a fait un véritable livre d'images.",
+    "see": [
+      "Le calvaire de 1550, avec son peuple de personnages en granit, dans l'enclos de l'église.",
+      "L'ossuaire du même enclos, classé monument historique en 1927.",
+      "La chapelle Saint-Michel, sur le Mont, des XVe et XVIe siècles, et la croix ancienne qui l'accompagne.",
+      "L'étang de Châteauneuf, pour une pause au bord de l'eau."
+    ],
+    "tip": "Le petit parcours « Quand le granit se raconte » (800 m, environ 1 h) part de la place du marché. Le calvaire retrouve parfois ses couleurs lors d'un spectacle de lumière : dates à l'office Centre Morbihan. Josselin et Cruguel sont tout proches.",
+    "sources": [
+      {
+        "title": "Tourisme Bretagne – Guéhenno",
+        "url": "https://www.tourismebretagne.com/selon-mes-envies/culture-et-patrimoine-de-bretagne/les-communes-du-patrimoine-rural-de-bretagne/guehenno/"
+      },
+      {
+        "title": "Wikipédia – Guéhenno",
+        "url": "https://fr.wikipedia.org/wiki/Guéhenno"
+      }
+    ]
+  },
+  "saint-thelo--cotes-d-armor": {
+    "why": "Un village de moins de 400 habitants, au nord-ouest de Loudéac, enrichi jadis par le lin et les « toiles Bretagnes ». Les maisons des marchands sont restées, et l'artiste japonais Tadashi Kawamata y a greffé une passerelle de bois. Un mélange inattendu.",
+    "see": [
+      "La Maison des Toiles, dans une demeure de marchand du XVIIIe siècle : l'histoire du lin, de la graine à la fibre.",
+      "« Mémoire en demeure » de Kawamata (2004-2006) : belvédère et passerelle de bois élevés sur des maisons de tisserands en ruine.",
+      "Les maisons de marchands de toile, à suivre sur un parcours dans le bourg.",
+      "La croix du cimetière, du XVIIIe siècle, inscrite monument historique."
+    ],
+    "tip": "La Maison des Toiles ouvre surtout d'avril à septembre, avec des horaires variables : vérifiez avant de venir. Le circuit des marchands (1,5 km, 45 min) part de la mairie, et un sentier de 7 km rejoint Le Quillio et la rigole d'Hilvern. Festivals mi-août et fin août.",
+    "sources": [
+      {
+        "title": "Tourisme Bretagne – Saint-Thélo",
+        "url": "https://www.tourismebretagne.com/selon-mes-envies/culture-et-patrimoine-de-bretagne/les-communes-du-patrimoine-rural-de-bretagne/saint-thelo/"
+      },
+      {
+        "title": "Wikipédia – Saint-Thélo",
+        "url": "https://fr.wikipedia.org/wiki/Saint-Thélo"
+      },
+      {
+        "title": "Guide Tourisme France – Maison des Toiles",
+        "url": "https://www.guide-tourisme-france.com/VISITER/maison-toiles--saint-thelo-7100.htm"
+      },
+      {
+        "title": "Les presses du réel – Tadashi Kawamata, Mémoire en demeure",
+        "url": "https://www.lespressesdureel.com/file/ouvrage/1349/extrait_pdf_1349.pdf"
+      }
+    ]
+  },
+  "le-quillio--cotes-d-armor": {
+    "why": "Un ancien village de toiliers dans les collines du Centre-Bretagne, avec de belles maisons et un enclos paroissial. Au-dessus, la colline de Lorette réunit une chapelle, une fontaine et des pierres du Néolithique, dans un calme qui invite à s'asseoir.",
+    "see": [
+      "L'enclos paroissial et l'église Notre-Dame-de-la-Délivrance (XVe-XVIIIe siècles), dont une partie du mobilier vient de l'abbaye de Bon-Repos.",
+      "Dans l'église, les fresques de Victor Boner sur l'histoire de la Bretagne.",
+      "La colline Notre-Dame-de-Lorette, à près de 295 m : chapelle, fontaine et tertre tumulaire néolithique classé en 1926.",
+      "La rigole d'Hilvern, creusée à la main entre 1828 et 1838 pour alimenter le canal de Nantes à Brest."
+    ],
+    "tip": "Une boucle de 10,5 km (3 h 35) part du parking de la mairie et monte à Lorette. Plus court : le sentier de 7 km vers Saint-Thélo. Pardon de Saint-Maurice en mai, de Notre-Dame-de-Lorette en août.",
+    "sources": [
+      {
+        "title": "Tourisme Bretagne – Le Quillio",
+        "url": "https://www.tourismebretagne.com/selon-mes-envies/culture-et-patrimoine-de-bretagne/les-communes-du-patrimoine-rural-de-bretagne/le-quillio/"
+      },
+      {
+        "title": "Wikipédia – Le Quillio",
+        "url": "https://fr.wikipedia.org/wiki/Le_Quillio"
+      },
+      {
+        "title": "Visorando – La fontaine et le cromlec'h de Lorette",
+        "url": "https://www.visorando.com/en/walk-la-fontaine-et-le-cromlec-h-de-lorette-a/"
+      }
+    ]
+  },
+  "chatelaudren--cotes-d-armor": {
+    "why": "Une petite ville née autour d'un étang et de sa chute d'eau, entre Saint-Brieuc et Guingamp. Deux trésors très différents s'y répondent : un plafond peint du XVe siècle et l'ancienne imprimerie du Petit Écho de la Mode, journal connu pour ses patrons de couture.",
+    "see": [
+      "La chapelle Notre-Dame-du-Tertre, dite « chapelle rouge » : 138 panneaux de bois peints au XVe siècle, sur la Bible et la vie des saints.",
+      "L'ancien Petit Écho de la Mode, avec son enseigne en mosaïque d'Isidore Odorico (1925), visible depuis le pont sur le Leff.",
+      "L'étang créé au XIIe siècle et sa cascade de près de 10 m.",
+      "La place de la République et l'église Saint-Magloire (1711-1732), entourées de demeures des XVIIIe et XIXe siècles."
+    ],
+    "tip": "Accès facile par la RN 12, qui contourne la ville par le sud. L'office de tourisme est installé au Petit Écho de la Mode : passez-y d'abord pour savoir quand la chapelle est ouverte. Quintin, Moncontour et Guingamp sont à portée d'étape.",
+    "sources": [
+      {
+        "title": "Petites Cités de Caractère – Châtelaudren",
+        "url": "https://www.petitescitesdecaractere.com/sites/default/files/chatelaudren.pdf"
+      },
+      {
+        "title": "Tourisme Bretagne – Châtelaudren",
+        "url": "https://www.tourismebretagne.com/destinations/les-10-destinations/baie-de-saint-brieuc-paimpol-les-caps/chatelaudren/"
+      },
+      {
+        "title": "Wikipédia – Châtelaudren",
+        "url": "https://fr.wikipedia.org/wiki/Châtelaudren"
+      }
+    ]
+  },
+  "vannes--morbihan": {
+    "why": "Une ancienne capitale ducale derrière ses remparts, avec un port de plaisance qui entre presque dans la ville. Le centre est en grande partie piéton : ruelles, maisons à pans de bois et terrasses. Et le golfe du Morbihan est tout proche.",
+    "see": [
+      "Les remparts, du IIIe au XVIIe siècle, au-dessus des jardins à la française et des vieux lavoirs ; la tour du Connétable (XVe) monte à 20 m.",
+      "La cathédrale Saint-Pierre, longue de 110 m, et sa chapelle ronde du Saint-Sacrement, œuvre Renaissance des années 1530.",
+      "La Cohue, ancien marché et cour de justice, où siégea le premier parlement de Bretagne en 1485.",
+      "« Vannes et sa femme », les deux bustes joviaux sculptés à l'angle d'une maison à pans de bois."
+    ],
+    "tip": "Marché le mercredi et le samedi matin, place des Lices et place du Poids-Public. Le Château-Gaillard est fermé pour de longs travaux : vérifiez aussi l'ouverture du musée de la Cohue. La Semaine du Golfe a lieu tous les deux ans, à l'Ascension.",
+    "sources": [
+      {
+        "title": "Tourisme Bretagne – Vannes",
+        "url": "https://tourismebretagne.com/destinations/les-10-destinations/bretagne-sud-golfe-du-morbihan/vannes"
+      },
+      {
+        "title": "Ville de Vannes – Parcours au fil de la ville",
+        "url": "https://www.mairie-vannes.fr/sites/default/files/2023-06/PARCOURS_au%20fil%20de%20la%20ville%202023_A5%20BD%203.pdf"
+      },
+      {
+        "title": "Routard – Vannes",
+        "url": "https://www.routard.com/fr/guide/france/bretagne/morbihan/vannes-gwened"
+      },
+      {
+        "title": "Wikipédia – Remparts de Vannes",
+        "url": "https://fr.wikipedia.org/wiki/Remparts_de_Vannes"
+      },
+      {
+        "title": "Wikipédia – Cathédrale Saint-Pierre de Vannes",
+        "url": "https://fr.wikipedia.org/wiki/Cathédrale_Saint-Pierre_de_Vannes"
+      }
+    ]
+  },
+  "pontivy--morbihan": {
+    "why": "Deux villes en une : d'un côté les ruelles des Rohan et leurs maisons à pans de bois, de l'autre les avenues droites voulues par Napoléon, qui donna même son nom à la commune en 1804. On passe d'un monde à l'autre en quelques pas, au bord du Blavet.",
+    "see": [
+      "Le château des Rohan, forteresse bâtie entre 1479 et 1485, avec ses deux grosses tours coiffées en poivrière.",
+      "La place du Martray, la rue du Fil et la rue du Pont, cœur du quartier à colombages.",
+      "Le quartier napoléonien : place Aristide-Briand, mairie de 1834, tribunal de 1846 et église impériale Saint-Joseph, restée sans clocher.",
+      "La basilique Notre-Dame-de-Joie, gothique du XVe siècle, et son orgue Cavaillé-Coll."
+    ],
+    "tip": "Des panneaux rouges guident dans la ville médiévale, des verts dans la ville impériale. L'office de tourisme est sur une péniche, quai Niemen : demandez-y les conditions de visite du château. L'été, L'Art dans les chapelles ouvre des chapelles des environs.",
+    "sources": [
+      {
+        "title": "Morbihan Tourisme – Pontivy",
+        "url": "https://morbihan.com/decouvrir/le-morbihan-et-ses-perles-bretonnes/destination-pontivy/pontivy/"
+      },
+      {
+        "title": "Tourisme Bretagne – Pontivy",
+        "url": "https://www.tourismebretagne.com/destinations/les-10-destinations/coeur-de-bretagne-kalon-breizh/pontivy/"
+      },
+      {
+        "title": "Wikipédia – Pontivy",
+        "url": "https://fr.wikipedia.org/wiki/Pontivy"
+      }
+    ]
+  },
+  "pontrieux--cotes-d-armor": {
+    "why": "Au fond de l'estuaire du Trieux, une petite ville de négociants où une cinquantaine de lavoirs se suivent au fil de la rivière. On la surnomme la petite Venise du Trégor, et c'est en barque qu'elle se découvre le mieux, surtout quand la nuit tombe.",
+    "see": [
+      "Les lavoirs du XIXe siècle, en pierre, bois et ardoise ; les plus cossus avaient un étage.",
+      "La maison dite de la Tour Eiffel, à pans de bois en encorbellement (XVe-XVIe siècles), qui abrite l'office de tourisme.",
+      "Les deux places triangulaires de part et d'autre du Trieux, avec une fontaine en granit du XVIIIe siècle.",
+      "Le port, ses quais de 1805 et son écluse de 1903, à 800 m en aval."
+    ],
+    "tip": "Balades en barque de mai à septembre, avec un parcours illuminé le soir. Marché le lundi matin, fête des lavoirs le 15 août. En saison, le train à vapeur relie Pontrieux à Paimpol en longeant l'estuaire : laissez la voiture et profitez-en.",
+    "sources": [
+      {
+        "title": "Tourisme Bretagne – Pontrieux",
+        "url": "https://www.tourismebretagne.com/destinations/les-10-destinations/baie-de-saint-brieuc-paimpol-les-caps/pontrieux/"
+      },
+      {
+        "title": "Petites Cités de Caractère – Pontrieux",
+        "url": "https://www.petitescitesdecaractere.com/sites/default/files/pontrieux.pdf"
+      },
+      {
+        "title": "Wikipédia – Pontrieux",
+        "url": "https://fr.wikipedia.org/wiki/Pontrieux"
+      }
+    ]
+  },
+  "guingamp--cotes-d-armor": {
+    "why": "Une ville du Trieux qui ne vit pas que du football : une basilique mi-gothique, mi-Renaissance, une place animée autour de sa fontaine, une prison du XIXe siècle devenue centre d'art. La danse bretonne y a aussi son grand rendez-vous, à la mi-août.",
+    "see": [
+      "La basilique Notre-Dame-de-Bon-Secours (XIIe-XVIe siècles) : arcs romans à la croisée, nef gothique, et un côté refait à la Renaissance après l'effondrement de 1535.",
+      "La fontaine de la Plomée, à trois bassins de granit et de plomb, place du Centre, entourée de maisons à pans de bois.",
+      "L'ancienne prison de 1840, à cellules individuelles, qui abrite le centre d'art GwinZegal, dédié à la photographie.",
+      "Les restes du château de Pierre II et des remparts, du XVe siècle, puis les berges du Trieux et leurs lavoirs."
+    ],
+    "tip": "Le festival de la Saint-Loup, avec son concours de danse bretonne, a lieu vers la mi-août ; le grand pèlerinage de la basilique, le premier week-end de juillet. Pontrieux et Châtelaudren font de bonnes étapes voisines.",
+    "sources": [
+      {
+        "title": "Tourisme Bretagne – Guingamp",
+        "url": "https://www.tourismebretagne.com/destinations/les-10-destinations/baie-de-saint-brieuc-paimpol-les-caps/guingamp/"
+      },
+      {
+        "title": "Petites Cités de Caractère – Guingamp",
+        "url": "https://www.petitescitesdecaractere.com/sites/default/files/guingamp.pdf"
+      },
+      {
+        "title": "Wikipédia – Guingamp",
+        "url": "https://fr.wikipedia.org/wiki/Guingamp"
+      }
+    ]
+  },
+  "hengoat--cotes-d-armor": {
+    "why": "Un petit village de pierre, de talus et de chemins creux, dont le nom signifierait « le vieux bois ». Le lin a façonné le paysage : le Trégor comptait plus de 3 600 routoirs au XIXe siècle, ces bassins où l'on faisait tremper les tiges. Une halte pour marcher au calme.",
+    "see": [
+      "Les bassins à rouir le lin et la fontaine de Convenant Diuzet.",
+      "Le puits, le lavoir et le routoir de Traou Dour.",
+      "L'église Saint-Maudez et le calvaire du XVIIe siècle, protégé au titre des monuments historiques.",
+      "La vallée du Bizien et sa cascade."
+    ],
+    "tip": "Selon le temps disponible : sentier du Douron (1,5 km, 30 min), route des talus et routoirs (7 km, 2 h) ou circuit Logodenn-dall (12 km, 3 h) au départ de la mairie. Pardon de Saint-Maudez le 2e week-end de juillet. La commune fait partie de La Roche-Jaudy.",
+    "sources": [
+      {
+        "title": "Tourisme Bretagne – Hengoat",
+        "url": "https://www.tourismebretagne.com/selon-mes-envies/culture-et-patrimoine-de-bretagne/les-communes-du-patrimoine-rural-de-bretagne/hengoat/"
+      },
+      {
+        "title": "Wikipédia – Hengoat",
+        "url": "https://fr.wikipedia.org/wiki/Hengoat"
+      }
+    ]
+  },
+  "pouldouran--cotes-d-armor": {
+    "why": "Un minuscule village au bord de l'estuaire du Bizien, à la fois paysan et marin. Le lin l'a enrichi au XIXe siècle, puis les goémoniers ont fréquenté son quai jusqu'au milieu du XXe. Les maisons de pêcheurs lui laissent un air de petit port.",
+    "see": [
+      "Les routoirs à lin restaurés, bassins de pierre dispersés le long des sentiers.",
+      "La Maison des talus, exposition permanente sur le lin, les talus et le bocage.",
+      "L'église Saint-Bergat (1859-1867), à la voûte peinte par Raphaël Donguy.",
+      "L'ancien quai des goémoniers et l'estuaire du Bizien."
+    ],
+    "tip": "La petite « Route des talus et des routoirs à lin » (3 km, 1 h 30) part de la Maison des talus ; le circuit des 21 routoirs fait 7 km. Pardon de Saint-Bergat le premier week-end d'août. Hengoat, La Roche-Derrien et Tréguier sont voisins.",
+    "sources": [
+      {
+        "title": "Tourisme Bretagne – Pouldouran",
+        "url": "https://www.tourismebretagne.com/selon-mes-envies/culture-et-patrimoine-de-bretagne/les-communes-du-patrimoine-rural-de-bretagne/pouldouran/"
+      },
+      {
+        "title": "Wikipédia – Pouldouran",
+        "url": "https://fr.wikipedia.org/wiki/Pouldouran"
+      }
+    ]
+  },
+  "runan--cotes-d-armor": {
+    "why": "Moins de 300 habitants et une église digne d'une ville : les ducs de Bretagne, les Hospitaliers et les seigneurs du pays l'ont payée ensemble, et y ont laissé leurs blasons. L'enclos, sur une place ombragée de châtaigniers, mérite qu'on s'y attarde.",
+    "see": [
+      "La façade sud de l'église Notre-Dame, avec sa suite de pignons, son porche sculpté achevé en 1438 et ses armoiries.",
+      "Le grand vitrail du chœur, longtemps caché sous la maçonnerie et redécouvert au XIXe siècle.",
+      "Le calvaire de granit du XVe siècle et la chaire à prêcher extérieure, à six pans.",
+      "L'ossuaire de 1552, réaménagé par l'artiste Tania Mouraud en lieu de mémoire."
+    ],
+    "tip": "Visites guidées de l'église en été. La boucle « Tro Runargan » (13 km, environ 3 h) part de l'enclos ; il en existe une de 7 km. Pontrieux et ses lavoirs sont juste à côté.",
+    "sources": [
+      {
+        "title": "Tourisme Bretagne – Runan",
+        "url": "https://www.tourismebretagne.com/selon-mes-envies/culture-et-patrimoine-de-bretagne/les-communes-du-patrimoine-rural-de-bretagne/runan/"
+      },
+      {
+        "title": "Wikipédia (en) – Church of Notre-Dame de Runan",
+        "url": "https://en.wikipedia.org/wiki/Church_of_Notre-Dame_de_Runan"
+      },
+      {
+        "title": "Wikipédia – Runan",
+        "url": "https://fr.wikipedia.org/wiki/Runan"
+      }
+    ]
+  },
+  "treguier--cotes-d-armor": {
+    "why": "Une ancienne cité épiscopale au-dessus de l'estuaire du Jaudy, où des venelles grimpent du port à la cathédrale. C'est la ville de saint Yves, patron des avocats, et aussi celle d'Ernest Renan, l'écrivain qui fâcha l'Église : les deux mémoires cohabitent ici.",
+    "see": [
+      "La cathédrale Saint-Tugdual, gothique (1339-1435 pour l'essentiel), sa flèche ajourée de 63 m et le tombeau de saint Yves.",
+      "Le cloître du XVe siècle, ses arcades de granit et ses gisants.",
+      "La maison natale d'Ernest Renan, à colombages, du XVIe siècle, devenue musée.",
+      "Les maisons à pans de bois de la place du Martray et des rues Renan, Saint-Yves et Colvestre."
+    ],
+    "tip": "Le grand pardon de Saint-Yves, le 3e dimanche de mai, attire beaucoup de monde. En juillet et août, les mercredis sont animés du port aux halles et des balades contées sont proposées le soir. Commencez par le port, puis montez à pied vers la cathédrale.",
+    "sources": [
+      {
+        "title": "Tourisme Bretagne – Tréguier",
+        "url": "https://www.tourismebretagne.com/destinations/les-10-destinations/cote-de-granit-rose-baie-de-morlaix/treguier/"
+      },
+      {
+        "title": "Wikipédia – Tréguier",
+        "url": "https://fr.wikipedia.org/wiki/Tréguier"
+      },
+      {
+        "title": "Tréguier – Petit guide culturel et festif 2026",
+        "url": "https://cdt22.media.tourinsoft.eu/upload/TREGUIER-Le-Petit-Guide-Culturel-Festif-2026.pdf"
+      }
+    ]
+  },
+  "seglien--morbihan": {
+    "why": "Un bourg perché à 223 m, parmi les plus hauts de Bretagne, au-dessus de la vallée de la Sarre. Les seigneurs de Coët-an-Fao y ont semé manoirs et chapelles : on va de l'une à l'autre par de petites routes, sans croiser grand monde.",
+    "see": [
+      "La chapelle Saint-Germain, gothique flamboyant du début du XVIe siècle, et ses sablières sculptées.",
+      "La chapelle Saint-Zénon et sa croix de granit du XIIe siècle.",
+      "L'église Notre-Dame-de-Lorette, datée de 1640, et son retable.",
+      "La fontaine de Kermore, source entourée de mégalithes formant trois bassins, près d'un vieux chêne."
+    ],
+    "tip": "« Sur les traces des seigneurs de Coët-an-Fao » (5 km, environ 2 h 15) part de la place de l'église. Pour l'ouverture des chapelles, renseignez-vous à l'office de Pontivy, à environ 14 km. Locmalo et ses chapelles sont voisins.",
+    "sources": [
+      {
+        "title": "Tourisme Bretagne – Séglien",
+        "url": "https://www.tourismebretagne.com/selon-mes-envies/culture-et-patrimoine-de-bretagne/les-communes-du-patrimoine-rural-de-bretagne/seglien/"
+      },
+      {
+        "title": "Wikipédia – Séglien",
+        "url": "https://fr.wikipedia.org/wiki/Séglien"
+      }
+    ]
+  },
+  "la-roche-derrien--cotes-d-armor": {
+    "why": "Un bourg au fond de la ria du Jaudy, là où l'eau douce rencontre la marée. En 1347, Charles de Blois y fut battu et capturé pendant la guerre de Succession de Bretagne. En bas, le quartier des chiffonniers et des couvreurs ; en haut, les maisons bourgeoises du Martray.",
+    "see": [
+      "L'église Sainte-Catherine, gothique, fortifiée après 1394 (meurtrières en façade), avec un vitrail sur la reddition de Charles de Blois.",
+      "La place du Martray et ses maisons à pans de bois, dont celle du n° 2, du XVe siècle.",
+      "La chapelle du Calvaire, venue de Lannion et remontée pierre par pierre à la place du donjon : belle vue sur la vallée.",
+      "Les quais du Jaudy, avec un poste de garde du XVIIe siècle et un magasin à grains de 1897."
+    ],
+    "tip": "Le bourg se parcourt à pied en montant du port vers la motte du château. Dans votre GPS, cherchez La Roche-Jaudy, le nom de la commune depuis la fusion. Tréguier, Pouldouran et Hengoat se combinent dans la même journée.",
+    "sources": [
+      {
+        "title": "Tourisme Bretagne – La Roche-Derrien",
+        "url": "https://www.tourismebretagne.com/destinations/les-10-destinations/cote-de-granit-rose-baie-de-morlaix/la-roche-derrien/"
+      },
+      {
+        "title": "Petites Cités de Caractère – La Roche-Derrien",
+        "url": "https://www.petitescitesdecaractere.com/sites/default/files/la_roche-derrien.pdf"
+      },
+      {
+        "title": "Wikipédia – La Roche-Derrien",
+        "url": "https://fr.wikipedia.org/wiki/La_Roche-Derrien"
+      }
+    ]
+  },
+  "locmalo--morbihan": {
+    "why": "Une commune de vallons entre Scorff et Sarre, qui entoure presque entièrement Guémené-sur-Scorff. Pas de grand bourg à visiter, mais des hameaux, des moulins et des chapelles gothiques aux charpentes sculptées, à chercher au bout des petites routes.",
+    "see": [
+      "La chapelle de Kerlénat et ses poutres sculptées du début du XVIe siècle, où s'affrontent des centaures.",
+      "L'église Saint-Malo, de style gothique flamboyant, bâtie par les Rohan au début du XVe siècle.",
+      "La chapelle Saint-Eugène, au clocher du XVIe siècle, et l'oratoire Saint-Diboen tout proche.",
+      "À Longueville, une fontaine monumentale et un chêne remarquable."
+    ],
+    "tip": "Le circuit du Meunier (8 km, environ 2 h, balisage jaune) part du moulin à tan et longe le Scorff ; celui de Saint-Eugène (7 km, 2 h) part de l'église. Demandez à l'office du Pays du Roi Morvan quand les chapelles sont ouvertes. Guémené est à côté.",
+    "sources": [
+      {
+        "title": "Tourisme Bretagne – Locmalo",
+        "url": "https://www.tourismebretagne.com/selon-mes-envies/culture-et-patrimoine-de-bretagne/les-communes-du-patrimoine-rural-de-bretagne/locmalo/"
+      },
+      {
+        "title": "Wikipédia – Locmalo",
+        "url": "https://fr.wikipedia.org/wiki/Locmalo"
+      }
+    ]
   }
 }
