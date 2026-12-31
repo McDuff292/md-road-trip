@@ -4,19 +4,21 @@ import { LABELS, CATS, DEPS, labelLink, labelText, loadDescriptions, ownDesc, te
 import * as store from './store.js';
 import * as ors from './ors.js';
 import * as mapx from './map.js';
-import { planRoute, aroundMe, proposeLoops, exactTrip, estSpeed, crowSpeed, ROAD_FACTOR } from './planner.js';
+import { planRoute, altRoutes, aroundMe, proposeLoops, exactTrip, estSpeed, crowSpeed, ROAD_FACTOR } from './planner.js';
 import { describe } from './wiki.js';
 import { makeDrawer, isPhone } from './drawer.js';
+import { makeWeather } from './weather.js';
 
+let weather = null;
 let drawer = null, sheet = null;   // volets du téléphone : liste et fiche
-import { googleLinks, googleTo, googlePlace, wazeLink, printRoadbook, trimIntro } from './export.js';
+import { navButtons, googlePlace, printRoadbook, trimIntro } from './export.js';
 
-export const VERSION = '2026-12-29 · 17';
+export const VERSION = '2026-12-31 · 18';
 
 const state = {
   view: 'route',
-  route: { A: null, B: null, vias: [], mode: 'h', value: { n: 3, km: 150, h: 2 }, overrides: {}, trip: null },
-  around: { pos: null, limit: 'h', maxH: 1.5, maxKm: 120, sort: 'interest', res: null, hi: null, slow: {}, slowErr: {}, slowBusy: {} },
+  route: { A: null, B: null, vias: [], mode: 'h', value: { n: 3, km: 150, h: 2 }, overrides: {}, trip: null, alts: null },
+  around: { pos: null, limit: 'h', maxH: 1.5, maxKm: 120, sort: 'interest', res: null, hi: null },
   loop: { home: null, weekend: false, days: 3, fridayH: 1.5, dailyMode: 'h', daily: { h: 4, km: 220 }, spacing: 90, proposals: [], sel: -1 },
   busy: false
 };
@@ -102,9 +104,11 @@ function mapSearch() {
       <button type="button" class="ms-round" data-ms="settings" aria-label="Réglages"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8zm8.3 4.6.1-1.2-.1-1.2 2-1.6-2-3.4-2.4 1a8 8 0 0 0-2.1-1.2L15.4 3h-3.9l-.4 2.6A8 8 0 0 0 9 6.8l-2.4-1-2 3.4 2 1.6-.1 1.2.1 1.2-2 1.6 2 3.4 2.4-1a8 8 0 0 0 2.1 1.2l.4 2.6h3.9l.4-2.6a8 8 0 0 0 2.1-1.2l2.4 1 2-3.4z" fill="currentColor"/></svg></button>
     </div>
     <div class="cats" role="group" aria-label="Ce que je veux voir">${CATS.map(c => `<button type="button" class="cat" data-cat="${c.k}" aria-pressed="${!!(store.settings().cats || {})[c.k]}"${c.labels.length ? '' : ' data-soon'}>${c.icon} ${c.name}</button>`).join('')}</div>
-    <ul role="listbox" hidden></ul>`;
+    <ul role="listbox" hidden></ul>
+    <div class="wx" hidden></div>`;
   mapx.addOverlay(box);
-  const inp = $('input', box), ul = $('ul', box), x = $('.ms-x', box);
+  weather = makeWeather($('.wx', box));
+  const inp = $('input', box), ul = $('ul[role=listbox]', box), x = $('.ms-x', box);
   let items = [], cur = -1, seq = 0;
   const render = () => { ul.innerHTML = items.map((it, i) => `<li role="option" data-i="${i}" aria-selected="${i === cur}"><span>${esc(it.name)}</span><small>${esc(it.detail || '')}</small></li>`).join(''); ul.hidden = !items.length; };
   const clear = () => { inp.value = ''; items = []; render(); x.hidden = true; };
@@ -151,6 +155,7 @@ function mapSearch() {
 /** Actions communes à l'aperçu et au résultat de recherche. */
 function placeAction(a, where, p) {
   if (!a) return;
+  weather?.close();
   if (a === 'fiche') openPlace(p, { from: state.view === 'around' ? state.around.pos : null });
   else if (a === 'around') { mapx.clearFound(); closePlace(); Object.assign(state.around, { pos: { name: where.name, dep: where.dep, lat: where.lat, lon: where.lon }, res: null, hi: null, autoDone: true }); go('around'); runAround(); }
   else if (a === 'go') {
@@ -159,7 +164,7 @@ function placeAction(a, where, p) {
       busy(true, 'Recherche de votre position…');
       const me = await locate();
       const r = state.route, sp = store.settings().split;
-      Object.assign(r, { A: me, B: where, vias: [], overrides: {}, trip: null, init: true, mode: sp.mode, value: { ...r.value, ...sp.value } });
+      Object.assign(r, { A: me, B: where, vias: [], overrides: {}, trip: null, alts: null, init: true, mode: sp.mode, value: { ...r.value, ...sp.value } });
       go('route');
       await computeRoute();   // on attend le calcul : l'itinéraire s'affiche tout de suite, avec le sablier pendant ce temps
     });
@@ -268,7 +273,7 @@ function tripHtml(trip, { alts = false, saved = false, back = false } = {}) {
     const a = pts[i], b = pts[i + 1];
     const estKm = hav(a, b) * 1.3;
     return `<div class="leg"><span>${l ? `<b>${km(l.km)}</b> · <b>${hm(l.hours)}</b>` : `≈ <b>${km(estKm)}</b> · ≈ <b>${hm(estKm / estSpeed())}</b> <small>(estimation)</small>`}</span>
-      <span class="leg-go"><a href="${googleLinks([a, b])[0]}" target="_blank" rel="noopener">Google Maps</a><a href="${wazeLink(b)}" target="_blank" rel="noopener">Waze</a></span></div>`;
+      <span class="leg-go">${navButtons([a, b], { cls: '', text: 'Exporter' })}</span></div>`;
   };
   const totKm = exact ? trip.km : trip.estKm, totH = exact ? trip.hours : trip.estKm / estSpeed();
   const head = `
@@ -300,15 +305,16 @@ function tripHtml(trip, { alts = false, saved = false, back = false } = {}) {
       ${i < pts.length - 1 ? legLine(i) : ''}
     </li>`;
   }).join('');
-  const g = googleLinks(pts);
+  // Route alternative choisie : on envoie aussi son point de passage, sinon l'app de navigation reprendrait la plus rapide.
+  const exp = trip.pass && !trip.stops.length ? [trip.A, trip.pass, trip.B] : pts;
   const actions = `
     <div class="acts">
       ${saved ? '' : '<button type="button" class="btn primary" data-act="save">Enregistrer dans le carnet</button>'}
-      ${g.map((u, j) => `<a class="btn" href="${u}" target="_blank" rel="noopener">Google Maps${g.length > 1 ? ` ${j + 1}/${g.length}` : ''}</a>`).join('')}
+      ${navButtons(exp)}
       <button type="button" class="btn" data-act="pdf">Road book PDF</button>
       ${Object.keys(state.route.overrides).length && trip.kind === 'route' ? '<button type="button" class="btn" data-act="reset">Arrêts proposés d\'origine</button>' : ''}
     </div>
-    <p class="hint">${exact ? '' : 'Distances et durées estimées : le calcul exact a échoué' + (trip.error ? ` (${esc(trip.error)})` : '') + '. '}Waze ne gère qu'une destination à la fois : utilisez les liens Waze étape par étape.${g.length > 1 ? ' Google Maps limite un itinéraire à 10 lieux, d\'où plusieurs liens.' : ''}</p>`;
+    <p class="hint">${exact ? '' : 'Distances et durées estimées : le calcul exact a échoué' + (trip.error ? ` (${esc(trip.error)})` : '') + '. '}L'export s'ouvre dans l'app de navigation de votre appareil, qui recalcule sa propre route entre les arrêts.</p>`;
   return head + `<ol class="tl">${list}</ol>` + actions;
 }
 
@@ -402,14 +408,65 @@ async function computeRoute() {
   busy(true, 'Calcul de l\'itinéraire…');
   const out = $('#out'); if (out) { out.hidden = false; out.innerHTML = `<h2>${esc(r.A.me ? 'Ma position' : r.A.name)} → ${esc(r.B.name)}</h2><p class="hint">Calcul de l'itinéraire par les petites routes…</p>`; }
   store.setLastRoute({ A: r.A, B: r.B, vias: r.vias, mode: r.mode, value: r.value });
+  const key = altKey();
+  if (r.alts?.key !== key) r.alts = null;
+  const base = r.alts?.sel ? r.alts.routes[r.alts.sel] : undefined;
   try {
-    r.trip = await planRoute({ A: r.A, B: r.B, vias: r.vias, mode: r.mode, value: r.value[r.mode] }, r.overrides);
+    r.trip = await planRoute({ A: r.A, B: r.B, vias: r.vias, mode: r.mode, value: r.value[r.mode], base }, r.overrides);
   } catch (e) {
     if (out) out.innerHTML = `<h2>Itinéraire non calculé</h2><p class="hint warn">${esc(e.message || 'Erreur inconnue')}</p><button type="button" class="btn primary" id="retry">Réessayer</button>`;
     $('#retry')?.addEventListener('click', () => runRoute());
     throw e;
   }
+  if (r.alts) r.alts.trips = { [r.alts.sel]: r.trip };   // les autres sont à redécouper avec ces réglages
   renderRoute(true);
+  if (!r.alts) loadAlts(key);
+}
+
+/* Routes alternatives : calculées après l'itinéraire principal, pour que celui-ci s'affiche tout de suite. */
+const altKey = () => { const r = state.route, s = store.settings(); return JSON.stringify([r.A, r.B, ...r.vias].map(p => p && [p.lat, p.lon]).concat([s.avoid, s.slowFactor])); };
+async function loadAlts(key) {
+  const r = state.route, trip = r.trip;
+  r.alts = { key, routes: [], sel: 0, trips: { 0: trip }, loading: true };
+  const mine = r.alts;
+  renderAlts();
+  let res;
+  try { res = await altRoutes({ A: r.A, B: r.B, vias: r.vias }); } catch (e) { res = { routes: [], error: e }; }
+  mine.loading = false; mine.routes = res.routes; mine.error = res.error?.message || null;
+  if (r.alts === mine && state.view === 'route') renderAlts(true);
+}
+/** Durée d'une route : exacte si ses arrêts sont calculés, sinon estimée avec les mêmes détours que la route affichée. */
+function altTime(i) {
+  const al = state.route.alts, t = al.trips[i];
+  if (t) return { hours: t.hours, km: t.km, about: false };
+  const cur = al.trips[al.sel], b = al.routes[al.sel], n = cur.stops.length > cur.vias.length;
+  return { hours: al.routes[i].hours * (n ? cur.hours / b.hours : 1), km: al.routes[i].km * (n ? cur.km / b.km : 1), about: n };
+}
+const altColor = i => { const al = state.route.alts; return i === al.sel ? mapx.GREEN : mapx.ALT_COLORS[al.routes.map((_, k) => k).filter(k => k !== al.sel).indexOf(i)]; };
+/** Autres routes sur la carte (tons plus clairs, durée posée dessus) et dans le volet. */
+function renderAlts(fit = false) {
+  const al = state.route.alts, el = $('#alts');
+  if (!al || !el) return;
+  if (al.loading) { el.innerHTML = '<p class="hint">Recherche de deux autres routes…</p>'; mapx.showAlts([]); return; }
+  if (al.routes.length < 2) { el.innerHTML = `<p class="hint">${al.error ? `Autres routes non calculées. ${esc(al.error)}` : 'Pas d\'autre route assez différente pour ce trajet.'}</p>`; mapx.showAlts([]); return; }
+  const T = al.routes.map((_, i) => altTime(i)), tx = t => (t.about ? '≈ ' : '') + hm(t.hours);
+  el.innerHTML = `<span class="lbl">${al.routes.length} routes possibles</span><div class="alt-l">${al.routes.map((x, i) =>
+    `<button type="button" class="alt-b" data-ri="${i}" aria-pressed="${i === al.sel}" style="--c:${altColor(i)}"><i></i><b>${tx(T[i])}</b><span>${km(T[i].km)}</span><small>${x.pass ? `par ${esc(x.pass.name)}` : 'la plus rapide'}</small></button>`).join('')}</div>`;
+  el.onclick = e => { const b = e.target.closest('[data-ri]'); if (b) pickAlt(+b.dataset.ri); };
+  mapx.showAlts(al.routes.map((x, i) => ({ coords: al.trips[i]?.coords || x.coords, label: tx(T[i]), selected: i === al.sel, color: altColor(i) })), { fit, onPick: pickAlt });
+}
+/** Choisit une des routes : ses arrêts sont calculés le long de son tracé. */
+function pickAlt(i) {
+  const r = state.route, al = r.alts;
+  if (!al || i === al.sel || !al.routes[i]) return;
+  const show = t => { al.sel = i; al.trips[i] = t; r.trip = t; r.overrides = {}; renderRoute(false); };
+  if (al.trips[i]) { show(al.trips[i]); return; }
+  guard(async () => {
+    busy(true, 'Calcul de cette route…');
+    const o = r.trip.opts;
+    const t = await planRoute({ A: r.A, B: r.B, vias: r.vias, mode: o.mode, value: o.value, base: i ? al.routes[i] : undefined }, {});
+    if (r.alts === al) show(t);
+  });
 }
 
 function renderRoute(fit = false) {
@@ -422,11 +479,12 @@ function renderRoute(fit = false) {
     : `${t.stops.length - t.vias.length} arrêt${t.stops.length - t.vias.length > 1 ? 's' : ''} répartis sur le trajet${t.vias.length ? `, plus ${t.vias.length} étape${t.vias.length > 1 ? 's' : ''} imposée${t.vias.length > 1 ? 's' : ''}` : ''}.`;
   const warn = o.mode !== 'n' && t.worst > 1.18 ? `<p class="hint warn">Une étape dépasse la cible : il n'y a pas de route ni de village qui permette de couper plus juste à cet endroit. Choisissez une autre idée d'arrêt si besoin.</p>` : '';
   out.hidden = false;
-  out.innerHTML = `<h2>${esc(r.A.me ? 'Ma position' : r.A.name)} → ${esc(r.B.me ? 'Ma position' : r.B.name)}</h2><p class="hint" style="margin:0 0 6px">${target}</p>${warn}` + tripHtml(t, { alts: true });
+  out.innerHTML = `<h2>${esc(r.A.me ? 'Ma position' : r.A.name)} → ${esc(r.B.me ? 'Ma position' : r.B.name)}</h2><p class="hint" style="margin:0 0 6px">${target}</p>${warn}<div id="alts"></div>` + tripHtml(t, { alts: true });
   bindTrip(out, t, { onAlt: (i, pid) => { for (const k of Object.keys(r.overrides)) if (+k > i) delete r.overrides[k]; r.overrides[i] = pid; closePlace(); runRoute(); } });
   mapx.showPlaces(activePlaces(), true);
   mapx.showTrip(t, { fit, onStopClick: (p, i) => openPlace(p, { from: i > 0 ? [t.A, ...t.stops][i - 1] : null }) });
   if (isPhone() && fit) { const f = $('#rform'); if (f) f.open = false; drawer.set('mini'); $('#panel').scrollTop = 0; mapx.showTrip(t, { fit: true, onStopClick: (p, i) => openPlace(p, { from: i > 0 ? [t.A, ...t.stops][i - 1] : null }) }); }
+  renderAlts(fit);
 }
 
 /* ---------- mode autour de moi ---------- */
@@ -476,7 +534,8 @@ function viewAround() {
     const n = Object.values(store.settings().labels).filter(Boolean).length;
     $('#asum').textContent = `${a.pos ? (a.pos.me ? (a.pos.sim ? `${a.pos.name} (simulée)` : 'Ma position') : a.pos.name) : 'Choisir un départ'} · ${a.limit === 'h' ? hm(a.maxH) : km(a.maxKm)} · ${n} label${n > 1 ? 's' : ''}`;
   };
-  const drawZone = fit => { if (a.pos) mapx.showMe(a.pos, aroundRadius(a), { fit, keepHighlight: !!a.hi, ...zoneOpts(a) }); };
+  const drawZone = fit => { if (a.pos) weather?.set(a.pos);
+    if (a.pos) mapx.showMe(a.pos, aroundRadius(a), { fit, keepHighlight: !!a.hi, ...zoneOpts(a) }); };
   sync();
   $('#maxh').oninput = e => { a.maxH = +e.target.value; a.limit = 'h'; sync(); drawZone(false); };
   $('#maxkm').oninput = e => { a.maxKm = +e.target.value; a.limit = 'km'; sync(); drawZone(false); };
@@ -504,7 +563,7 @@ function runAround() {
     busy(true, 'Calcul des temps de trajet…');
     a.res = await aroundMe(a.pos, a.limit === 'h' ? a.maxH : Infinity, a.limit === 'km' ? a.maxKm : null);
     a.res.limit = a.limit; a.res.value = a.limit === 'h' ? a.maxH : a.maxKm;
-    a.hi = null; a.slow = {}; a.slowErr = {}; a.slowBusy = {};
+    a.hi = null;
     if (isPhone()) { drawer.set('mini'); const f = $('#aform'); if (f) f.open = false; }
     renderAround(true);
   });
@@ -519,41 +578,86 @@ function pickAround(id, { scroll = false, fromMap = false } = {}) {
   const row = $(`#out [data-row="${CSS.escape(id)}"]`);
   if (scroll && row && !isPhone()) { const pn = $('#panel'), r0 = row.getBoundingClientRect(), p0 = pn.getBoundingClientRect();
     if (r0.top < p0.top || r0.bottom > p0.bottom) pn.scrollTo({ top: pn.scrollTop + r0.top - p0.top - 60, behavior: 'smooth' }); }
-  const open = () => openPlace(p, { from: a.pos });
+  const open = () => openPlace(p, { from: a.pos }), e = road(a.pos, p);
   // Vrai tracé dès qu'on l'a ; rien pendant le calcul ; pointillé seulement si la route n'a pas pu être calculée.
-  const draw = () => { if (a.hi === id) mapx.highlight(p, a.slowErr[id] ? a.pos : null, { coords: a.slow[id]?.coords, onClick: open, label: !fromMap }); };
-  if (!store.settings().orsKey) a.slowErr[id] = 'nokey';
-  else if (!a.slow[id] && !a.slowBusy[id]) {
-    delete a.slowErr[id];
-    const { slow, slowErr, slowBusy } = a;   // une nouvelle recherche remplace ces objets : une réponse tardive n'y touche pas
-    slowBusy[id] = true;
-    ors.route([a.pos, p]).then(r => { slow[id] = r; }, e => { slowErr[id] = e.message || 'Erreur inconnue.'; })
-      .then(() => {
-        delete slowBusy[id];
-        if (a.slow !== slow) return;
-        draw(); paintSlow(id);
-      });
-  }
-  draw(); paintSlow(id);
+  const draw = () => { if (a.hi === id) mapx.highlight(p, e.err ? a.pos : null, { coords: e.r?.coords, onClick: open, label: !fromMap }); };
+  draw();
+  if (e.busy) e.done.then(draw);
 }
 
-/** Ligne de la fiche sur le trajet par les petites routes : temps, calcul en cours, ou raison de l'échec. */
-function slowHtml(id) {
-  const a = state.around, sl = a.slow[id], err = a.slowErr[id];
-  if (sl) return `<small>${avoidLabel()} : ${hm(sl.hours)} · ${km(sl.km)}</small>`;
-  if (err === 'nokey') return `<span class="slow-err">Trait et durée estimés : il manque la clé OpenRouteService sur cet appareil.</span><button type="button" class="btn" data-slowfix="key">Ajouter la clé pour voir la vraie route</button>`;
-  if (err) return `<span class="slow-err">Vraie route non calculée. ${esc(err)}</span><button type="button" class="btn" data-slowfix="retry">Réessayer</button>`;
-  return a.slowBusy[id] ? '<small>Tracé de la route en cours…</small>' : '';
+/* Route précise d'un point à un lieu, avec les options de l'utilisateur. Gardée en mémoire : la fiche, la carte et
+   le survol partagent le même calcul. Entrée : { busy, done, r: route, err: 'nokey' ou message }. */
+const roads = new Map();
+function road(from, p, { retry = false } = {}) {
+  const s = store.settings();
+  if (!s.orsKey) return { err: 'nokey' };
+  const k = JSON.stringify([from.lat, from.lon, p.lat, p.lon, s.avoid, s.slowFactor, s.orsKey]);
+  let e = roads.get(k);
+  if (!e || (e.err && retry)) {
+    e = { busy: true };
+    e.done = ors.route([from, p]).then(r => { e.r = r; }, x => { e.err = x.message || 'Erreur inconnue.'; }).then(() => { e.busy = false; });
+    roads.set(k, e);
+  }
+  return e;
 }
-function paintSlow(id) {
-  const el = document.querySelector(`[data-pvslow="${CSS.escape(id)}"]`);
-  if (el) el.innerHTML = slowHtml(id);
+
+/** Survol d'un lieu à la souris dans Autour de moi : sa route s'affiche, sans ouvrir la fiche. */
+let hoverId = null, hoverT = 0;
+function hoverPlace(p) {
+  clearTimeout(hoverT); hoverId = p?.id || null; mapx.showHover(null);
+  const a = state.around;
+  if (!p || state.view !== 'around' || !a.pos || a.hi === p.id) return;
+  hoverT = setTimeout(() => {   // on attend que la souris s'arrête : traverser la carte ne lance pas de calcul
+    const e = road(a.pos, p, { retry: true }), show = () => { if (hoverId === p.id && e.r) mapx.showHover(e.r.coords); };
+    show(); e.done?.then(show);
+  }, 220);
+}
+
+/* Temps de route dans la fiche : précis dès que la route est calculée, estimé (≈) en attendant ou en cas d'échec. */
+let fiche = null;   // { p, from, res, e }
+function ficheTimeHtml() {
+  const f = fiche;
+  if (!f?.from || hav(f.from, f.p) < 0.3) return '';
+  const e = f.e, est = hav(f.from, f.p) * ROAD_FACTOR, fast = f.res && !state.around.res?.estimated ? f.res : null;
+  const src = f.from.me ? (f.from.sim ? `${f.from.name} (position simulée)` : 'ma position') : f.from.name;
+  const line = (h, k, about) => `<p class="pv-time">🚗 <b>${about ? '≈ ' : ''}${hm(h)}</b> · ${about ? '≈ ' : ''}${km(k)}</p>`;
+  if (e.r) return line(e.r.hours, e.r.km) + `<div class="pv-slow"><small>${avoidLabel()}, depuis ${esc(src)}${fast && e.r.hours - fast.hours > 0.08 ? ` · au plus rapide ${hm(fast.hours)}` : ''}</small></div>`;
+  const wait = line(est / estSpeed(), est, true);
+  if (e.busy) return wait + '<div class="pv-slow"><small>Calcul du temps précis…</small></div>';
+  return wait + `<div class="pv-slow">${e.err === 'nokey'
+    ? '<span class="slow-err">Durée estimée : il manque la clé OpenRouteService sur cet appareil.</span><button type="button" class="btn" data-slowfix="key">Ajouter la clé pour le temps précis et la vraie route</button>'
+    : `<span class="slow-err">Durée estimée, la vraie route n'a pas pu être calculée. ${esc(e.err)}</span><button type="button" class="btn" data-slowfix="retry">Réessayer</button>`}</div>`;
+}
+const paintFiche = () => { const el = document.querySelector('[data-ftime]'); if (el) el.innerHTML = ficheTimeHtml(); };
+/** Prépare le temps de route de la fiche ouverte ; le tracé s'ajoute sur la carte si le lieu vient d'Autour de moi. */
+function ficheRoad(f, retry = false) {
+  f.e = road(f.from, f.p, { retry }); paintFiche();
+  const draw = () => {
+    if (fiche !== f) return;
+    paintFiche();
+    if (f.draw) mapx.highlight(f.p, f.e.err ? f.from : null, { coords: f.e.r?.coords, label: false });
+  };
+  if (f.e.busy) f.e.done.then(draw); else draw();
 }
 function onSlowFix(e) {
   const b = e.target.closest('[data-slowfix]'); if (!b) return;
-  const id = b.closest('[data-pvslow]').dataset.pvslow;
   if (b.dataset.slowfix === 'key') { go('settings'); $('#key')?.focus(); }
-  else pickAround(id, { fromMap: true });
+  else if (fiche) { ficheRoad(fiche, true); if (state.view === 'around' && state.around.hi) pickAround(state.around.hi, { fromMap: true }); }
+}
+/** iPhone : si aucune app ne s'ouvre avec l'adresse de navigation du système, on propose Plans. */
+function onNavLink(e) {
+  const l = e.target.closest('[data-navfb]'); if (!l) return;
+  let left = false;
+  const gone = () => { if (document.hidden) left = true; };
+  document.addEventListener('visibilitychange', gone);
+  setTimeout(() => {
+    document.removeEventListener('visibilitychange', gone);
+    if (left) return;
+    toast('', 9000);
+    const t = $('#toast'), k = document.createElement('a');
+    k.href = l.dataset.navfb; k.target = '_blank'; k.rel = 'noopener'; k.textContent = 'Ouvrir dans Plans';
+    t.append('Rien ne s\'est ouvert ? ', k);
+  }, 2500);
 }
 
 const avoidLabel = () => {
@@ -783,7 +887,7 @@ function viewSettings() {
     </section>
     <section class="card">
       <h2>Sources</h2>
-      <p class="hint">${Object.values(LABELS).filter((v, i, a) => v.url && a.findIndex(x => x.url === v.url) === i).map(v => `<a href="${v.url}" target="_blank" rel="noopener">${esc(v.name.replace(' (en projet)', ''))}</a>`).join(' · ')}. Listes 2026 (Villages étapes, Villes d'art et d'histoire, Grands Sites Occitanie, Patrimoine rural de Bretagne et Village préféré des Français reconstitués depuis Wikipédia et des guides) ; points au centre des communes ; outre-mer non couvert. Toucher un label dans une fiche ouvre la page du village sur le site du réseau (Plus Beaux Villages, Villages étapes) ou la page d'accueil du réseau. Village préféré des Français : émission de France 3. Fond de carte © contributeurs OpenStreetMap. Itinéraires : OpenRouteService. Photos et textes : Wikipédia et Wikimedia Commons.</p>
+      <p class="hint">${Object.values(LABELS).filter((v, i, a) => v.url && a.findIndex(x => x.url === v.url) === i).map(v => `<a href="${v.url}" target="_blank" rel="noopener">${esc(v.name.replace(' (en projet)', ''))}</a>`).join(' · ')}. Listes 2026 (Villages étapes, Villes d'art et d'histoire, Grands Sites Occitanie, Patrimoine rural de Bretagne et Village préféré des Français reconstitués depuis Wikipédia et des guides) ; points au centre des communes ; outre-mer non couvert. Toucher un label dans une fiche ouvre la page du village sur le site du réseau (Plus Beaux Villages, Villages étapes) ou la page d'accueil du réseau. Village préféré des Français : émission de France 3. Fond de carte © contributeurs OpenStreetMap. Itinéraires : OpenRouteService. Météo : Open-Meteo (CC BY 4.0). Photos et textes : Wikipédia et Wikimedia Commons.</p>
       <p class="hint">Version ${VERSION}</p>
     </section>`;
   $('#key').value = s.orsKey;
@@ -843,7 +947,7 @@ function tapPlace(p, { zoom } = {}) {
   const a = state.around, inRes = state.view === 'around' && a.res?.items?.some(x => x.place.id === p.id);
   if (inRes) pickAround(p.id, { scroll: true, fromMap: true });
   else { mapx.highlight(p, null, { label: false }); placeHl = true; }
-  openPlace(p, { from: inRes ? a.pos : null, center: true, zoom });
+  openPlace(p, { from: inRes ? a.pos : null, center: true, zoom, draw: !inRes && state.view === 'around' });
 }
 let placeSeq = 0, placeHl = false, drawerBefore = null;
 
@@ -856,23 +960,24 @@ async function openPlace(p, opts = {}) {
   const pl = placeById(p.placeId || p.id);
   const id = pl?.id;
   const from = opts.from;
-  const goHref = from ? googleLinks([from, p])[0] : googleTo(p);
   const own = ownDesc(id);
   const a = state.around, res = id && state.view === 'around' && a.res?.items?.find(x => x.place.id === id);
+  weather?.set(p);
+  const f = fiche = { p, from: from || (state.view === 'around' ? a.pos : null) || (simPos() ? { ...simPos(), me: true, sim: true } : null), res, e: { busy: true }, draw: opts.draw };
+  const nav0 = () => f.from || { ...p, me: true };   // départ inconnu : l'app de navigation part d'où l'on est
   const render = d => {
     const photos = d?.photos || [];
     root.innerHTML = `
       <div class="pb pb-head">
         <h2 id="place-title">${esc(p.me ? 'Ma position' : p.name)}</h2>
         <p class="meta">${esc(p.me ? '' : placeLabel(p))}</p>
-        ${res ? `<p class="pv-time">🚗 <b>${a.res.estimated ? '≈ ' : ''}${hm(res.hours)}</b> · ${a.res.estimated ? '≈ ' : ''}${km(res.km)}</p><div class="pv-slow" data-pvslow="${esc(id)}">${slowHtml(id)}</div>` : ''}
+        ${p.me ? '' : `<div data-ftime aria-live="polite">${ficheTimeHtml()}</div>`}
         ${pl ? `<div class="tags">${pl.labels.includes('vpf') ? badge(pl) : ''}${pl.labels.filter(l => l !== 'vpf' && LABELS[l]).map(l => { const u = labelLink(pl, l); return u
           ? `<a class="tag" style="--c:${LABELS[l].color}" href="${esc(u)}" target="_blank" rel="noopener" title="${LABELS[l].page ? 'Page du village' : 'Site'} : ${esc(LABELS[l].name)}">${esc(labelText(pl, l))} ↗</a>`
           : `<span class="tag" style="--c:${LABELS[l].color}">${esc(labelText(pl, l))}</span>`; }).join('')}</div>` : p.free ? '<p class="hint">Arrêt libre : commune la plus proche du point idéal de pause, sans label.</p>' : ''}
         <div class="qacts">
           ${opts.choose ? '<button type="button" class="btn primary" data-choose>Choisir cet arrêt</button>' : `<button type="button" class="btn primary" data-a="go">Y aller</button><button type="button" class="btn" data-a="around">Lieux autour</button>`}
-          <a class="btn" href="${goHref}" target="_blank" rel="noopener">Google Maps</a>
-          <a class="btn" href="${wazeLink(p)}" target="_blank" rel="noopener">Waze</a>
+          ${navButtons([nav0(), p])}
         </div>
         ${controls(id)}
       </div>
@@ -917,7 +1022,12 @@ async function openPlace(p, opts = {}) {
       if (list[1]) new Image().src = list[1].src;
     }
   };
+  if (f.from) f.e = road(f.from, p);
   render(undefined);
+  if (!p.me) {
+    if (f.from) ficheRoad(f);
+    else locate().then(me => { if (fiche === f) { f.from = me; ficheRoad(f); } }).catch(() => {});
+  }
   if (phone) {
     const el = $('#sheet');
     if (el.hidden) { if (drawerBefore === null) drawerBefore = drawer.state; el.hidden = false; sheet.set('hidden', false); }
@@ -930,7 +1040,8 @@ async function openPlace(p, opts = {}) {
 
 /** Ferme la fiche (volet ou fenêtre) et rend la liste. */
 function closePlace() {
-  placeSeq++;
+  placeSeq++; fiche = null;
+  weather?.set(state.around.pos || simPos());
   const dlg = $('#place'); if (dlg.open) dlg.close();
   const el = $('#sheet');
   if (!el.hidden) {
@@ -1013,7 +1124,8 @@ async function boot() {
   mapx.initMap($('#map'));
   mapSearch();
   mapx.setBackgroundClick(() => { if (isPhone() && !$('#sheet').hidden) closePlace(); });
-  mapx.setPlaceClick(p => tapPlace(p));
+  mapx.setPlaceClick(p => { hoverPlace(null); tapPlace(p); });
+  mapx.setPlaceHover(hoverPlace);
   drawer = makeDrawer($('#drawer'), $('#panel'), {
     order: ['mini', 'half', 'full'],
     snaps: h => ({ mini: 92, half: Math.round(h * 0.5), full: h - 8 }),
@@ -1029,6 +1141,7 @@ async function boot() {
   $$('[data-view]').forEach(b => b.addEventListener('click', () => go(b.dataset.view, { tab: true })));
   document.addEventListener('click', onControl, true);
   document.addEventListener('click', onSlowFix);
+  document.addEventListener('click', onNavLink);
   document.addEventListener('change', onControl, true);
   $('#place').addEventListener('click', e => { if (e.target.id === 'place' || e.target.closest('[data-close]')) closePlace(); });
   window.addEventListener('hashchange', () => go(location.hash.slice(1)));

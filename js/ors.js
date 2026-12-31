@@ -58,22 +58,19 @@ function avoidList() {
   return Object.entries({ highways: a.highways, tollways: a.tollways, ferries: a.ferries }).filter(([, v]) => v).map(([k]) => k);
 }
 
-/**
- * Itinéraire voiture passant par `points` ({lat, lon}), dans l'ordre.
- * Renvoie { coords: [[lon,lat]...], km, hours, legs: [{km, hours}] }, durées corrigées pour une vieille voiture.
- */
-export async function route(points, { times = false } = {}) {
-  if (points.length > 50) throw new OrsError('OpenRouteService accepte 50 points au maximum par itinéraire.');
+/** Corps de requête commun aux itinéraires. */
+function routeBody(points, times) {
   const avoid = avoidList();
-  const body = {
+  return {
     coordinates: points.map(p => [+p.lon.toFixed(5), +p.lat.toFixed(5)]),
     instructions: times,
     radiuses: points.map(() => 5000),
     ...(avoid.length ? { options: { avoid_features: avoid } } : {})
   };
-  const j = await call('/v2/directions/driving-car/geojson', body);
-  const f = j.features?.[0];
-  if (!f) throw new OrsError('Aucun itinéraire trouvé.');
+}
+
+/** Réponse ORS -> tracé, durées (corrigées pour une vieille voiture) et étapes. */
+function parseRoute(f, points, times) {
   const slow = store.settings().slowFactor || 1;
   const segs = f.properties.segments || [];
   const coords = f.geometry.coordinates;
@@ -88,12 +85,32 @@ export async function route(points, { times = false } = {}) {
       t += d;
     }
   }
-  return {
-    coords, vtime,
-    km: f.properties.summary.distance / 1000,
-    hours: f.properties.summary.duration / 3600 * slow,
-    legs: segs.map(s => ({ km: s.distance / 1000, hours: s.duration / 3600 * slow }))
-  };
+  // Un point de passage (pass) guide le tracé sans être un arrêt : ses deux moitiés ne font qu'une étape.
+  const legs = [];
+  segs.forEach((s, i) => {
+    const l = { km: s.distance / 1000, hours: s.duration / 3600 * slow };
+    if (i > 0 && points[i]?.pass) { const p = legs[legs.length - 1]; p.km += l.km; p.hours += l.hours; } else legs.push(l);
+  });
+  return { coords, vtime, km: f.properties.summary.distance / 1000, hours: f.properties.summary.duration / 3600 * slow, legs };
+}
+
+/**
+ * Itinéraire voiture passant par `points` ({lat, lon}), dans l'ordre.
+ * Renvoie { coords: [[lon,lat]...], km, hours, legs: [{km, hours}] }, durées corrigées pour une vieille voiture.
+ */
+export async function route(points, { times = false } = {}) {
+  if (points.length > 50) throw new OrsError('OpenRouteService accepte 50 points au maximum par itinéraire.');
+  const j = await call('/v2/directions/driving-car/geojson', routeBody(points, times));
+  const f = j.features?.[0];
+  if (!f) throw new OrsError('Aucun itinéraire trouvé.');
+  return parseRoute(f, points, times);
+}
+
+/** Jusqu'à 3 routes différentes entre deux points (limite d'ORS : 100 km). La première est la plus rapide. */
+export async function alternatives(A, B) {
+  const body = { ...routeBody([A, B], true), alternative_routes: { target_count: 3, share_factor: 0.6, weight_factor: 1.7 } };
+  const j = await call('/v2/directions/driving-car/geojson', body);
+  return (j.features || []).map(f => parseRoute(f, [A, B], true));
 }
 
 /** Durées et distances depuis `from` vers chaque point de `to` (max. 3 499). */

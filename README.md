@@ -9,7 +9,7 @@ Web app de road trip par les petites routes, avec des pauses dans les plus beaux
 - **Boucle** : départ et retour au même endroit, sur plusieurs jours ou en week-end (petite étape le vendredi soir). Quatre propositions, deux boucles et deux aller-retour par des villages différents, tracées sur la carte avec leur vrai itinéraire.
 - **Fiche d'un lieu** : galerie de photos (Wikipédia et Wikimedia Commons), description, lien vers la fiche Google Maps. Sous chaque nom, partout : note sur 5 et case « Visité ».
 - **Carnet** : itinéraires enregistrés, « fait » (marque les arrêts comme visités), villages visités et notés. Un lieu visité remonte moins souvent.
-- **Exports** : Google Maps (10 lieux max. par lien, donc plusieurs liens pour un long trajet), Waze (une destination par lien), road book PDF via l'impression du navigateur.
+- **Export** : un seul bouton, qui ouvre l'app de navigation par défaut de l'appareil (iPhone : adresse `geo-navigation:` ; Android : `geo:` ; ordinateur : Google Maps, 10 lieux max. par lien), et road book PDF via l'impression.
 - **Hors ligne** : l'app s'installe sur l'écran d'accueil (PWA) et s'ouvre sans réseau ; les calculs demandent une connexion.
 
 ## Mise en route
@@ -48,7 +48,8 @@ js/map.js             carte Leaflet + OpenStreetMap
 js/data.js            lieux, communes, score d'intérêt
 js/store.js           données de l'utilisateur (localStorage) : réglages, carnet, visites, notes
 js/wiki.js            photo et résumé Wikipédia
-js/export.js          Google Maps, Waze, road book
+js/export.js          app de navigation, road book
+js/weather.js         météo Open-Meteo (gratuit en usage non commercial seulement)
 js/util.js            géométrie (distance, projection sur la route), petits outils
 data/lieux.json       582 lieux : Plus Beaux Villages, Petites Cités de Caractère, Plus Beaux Détours, Grands Sites de France
 data/communes.json    35 000 communes (recherche locale, arrêts libres)
@@ -90,7 +91,7 @@ Points au centre des communes, outre-mer non couvert. Le poids de chaque réseau
 
 - Carte plein écran ; la liste (`#drawer`) et la fiche d'un lieu (`#sheet`) sont des volets qui montent du bas, à tirer par la poignée (`js/drawer.js`). Sur grand écran : liste à gauche, carte à droite, fiche en fenêtre.
 - L'app s'ouvre toujours sur « Autour de moi » et cherche tout de suite les lieux à moins de 1 h 30. La position est simulée (Paris par défaut) tant que ⚙ Réglages › Position n'est pas passé sur « GPS du téléphone ».
-- Toucher un rond, une ligne de la liste ou un résultat de la barre de recherche ouvre directement la fiche (Y aller, Lieux autour, Google Maps, Waze, note, photos, descriptif).
+- Toucher un rond, une ligne de la liste ou un résultat de la barre de recherche ouvre directement la fiche (Y aller, Lieux autour, Exporter l'itinéraire, note, photos, descriptif).
 - « Y aller » calcule tout de suite l'itinéraire depuis la position, avec le découpage par défaut de ⚙ Réglages. Dans Itinéraire, le calcul part dès que départ et arrivée sont choisis.
 - Labels et options d'évitement se règlent seulement dans ⚙ Réglages.
 - Téléphone : onglets en bas ; à droite de la recherche, recentrer sur ma position et Réglages ; dessous, les catégories (Villages, Sites ; Musées, Restaurants, Hôtels, Architecture à venir), réglées dans `CATS` (`js/data.js`).

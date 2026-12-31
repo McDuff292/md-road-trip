@@ -62,6 +62,69 @@ function share(n, lengths) {
   return out;
 }
 
+/** Route directe A → étapes imposées → B (gardée en mémoire). */
+async function mainBase(A, vias, B) {
+  const pts = [A, ...vias, B], s = store.settings();
+  const ck = [...pts.map(p => p.lat + ',' + p.lon), JSON.stringify(s.avoid), s.slowFactor].join('|');
+  if (!baseCache.has(ck)) baseCache.set(ck, await ors.route(pts, { times: true }));
+  return baseCache.get(ck);
+}
+
+/** Part du tracé `a` qui suit le tracé `b` (à moins d'1 km), et point de `a` le plus loin de `b`. */
+function compare(a, b) {
+  const la = prepLine(thin(a.coords, Math.max(0.5, a.km / 150))), lb = prepLine(thin(b.coords, Math.max(0.3, b.km / 300)));
+  let near = 0, far = { off: -1 };
+  for (const p of la.pts) { const { off } = project(lb, p); if (off < 1) near++; if (off > far.off) far = { off, p }; }
+  return { shared: near / la.pts.length, far };
+}
+
+/**
+ * Routes possibles pour un trajet : la principale, puis jusqu'à deux autres vraiment différentes.
+ * Trajet court : alternatives d'OpenRouteService. Sinon (ou s'il n'y en a pas assez), on passe par un village
+ * d'un côté puis de l'autre de la route principale.
+ * Chaque route : { coords, vtime, km, hours, legs, pass: {lat, lon, name} } ; pass est null pour la principale.
+ */
+export async function altRoutes({ A, B, vias = [] }) {
+  await loadCommunes();
+  const v = vias.filter(Boolean), pts = [A, ...v, B], main = await mainBase(A, v, B);
+  const out = [{ ...main, pass: null }];
+  const add = (r, pass) => {
+    if (out.length >= 3 || r.hours > main.hours * 1.7 + 0.15) return;
+    const cmp = out.map(o => compare(r, o));
+    if (cmp.some(c => c.shared > 0.75)) return;
+    const p = pass || cmp[0].far.p;
+    let name = pass?.name || nearestCommune(p)?.name || '';
+    if (out.some(o => o.pass?.name === name)) {   // même nom que l'autre route : on prend une commune plus loin sur celle-ci
+      const [lon, lat] = r.coords[Math.floor(r.coords.length * 0.7)];
+      name = nearestCommune({ lat, lon })?.name || name;
+    }
+    out.push({ ...r, pass: { lat: p.lat, lon: p.lon, name } });
+  };
+  let error = null;
+  if (!v.length && main.km < 95) {
+    try { (await ors.alternatives(A, B)).forEach(r => add(r)); } catch (e) { error = e; }
+  }
+  // Étape la plus longue : c'est là qu'un détour a le plus d'intérêt.
+  const li = main.legs.reduce((b, l, i) => l.km > main.legs[b].km ? i : b, 0);
+  const P = pts[li], Q = pts[li + 1], d = hav(P, Q);
+  if (d < 3) return { routes: out, error };
+  const line = prepLine(main.coords), before = main.legs.slice(0, li).reduce((s, l) => s + l.km, 0) / (main.km || 1) * line.total;
+  const len = main.legs[li].km / (main.km || 1) * line.total;
+  const rad = Math.PI / 180;
+  const brg = Math.atan2((Q.lon - P.lon) * Math.cos((P.lat + Q.lat) / 2 * rad), Q.lat - P.lat) / rad;
+  for (const [f, side] of [[0.22, 1], [0.22, -1], [0.38, 1], [0.38, -1]]) {
+    if (out.length >= 3) break;
+    const off = Math.min(80, d * f), pt = offsetPoint(pointAt(line, before + len / 2), off, brg + 90 * side);
+    const near = activePlaces().map(p => ({ p, k: hav(p, pt) })).filter(x => x.k < off * 0.6 && !pts.some(q => hav(q, x.p) < 2))
+      .sort((a, b) => (interest(b.p) - b.k * 2) - (interest(a.p) - a.k * 2))[0]?.p || nearestCommune(pt);
+    if (!near) continue;
+    const pass = { lat: near.lat, lon: near.lon, name: near.name, pass: true };
+    try { add(await ors.route([...pts.slice(0, li + 1), pass, ...pts.slice(li + 1)], { times: true }), pass); error = null; }
+    catch (e) { error = e; if (/Quota|Clé/.test(e.message)) break; }
+  }
+  return { routes: out, error };
+}
+
 /**
  * Itinéraire A → B découpé en étapes, avec d'éventuelles étapes imposées (vias).
  * opts: { A, B, vias: [], mode: 'n'|'km'|'h', value }
@@ -71,10 +134,7 @@ function share(n, lengths) {
 export async function planRoute(opts, overrides = {}) {
   const { A, B } = opts;
   const vias = (opts.vias || []).filter(Boolean);
-  const pts0 = [A, ...vias, B];
-  const ck = [...pts0.map(p => p.lat + ',' + p.lon), JSON.stringify(store.settings().avoid)].join('|');
-  if (!baseCache.has(ck)) baseCache.set(ck, await ors.route(pts0, { times: true }));
-  const base = baseCache.get(ck);
+  const base = opts.base || await mainBase(A, vias, B);   // opts.base : route alternative choisie par l'utilisateur
 
   const keep = thinIdx(base.coords, 0.3);
   const line = prepLine(keep.map(i => base.coords[i]));
@@ -169,10 +229,21 @@ export async function planRoute(opts, overrides = {}) {
   let f = 1, best = null;
   for (let pass = 0; pass < (T != null ? 3 : 1); pass++) {
     const stops = await plan(f);
-    const final = await ors.route([A, ...stops, B]);
+    let final;
+    if (opts.base && stops.length === vias.length) final = opts.base;   // rien à ajouter : la route choisie telle quelle
+    else {
+      const seq = [A, ...stops, B], ps = opts.base?.pass;
+      if (ps) {   // garde le tracé choisi entre les arrêts
+        const at = project(line, ps).along;
+        const k = seq.findIndex((p, i) => i > 0 && (i === seq.length - 1 || project(line, p).along > at));
+        if (!seq.some(p => hav(p, ps) < 4)) seq.splice(k, 0, { lat: ps.lat, lon: ps.lon, pass: true });
+      }
+      final = await ors.route(seq);
+    }
     const vals = final.legs.map(l => opts.mode === 'h' ? l.hours : l.km);
     const worst = T != null ? Math.max(...vals) / T : 1;
-    const cand = { kind: 'route', A, B, vias, stops, legs: final.legs, coords: final.coords, km: final.km, hours: final.hours, kmh, opts, worst };
+    const cand = { kind: 'route', A, B, vias, stops, legs: final.legs, coords: final.coords, km: final.km, hours: final.hours, kmh, worst,
+      opts: { ...opts, base: undefined }, pass: opts.base?.pass || null };
     if (!best || worst < best.worst) best = cand;
     if (T == null || worst <= 1.15) break;
     // Rapport réel / estimé sur l'ensemble du trajet : on corrige les estimations et on recommence.

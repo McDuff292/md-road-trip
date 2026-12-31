@@ -6,7 +6,7 @@ import * as store from './store.js';
 export const GREEN = '#0f4d2f';
 export const TRIP_COLORS = ['#0f4d2f', '#8c1f2b', '#1f4e79', '#b07a1a'];   // vert anglais, bordeaux, bleu marine, laiton
 
-let padB = 0, onBg = null, map, dotsRenderer, popupOpen = false, placesLayer, routeLayer, meLayer, hiLayer, foundLayer, onPlaceClick = () => {}, onMapPick = null;
+let padB = 0, onBg = null, map, dotsRenderer, popupOpen = false, placesLayer, routeLayer, meLayer, hiLayer, altLayer, hoverLayer, foundLayer, onPlaceHover = null, onPlaceClick = () => {}, onMapPick = null;
 
 export function initMap(el) {
   map = L.map(el, { zoomControl: true, attributionControl: true }).setView([46.6, 2.4], 5.6);
@@ -16,7 +16,9 @@ export function initMap(el) {
   }).addTo(map);
   dotsRenderer = L.canvas({ tolerance: 12, padding: 0.5 });   // ronds faciles à toucher au doigt
   placesLayer = L.layerGroup().addTo(map);
+  altLayer = L.layerGroup().addTo(map);
   routeLayer = L.layerGroup().addTo(map);
+  hoverLayer = L.layerGroup().addTo(map);
   meLayer = L.layerGroup().addTo(map);
   hiLayer = L.layerGroup().addTo(map);
   foundLayer = L.layerGroup().addTo(map);
@@ -26,6 +28,8 @@ export function initMap(el) {
 }
 
 export const setPlaceClick = fn => { onPlaceClick = fn; };
+/** Souris sur un lieu : fn(lieu), puis fn(null) quand elle s'en va. */
+export const setPlaceHover = fn => { onPlaceHover = fn; };
 /** Toucher la carte hors d'un lieu (pour fermer l'aperçu). */
 export const setBackgroundClick = fn => { onBg = fn; };
 export function pickOnMap(fn) { onMapPick = fn; map.getContainer().classList.add('picking'); }
@@ -59,7 +63,10 @@ export function showPlaces(list, faded = false) {
   list.forEach(p => {
     const m = dot(p).addTo(placesLayer);
     if (faded) m.setStyle({ fillOpacity: 0.35, opacity: 0.45 });
-    if (matchMedia('(hover: hover)').matches) m.bindTooltip(p.name, { direction: 'top', offset: [0, -4] });
+    if (matchMedia('(hover: hover)').matches) {
+      m.bindTooltip(p.name, { direction: 'top', offset: [0, -4] });
+      m.on('mouseover', () => onPlaceHover?.(p)); m.on('mouseout', () => onPlaceHover?.(null));
+    }
     m.on('click', () => onPlaceClick(p));
   });
 }
@@ -111,7 +118,7 @@ function drawTrip(trip, { color = GREEN, weight = 5, opacity = 0.9, markers = tr
 
 /** Trace un itinéraire avec ses arrêts numérotés. */
 export function showTrip(trip, { fit = true, onStopClick, color } = {}) {
-  routeLayer.clearLayers(); hiLayer.clearLayers();
+  routeLayer.clearLayers(); hiLayer.clearLayers(); altLayer.clearLayers();
   if (!trip) return;
   const line = drawTrip(trip, { onStopClick, color });
   if (fit) map.fitBounds(L.latLngBounds(line), pad(30));
@@ -119,7 +126,7 @@ export function showTrip(trip, { fit = true, onStopClick, color } = {}) {
 
 /** Plusieurs propositions à la fois, une couleur chacune ; celle choisie passe au premier plan. */
 export function showTrips(trips, { selected = -1, fit = true, onPick, onStopClick, onHover } = {}) {
-  routeLayer.clearLayers(); hiLayer.clearLayers();
+  routeLayer.clearLayers(); hiLayer.clearLayers(); altLayer.clearLayers();
   const bounds = [];
   trips.forEach((t, i) => { if (i !== selected) bounds.push(...drawTrip(t, { color: TRIP_COLORS[i % 4], weight: selected < 0 ? 4 : 3, opacity: selected < 0 ? 0.85 : 0.35, markers: false, onLineClick: () => onPick?.(i), onHover: h => onHover?.(h ? i : -1) })); });
   if (selected >= 0) bounds.push(...drawTrip(trips[selected], { color: TRIP_COLORS[selected % 4], weight: 5, onStopClick }));
@@ -165,7 +172,7 @@ export function centerOn(p, zoom = map.getZoom(), animate = true) {
   const pt = map.project([p.lat, p.lon], zoom).add([0, (padB - top) / 2]);
   map.setView(map.unproject(pt, zoom), zoom, { animate });
 }
-const topInset = () => { const el = map.getContainer().querySelector('.msearch'); return el ? el.offsetTop + el.offsetHeight + 8 : 0; };
+const topInset = () => { const el = map.getContainer().querySelector('.msearch'), c = el?.querySelector('.cats'); return c ? el.offsetTop + c.offsetTop + c.offsetHeight + 8 : 0; };
 
 /**
  * Met un lieu en évidence sans bouger la carte : trait depuis le départ (ou vrai tracé s'il est fourni).
@@ -214,4 +221,59 @@ export function showFound(p, html, onOpen) {
 export const clearFound = () => foundLayer.clearLayers();
 
 export function focus(p, z = 11) { map.setView([p.lat, p.lon], Math.max(map.getZoom(), z), { animate: false }); reveal(p); }
-export function clearTrip() { routeLayer.clearLayers(); hiLayer.clearLayers(); }
+export function clearTrip() { routeLayer.clearLayers(); hiLayer.clearLayers(); altLayer.clearLayers(); hoverLayer.clearLayers(); }
+
+/** Tons plus clairs que la route choisie. */
+export const ALT_COLORS = ['#3f9a68', '#84c59f'];
+/**
+ * Autres routes possibles, sous la route choisie, chacune avec sa durée posée dessus.
+ * routes : [{ coords, label, selected, color }] ; la route choisie (déjà tracée) ne reçoit que son étiquette.
+ */
+export function showAlts(routes, { fit = false, onPick } = {}) {
+  altLayer.clearLayers();
+  const all = L.latLngBounds([]), lines = routes.map(r => r.coords.map(([lon, lat]) => [lat, lon]));
+  lines.forEach(l => all.extend(l));
+  const placed = [];
+  routes.forEach((r, i) => {
+    const pick = () => onPick?.(i);
+    if (!r.selected) {
+      L.polyline(lines[i], { color: '#fffaf0', weight: 8, opacity: 0.9, interactive: false }).addTo(altLayer);
+      L.polyline(lines[i], { color: r.color, weight: 5, opacity: 1, interactive: false }).addTo(altLayer);
+      L.polyline(lines[i], { color: r.color, weight: 26, opacity: 0 }).on('click', pick).addTo(altLayer);   // facile à toucher au doigt
+    }
+    const at = labelSpot(lines[i], lines.filter((_, j) => j !== i), placed, all);
+    placed.push(at);
+    L.marker(at, { zIndexOffset: 1500, keyboard: false, icon: L.divIcon({ className: 'alt-w', iconSize: [0, 0], html: `<span class="alt-lbl${r.selected ? ' on' : ''}" style="--c:${r.color}">${r.label}</span>` }) }).on('click', pick).addTo(altLayer);
+  });
+  if (fit && all.isValid()) map.fitBounds(all, pad(30));
+}
+/**
+ * Où poser l'étiquette d'un tracé : loin des autres routes, et jamais sur une étiquette déjà posée.
+ * box : cadre de toutes les routes (la carte vient se caler dessus)
+ */
+function labelSpot(line, others, placed, box) {
+  const cl = Math.cos(line[0][0] * Math.PI / 180);
+  // Une étiquette (≈ 90 × 32 px) rapportée au cadre affiché, quelle que soit sa forme.
+  const H = box.getNorth() - box.getSouth(), W = (box.getEast() - box.getWest()) * cl, sz = map.getSize();
+  const deg = Math.max(H / Math.max(120, sz.y - padB - topInset() - 60), W / Math.max(120, sz.x - 60));   // degrés de latitude par pixel
+  const lh = 38 * 1.6 * deg, lw = 96 * 1.3 * deg;   // marge : la carte se cale sur un zoom entier, souvent plus large
+  const pts = others.flatMap(o => o.filter((_, i) => i % Math.max(1, Math.floor(o.length / 120)) === 0));
+  let best = line[line.length >> 1], bs = -Infinity;
+  for (let i = 0; i < line.length; i += Math.max(1, Math.floor(line.length / 80))) {
+    const p = line[i]; let d = Infinity;
+    for (const q of pts) d = Math.min(d, Math.hypot(p[0] - q[0], (p[1] - q[1]) * cl));
+    const hit = placed.filter(q => Math.abs(p[0] - q[0]) < lh && Math.abs(p[1] - q[1]) * cl < lw).length;
+    const sc = (pts.length ? d : 0) - hit * 1e3;
+    if (sc > bs) { bs = sc; best = p; }
+  }
+  return best;
+}
+
+/** Tracé montré au survol d'un lieu (null pour l'enlever). */
+export function showHover(coords) {
+  hoverLayer.clearLayers();
+  if (!coords?.length) return;
+  const line = coords.map(([lon, lat]) => [lat, lon]);
+  L.polyline(line, { color: '#fffaf0', weight: 6, opacity: 0.9, interactive: false }).addTo(hoverLayer);
+  L.polyline(line, { color: ALT_COLORS[0], weight: 3.5, opacity: 1, interactive: false }).addTo(hoverLayer);
+}

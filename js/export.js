@@ -1,4 +1,4 @@
-// Export vers Google Maps et Waze, et road book à imprimer.
+// Export vers l'app de navigation du téléphone, et road book à imprimer.
 import { esc, km, hm } from './util.js';
 import { LABELS, placeLabel } from './data.js';
 import * as store from './store.js';
@@ -29,8 +29,33 @@ export function googleTo(p) {
   return 'https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=' + encodeURIComponent(q(p)) + (av ? '&avoid=' + av : '');
 }
 
-/** Waze n'accepte qu'une destination : un lien par étape. */
-export const wazeLink = p => `https://waze.com/ul?ll=${p.lat.toFixed(5)},${p.lon.toFixed(5)}&navigate=yes`;
+const ll = p => `${p.lat.toFixed(5)},${p.lon.toFixed(5)}`;
+const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isAndroid = () => /Android/.test(navigator.userAgent);
+
+/**
+ * Liens pour ouvrir l'itinéraire dans l'app de navigation de l'appareil. points : départ, arrêts, arrivée.
+ * - iPhone et iPad : adresse geo-navigation: d'Apple, que le système confie à l'app de navigation par défaut
+ *   (choix possible dans l'Union européenne depuis iOS 18.4 et au Japon depuis iOS 26.2 ; ailleurs, c'est Plans).
+ *   https://developer.apple.com/documentation/mapkit/preparing-your-app-to-be-the-default-navigation-app
+ * - Android : adresse geo:, ouverte par l'app par défaut ; elle ne prend qu'une destination, donc Google Maps s'il y a des arrêts.
+ * - Ordinateur : Google Maps dans le navigateur.
+ * Départ au vrai GPS : on ne l'envoie pas, l'app de navigation part d'où l'on est.
+ */
+export function navLinks(points) {
+  const A = points[0], B = points[points.length - 1], mid = points.slice(1, -1), live = A.me && !A.sim;
+  if (isIOS()) {
+    const qs = [live ? '' : 'source=' + ll(A), ...mid.map(p => 'waypoint=' + ll(p)), 'destination=' + ll(B)].filter(Boolean).join('&');
+    return [{ href: 'geo-navigation:///directions?' + qs, fallback: 'https://maps.apple.com/directions?mode=driving&' + qs }];
+  }
+  if (isAndroid() && !mid.length) return [{ href: `geo:${ll(B)}?q=${ll(B)}(${encodeURIComponent(B.name || 'Arrivée')})` }];
+  return (live && !mid.length ? [googleTo(B)] : googleLinks(points)).map(href => ({ href, web: true }));
+}
+/** Bouton(s) « Exporter l'itinéraire ». */
+export function navButtons(points, { cls = 'btn', text = 'Exporter l\'itinéraire' } = {}) {
+  const l = navLinks(points);
+  return l.map((x, i) => `<a class="${cls}" href="${esc(x.href)}"${x.web ? ' target="_blank" rel="noopener"' : ''}${x.fallback ? ` data-navfb="${esc(x.fallback)}"` : ''}>${text}${l.length > 1 ? ` ${i + 1}/${l.length}` : ''}</a>`).join('');
+}
 
 export function tripText(trip) {
   const pts = [trip.A, ...trip.stops, trip.B];

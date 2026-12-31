@@ -356,3 +356,35 @@ dialog#place::backdrop { background: rgb(10 15 20 / .5); }
   .msearch { top: calc(env(safe-area-inset-top) + 8px); }
   #map .leaflet-control-zoom { display: none; }   /* on zoome avec deux doigts */
 }
+
+/* ---------- v18 : météo, routes alternatives ---------- */
+.msearch { pointer-events: none; }
+.msearch > * { pointer-events: auto; }
+.wx { width: fit-content; max-width: 100%; margin-top: 2px; }
+.wx[hidden] { display: none; }
+.wx-b { display: block; min-height: 34px; }
+.wx-card { margin-top: 6px; padding: 10px 12px 8px; border-radius: 16px; background: var(--card); color: var(--ink); box-shadow: 0 4px 16px rgb(0 0 0 / .22); }
+.wx-t { margin: 0 0 6px; font-size: 14px; }
+.wx-t span { color: var(--mute); }
+.msearch .wx-days { display: block; max-height: 46vh; margin: 0; padding: 0; background: none; box-shadow: none; border-radius: 0; }
+.msearch .wx-days li { display: grid; grid-template-columns: 92px 28px 76px 64px; align-items: center; gap: 4px; padding: 5px 0; border-radius: 0; cursor: default; font-size: 14px; border-top: 1px solid var(--line); }
+.msearch .wx-days li:hover { background: none; }
+.wx-d::first-letter { text-transform: uppercase; }
+.wx-i { font-size: 18px; }
+.wx-m { font-weight: 700; }
+.wx-m small { font-weight: 400; }
+.wx-r { color: var(--mute); font-size: 12.5px; text-align: right; white-space: nowrap; }
+.wx-src { margin: 6px 0 0; font-size: 11.5px; }
+.wx-src a { color: var(--mute); }
+#map .leaflet-top { top: 156px; }
+#toast a { color: inherit; font-weight: 700; text-decoration: underline; }
+.alt-w { width: 0 !important; height: 0 !important; }
+.alt-lbl { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; padding: 4px 9px; border-radius: 12px; font: 700 13px/1.2 inherit; font-family: inherit;
+  background: #fffaf0; color: #1c2a21; border: 2.5px solid var(--c); box-shadow: 0 1px 6px rgb(0 0 0 / .3); cursor: pointer; }
+.alt-lbl.on { background: var(--c); color: #fffaf0; border-color: #fffaf0; }
+.alt-l { display: flex; gap: 8px; margin: 0 0 12px; }
+.alt-b { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 8px 10px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
+.alt-b i { width: 100%; height: 5px; border-radius: 3px; background: var(--c); margin-bottom: 4px; }
+.alt-b b { font-size: 15px; }
+.alt-b small { color: var(--mute); overflow-wrap: anywhere; }
+.alt-b[aria-pressed=true] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
