@@ -34,6 +34,8 @@ export const setPlaceHover = fn => { onPlaceHover = fn; };
 /** Toucher la carte hors d'un lieu (pour fermer l'aperçu). */
 export const setBackgroundClick = fn => { onBg = fn; };
 export function pickOnMap(fn) { onMapPick = fn; map.getContainer().classList.add('picking'); }
+/** La carte vient de changer de taille : mesure immédiate, avant un cadrage. */
+export const resized = () => map.invalidateSize({ pan: false, animate: false });
 export const invalidate = () => setTimeout(() => map.invalidateSize(), 50);
 /** Hauteur cachée en bas par un volet (téléphone) : les cadrages en tiennent compte. */
 export const setPadBottom = px => { padB = px || 0; };

@@ -400,3 +400,4 @@ dialog#place::backdrop { background: rgb(10 15 20 / .5); }
 .msearch li.ms-past { flex-direction: row; justify-content: space-between; align-items: center; padding: 4px 6px 4px 12px; cursor: default; }
 .msearch li.ms-past:hover { background: none; }
 .ms-past button { border: 0; background: none; color: var(--mute); font: inherit; font-size: 13px; text-decoration: underline; min-height: 34px; padding: 0 8px; }
+@media (min-width: 900px) { .map-only #drawer { display: none; } .map-only .body { grid-template-columns: 0 1fr; } }

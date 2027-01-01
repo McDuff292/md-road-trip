@@ -13,7 +13,7 @@ let weather = null;
 let drawer = null, sheet = null;   // volets du téléphone : liste et fiche
 import { navButtons, googlePlace, printRoadbook, trimIntro } from './export.js';
 
-export const VERSION = '2027-01-01 · 18.5';
+export const VERSION = '2027-01-01 · 18.6';
 
 const state = {
   view: 'route',
@@ -107,18 +107,16 @@ let syncBar = () => {};
 /** Croix de la barre : retire le lieu cherché et annule la fonction en cours (itinéraire, zone ou boucles) ; tous les lieux reviennent. */
 function cancelMode() {
   const v = state.view, on = p => !!(city && p && hav(city, p) < 0.1);   // ce qui concerne cette ville s'annule aussi dans les autres modes
-  const offRoute = v === 'route' || on(state.route.B), offAround = v === 'around' || on(state.around.pos);
-  found = city = null; closePlace();
-  if (offRoute) Object.assign(state.route, { B: null, vias: [], overrides: {}, trip: null, alts: null });
+  const offRoute = v === 'route' || on(state.route.B), offAround = v === 'around' || on(state.around.pos), offLoop = v === 'loop' || on(state.loop.home);
+  found = city = null;
+  if (offRoute) Object.assign(state.route, { B: null, vias: [], overrides: {}, trip: null, alts: null, city: null });
   if (offAround) Object.assign(state.around, { res: null, hi: null, off: true, pos: state.around.pos?.me ? state.around.pos : null });
-  if (v === 'loop') Object.assign(state.loop, { proposals: [], sel: -1 });
-  if (v in { route: 1, around: 1, loop: 1 }) {
-    VIEWS[v]();
-    mapx.showPlaces(activePlaces());
-    if (isPhone()) drawer.set('mini');
-  }
-  markTab(); syncBar();
+  if (offLoop) Object.assign(state.loop, { proposals: [], sel: -1, home: null, city: null });
+  if (v === 'book' || v === 'settings') { closePlace(); syncBar(); return; }
+  state.around.off = true; go('around');   // retour à la carte seule, avec tous les lieux
 }
+/** La ville de la barre, sous la forme attendue par les formulaires. */
+const cityPlace = () => ({ name: city.name, dep: city.dep || '', lat: city.lat, lon: city.lon, placeId: city.id || null });
 const showFoundPlace = () => { mapx.highlight(found, null, { onClick: () => tapPlace(found) }); placeHl = true; };
 
 /** Barre de recherche en haut de la carte : chercher un lieu, le voir sur la carte, puis fiche / autour d'ici / y aller. */
@@ -166,8 +164,12 @@ function mapSearch() {
     const p = (it.placeId && placeById(it.placeId)) || { name: it.name, dep: DEPS[it.dep] || it.dep || '', lat: it.lat, lon: it.lon, labels: [] };
     mapx.clearFound();
     // Le lieu s'affiche sur la carte ; sa fiche ne s'ouvre qu'en touchant son rond (ou son nom).
-    found = city = p; syncBar();
     store.addRecent({ name: it.name, dep: it.dep || '', detail: it.detail || '', lat: it.lat, lon: it.lon, placeId: it.placeId || null });
+    city = p; syncBar();
+    // Une fonction est en cours : elle s'applique tout de suite à cette ville.
+    if (state.view === 'route' || state.view === 'loop' || (state.view === 'around' && !state.around.off)) { weather?.set(p); go(state.view, { tab: true }); return; }
+    found = p;
+    if (state.view !== 'around') { state.around.off = true; go('around'); found = p; }   // depuis le carnet ou les réglages : on revient à la carte
     if (isPhone()) drawer.set('mini');
     showFoundPlace();
     mapx.centerOn(p, 10);   // assez large pour situer le lieu dans sa région
@@ -222,7 +224,7 @@ function placeAction(a, where, p) {
       busy(true, 'Recherche de votre position…');
       const me = await locate();
       const r = state.route, sp = store.settings().split;
-      Object.assign(r, { A: me, B: where, vias: [], overrides: {}, trip: null, alts: null, init: true, mode: sp.mode, value: { ...r.value, ...sp.value } });
+      Object.assign(r, { A: me, B: where, vias: [], overrides: {}, trip: null, alts: null, city, init: true, mode: sp.mode, value: { ...r.value, ...sp.value } });
       go('route');
       await computeRoute();   // on attend le calcul : l'itinéraire s'affiche tout de suite, avec le sablier pendant ce temps
     });
@@ -413,11 +415,9 @@ function viewRoute() {
   const r = state.route;
   const last = store.lastRoute();
   if (!r.init) { r.init = true; const sp = store.settings().split; if (sp) Object.assign(r, { mode: sp.mode, value: { ...r.value, ...sp.value } }); }
-  // Ville de la barre de recherche : elle devient l'arrivée, sauf si un itinéraire est déjà calculé.
-  if (city && !r.trip && !r.computing && r.city !== city) {
-    Object.assign(r, { B: { name: city.name, dep: city.dep || '', lat: city.lat, lon: city.lon, placeId: city.id || null }, vias: [], overrides: {}, city });
-    if (!r.A) locate().then(me => { if (!r.A && r.B) { r.A = me; if (state.view === 'route' && !r.trip) viewRoute(); } }).catch(() => {});   // départ : ma position
-  }
+  // Ville de la barre de recherche : l'itinéraire vers elle se calcule et s'affiche tout de suite.
+  const fresh = city && r.city !== city;
+  if (fresh) Object.assign(r, { B: cityPlace(), vias: [], overrides: {}, trip: null, alts: null, city });
   if (last && !r.A && !r.B) Object.assign(r, { A: last.A, B: last.B, vias: last.vias || [] });
   $('#panel').innerHTML = `
     <section class="card" id="out" hidden></section>
@@ -456,6 +456,15 @@ function viewRoute() {
   $('#go').onclick = () => { readVal(); r.overrides = {}; runRoute(); };
   $('#val').addEventListener('keydown', e => { if (e.key === 'Enter') $('#go').click(); });
   if (r.trip) renderRoute(); else mapx.clearTrip();
+  if (fresh) {
+    if (r.A) runRoute();
+    else guard(async () => {
+      busy(true, 'Recherche de votre position…');
+      const me = await locate();
+      if (r.city !== city || state.view !== 'route') return;
+      r.A = me; viewRoute(); await computeRoute();
+    });
+  }
 }
 
 function runRoute() {
@@ -783,10 +792,11 @@ function renderAround(fit) {
 
 function viewLoop() {
   const l = state.loop;
+  if (city && l.city !== city) Object.assign(l, { home: cityPlace(), city, proposals: [], sel: -1 });   // la boucle part de la ville de la barre
   if (!l.home) l.home = store.settings().home;
   $('#panel').innerHTML = `
     <section class="card">
-      <h2>Boucle au départ de chez soi</h2>
+      <h2>Boucle au départ de ${city ? esc(city.name) : 'chez soi'}</h2>
       <div id="fh" class="fld"></div>
       <label class="check"><input type="checkbox" id="sethome"> Enregistrer comme « chez moi »</label>
       <div class="seg" id="kind"></div>
@@ -1183,8 +1193,10 @@ function onControl(e) {
 const VIEWS = { route: viewRoute, around: viewAround, loop: viewLoop, book: viewBook, settings: viewSettings };
 
 /** Onglet en cours. Autour de moi n'est allumé que si la zone est affichée. */
+let mapOnly = false;
 function markTab() {
   const on = state.view === 'around' && state.around.off ? null : state.view;
+  if ($('#app').classList.toggle('map-only', !on) !== mapOnly) { mapOnly = !mapOnly; mapx.resized(); }   // grand écran : rien en cours, la carte prend toute la place
   $$('[data-view]').forEach(b => b.setAttribute('aria-current', b.dataset.view === on ? 'page' : 'false'));
 }
 
@@ -1214,7 +1226,9 @@ function frameView(view) {
   requestAnimationFrame(() => {
     if (view === 'around') { if (state.around.pos) mapx.fitWhat('zone'); return; }   // sans position, viewAround la cherche et cadre
     if ((view === 'route' && state.route.trip) || (view === 'loop' && state.loop.proposals?.length)) { if (mapx.fitWhat('route')) return; }
-    if (view === 'route' || view === 'loop') locate().then(me => { mapx.showMe(me, 0, { fit: false }); mapx.centerOn(me, 10); }).catch(() => {});
+    if (state.route.computing && view === 'route') return;
+    if (view === 'loop' && city) { mapx.showMe(city, 0, { fit: false }); mapx.centerOn(city, 9); return; }
+    if (view === 'route' || view === 'loop') locate().then(me => { if (state.view !== view || (view === 'route' && (state.route.trip || state.route.computing))) return; mapx.showMe(me, 0, { fit: false }); mapx.centerOn(me, 10); }).catch(() => {});
   });
 }
 
