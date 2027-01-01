@@ -127,7 +127,13 @@ export const resetPassword = run(async mail => {
 });
 export const resendVerification = run(async () => { if (user) await F.sendEmailVerification(user); });
 /** L'adresse vient peut-être d'être vérifiée dans la boîte mail. */
-export const checkVerified = run(async () => { if (user && !user.emailVerified) { await F.reload(user); if (user.emailVerified) await user.getIdToken(true); } return verified(); });
+export const checkVerified = run(async () => {
+  if (!user) return false;
+  if (!user.emailVerified) await F.reload(user);
+  // Le laissez-passer envoyé à la base date parfois d'avant la vérification (il dure une heure) : on le renouvelle.
+  if (user.emailVerified && !(await user.getIdTokenResult()).claims.email_verified) await user.getIdToken(true);
+  return verified();
+});
 
 export const saveProfile = run(async patch => {
   if (!user) throw say('Reconnectez-vous pour modifier votre profil.');

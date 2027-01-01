@@ -183,8 +183,7 @@ async function extras(ui, P) {
   const here = $('#codes');
   try { await account.start(); } catch { return; }
   if (account.expired() || !here.isConnected) return;
-  let ok = account.verified();
-  if (!ok) ok = await account.checkVerified().catch(() => false);
+  const ok = await account.checkVerified().catch(() => account.verified());
   if (!here.isConnected) return;
   if (!ok) {
     $('#verif').innerHTML = `<p class="ac-note">Adresse email à vérifier : ouvrez le lien reçu par email. <button type="button" class="link" id="again">Renvoyer l'email</button></p>`;

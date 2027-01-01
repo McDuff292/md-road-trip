@@ -3,7 +3,7 @@
 // - Fichiers de l'app : toujours ceux de la version installée, d'un seul bloc (jamais un mélange de deux versions).
 //   Une nouvelle version s'installe en arrière-plan ; js/main.js recharge alors la page (voir watchUpdates).
 // - Données (data/) : la copie gardée tout de suite, puis mise à jour en arrière-plan pour la fois suivante.
-const VERSION = 'mdrt-v19.0';
+const VERSION = 'mdrt-v19.1';
 const DATA = 'mdrt-data', EXT = 'mdrt-ext';   // gardés d'une version à l'autre
 const CORE = [
   'index.html', 'css/app.css', 'manifest.webmanifest', 'vendor/leaflet/leaflet.js', 'vendor/leaflet/leaflet.css',
