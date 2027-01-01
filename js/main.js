@@ -2,6 +2,8 @@
 import { $, $$, esc, km, hm, debounce, toast, hav } from './util.js';
 import { LABELS, CATS, DEPS, labelLink, labelText, loadDescriptions, ownDesc, testBatches, loadPlaces, loadCommunes, activePlaces, allPlaces, placeById, searchCommunes, placeLabel, interest, nearestCommune } from './data.js';
 import * as store from './store.js';
+import * as account from './account.js';
+import { loginView, profileView } from './compte.js';
 import * as ors from './ors.js';
 import * as mapx from './map.js';
 import { planRoute, altRoutes, aroundMe, proposeLoops, exactTrip, estSpeed, crowSpeed, ROAD_FACTOR } from './planner.js';
@@ -13,7 +15,7 @@ let weather = null;
 let drawer = null, sheet = null;   // volets du téléphone : liste et fiche
 import { navButtons, printRoadbook, trimIntro } from './export.js';
 
-export const VERSION = '2027-01-01 · 18.13';
+export const VERSION = '2027-01-01 · 19.0';
 
 const state = {
   view: 'route',
@@ -958,12 +960,45 @@ function renderProposals(fit) {
 
 /* ---------- carnet ---------- */
 
+/** Sous-onglets du compte : le carnet, puis le profil si l'on est connecté. */
+function tabs(tab) {
+  segmented($('#btab'), [['wish', 'Envies'], ['trips', 'Itinéraires'], ['seen', 'Visités'], ...(account.signedIn() ? [['me', 'Profil']] : [])], tab, k => { state.book = k; viewBook(); });
+}
+/** Onglet du compte : « Login », ou le pseudo une fois connecté. */
+function paintAccountTab() {
+  if (!account.enabled) return;
+  const el = $('#tab-me'), on = account.signedIn();
+  el.querySelector('span').textContent = on ? account.profile().pseudo : 'Login';
+  el.setAttribute('aria-label', on ? `Mon compte, ${account.profile().pseudo}` : 'Se connecter');
+}
+function watchAccount() {
+  paintAccountTab();
+  account.on(what => {
+    if (what === 'sync') { const el = $('#syncst'); if (el) el.dispatchEvent(new Event('paint')); return; }
+    if (what === 'user') { state.localBook = false; state.book = null; $$('[data-rate],[data-visit],[data-wish]').length && closePlace(); }
+    paintAccountTab();
+    mapx.refreshDots();
+    if (state.view === 'book' && !(what !== 'user' && state.book === 'me')) viewBook();
+  });
+  if (account.signedIn()) account.start().catch(() => {});   // l'app s'ouvre sans attendre la connexion
+}
+
 function viewBook() {
+  const tab0 = state.book || 'wish', ui = { placeField, segmented, guard, busy, openProfile: () => { state.book = 'me'; go('book'); }, refresh: () => { if (state.view === 'book') viewBook(); } };
+  if (account.enabled && !account.signedIn() && !state.localBook) {   // pas connecté : l'onglet sert à se connecter
+    loginView(ui, { onLocal: () => { state.localBook = true; viewBook(); } });
+    mapx.clearTrip(); mapx.showPlaces(activePlaces()); return;
+  }
+  if (account.signedIn() && tab0 === 'me') {
+    profileView(ui, tabs);
+    mapx.clearTrip(); mapx.showPlaces(activePlaces()); return;
+  }
   const trips = store.trips();
   const vis = store.visitedIds().map(id => placeById(id)).filter(Boolean).sort((a, b) => (store.visitedAt(b.id) || '').localeCompare(store.visitedAt(a.id) || ''));
   const wishes = store.wishedIds().map(id => placeById(id)).filter(Boolean);
-  const tab = state.book || 'wish';
+  const tab = tab0 === 'me' ? 'wish' : tab0;
   $('#panel').innerHTML = `
+    ${account.enabled && !account.signedIn() ? '<button type="button" class="btn ghost" id="tologin">← Se connecter ou s\'inscrire</button>' : ''}
     <div class="seg" id="btab"></div>
     ${tab === 'wish' ? `<section class="card">
       <h2>Envies d'y aller (${wishes.length})</h2>
@@ -980,7 +1015,8 @@ function viewBook() {
       <ul class="list">${vis.map(p => `<li><div class="li-main"><button type="button" class="nm link" data-pid="${esc(p.id)}">${esc(p.name)}</button><span class="meta">${esc(p.dep)} · visité le ${new Date(store.visitedAt(p.id)).toLocaleDateString('fr-FR')}</span>${controls(p.id)}</div></li>`).join('') || '<li class="empty">Cochez « Visité » sous le nom d\'un village pour le retrouver ici.</li>'}</ul>
     </section>`}
     <section class="card" id="trip" hidden></section>`;
-  segmented($('#btab'), [['wish', 'Envies'], ['trips', 'Itinéraires'], ['seen', 'Visités']], tab, k => { state.book = k; viewBook(); });
+  tabs(tab);
+  $('#tologin')?.addEventListener('click', () => { state.localBook = false; viewBook(); });
   $('#panel').onclick = e => {
     if (e.target.closest('.ctl')) return;
     const t = e.target.closest('[data-trip]');
@@ -1325,6 +1361,7 @@ async function boot() {
   watchUpdates();
   mapx.fitFrance();
   const slow = setTimeout(() => toast('Chargement des lieux…', 6000), 2500);
+  watchAccount();
   const descs = loadDescriptions();   // les descriptifs n'empêchent pas l'app de s'ouvrir
   await loadPlaces(() => toast('Réseau lent ou coupé : nouvel essai pour charger les lieux…', 8000));
   clearTimeout(slow);
@@ -1334,7 +1371,8 @@ async function boot() {
   // Puis la carte se cadre à environ 1 h 30 de route (≈ 100 km à vol d'oiseau par le plus rapide) autour de ma position, sans cercle (sauf si l'on a déjà commencé autre chose).
   locate().then(me => { if (state.view === 'around' && state.around.off && !found && !fiche) mapx.fitRadius(me, 100); }).catch(() => {});
   descs.then(() => {
-    const seeded = Object.entries(testBatches()).flatMap(([n, ids]) => store.seedVisited(`desc-test-${n}`, ids.filter(id => placeById(id))) ? ids : []);
+    // Lieux à tester : seulement sur les appareils qui les ont déjà eus ; un ami qui s'inscrit commence avec un carnet vide.
+    const seeded = account.enabled && !store.hasSeeds() ? [] : Object.entries(testBatches()).flatMap(([n, ids]) => store.seedVisited(`desc-test-${n}`, ids.filter(id => placeById(id))) ? ids : []);
     if (seeded.length) toast(`${seeded.length} nouveaux descriptifs à tester : ${seeded.map(id => placeById(id)?.name).filter(Boolean).join(', ')}. Ils sont dans Carnet › Visités (décochez « Visité » ensuite si vous voulez).`, 10000);
     else if (!store.settings().orsKey) toast('Bienvenue ! Ajoutez votre clé OpenRouteService dans les réglages (⚙) pour calculer les itinéraires.', 7000);
   });

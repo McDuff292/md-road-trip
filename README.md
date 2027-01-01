@@ -116,3 +116,9 @@ Points au centre des communes, outre-mer non couvert. Le poids de chaque réseau
 - Grand ajout (comptes utilisateur, navigation…) : numéro suivant, en `.0` (19.0).
 - Améliorations de l'interface, retouches et corrections : `.1`, `.2`, etc. (19.1, 19.2).
 - À chaque mise en ligne : changer `VERSION` dans `js/main.js` et `sw.js`, et ajouter la ligne au journal des versions (Notion). Les lots de descriptifs de la nuit ne changent pas le numéro.
+
+## Comptes (v19)
+
+- `js/account.js` : connexion, inscription avec code d'invitation, profil, envoi et fusion du carnet ; `js/compte.js` : les écrans ; `js/firebase-config.js` : le projet Firebase (`null` = pas de comptes, tout reste sur l'appareil).
+- `firebase/firestore.rules` : règles de sécurité à coller dans la console Firebase. Chacun n'accède qu'à ses données ; un code d'invitation sert une seule fois.
+- `vendor/firebase/` : bibliothèque réduite, chargée seulement quand on se connecte.

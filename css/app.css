@@ -420,3 +420,22 @@ button.pv-t[aria-pressed=false] { opacity: .58; }
 /* ---------- v18.13 : le nom de la visite sous la durée d'une autre route ---------- */
 .alt-lbl { text-align: center; }
 .alt-lbl small { display: block; font-size: 11px; font-weight: 600; max-width: 130px; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- v19 : compte ---------- */
+input[type=email] { width: 100%; height: 46px; padding: 0 12px; font-size: 16px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); }
+.ac-f select { width: 100%; height: 46px; padding: 0 10px; font: inherit; font-size: 16px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); }
+#tab-me span { max-width: 82px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ac-or { display: flex; align-items: center; gap: 10px; margin: 16px 0 8px; color: var(--mute); font-size: 13px; }
+.ac-or::before, .ac-or::after { content: ''; flex: 1; border-top: 1px solid var(--line); }
+.ac-err { color: #b3261e; font-weight: 600; margin: 8px 0 0; }
+@media (prefers-color-scheme: dark) { .ac-err { color: #ff9b91; } }
+.ac-note { background: var(--panel); border-radius: 12px; padding: 10px 12px; font-size: 14px; margin: 0 0 12px; }
+.car { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
+.car label { flex: 1; display: flex; gap: 10px; align-items: center; min-height: 44px; cursor: pointer; }
+.car input[type=radio] { width: 20px; height: 20px; accent-color: var(--accent); flex: none; }
+.car small { display: block; color: var(--mute); }
+.inv { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-top: 1px solid var(--line); }
+.inv div { flex: 1; min-width: 0; }
+.inv code { font-size: 15px; font-weight: 700; letter-spacing: .04em; }
+.inv small { display: block; color: var(--mute); }
+@media (prefers-color-scheme: dark) { .mini.danger { color: #ff9b91; } }

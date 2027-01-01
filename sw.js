@@ -3,11 +3,12 @@
 // - Fichiers de l'app : toujours ceux de la version installée, d'un seul bloc (jamais un mélange de deux versions).
 //   Une nouvelle version s'installe en arrière-plan ; js/main.js recharge alors la page (voir watchUpdates).
 // - Données (data/) : la copie gardée tout de suite, puis mise à jour en arrière-plan pour la fois suivante.
-const VERSION = 'mdrt-v18.13';
+const VERSION = 'mdrt-v19.0';
 const DATA = 'mdrt-data', EXT = 'mdrt-ext';   // gardés d'une version à l'autre
 const CORE = [
   'index.html', 'css/app.css', 'manifest.webmanifest', 'vendor/leaflet/leaflet.js', 'vendor/leaflet/leaflet.css',
   'js/main.js', 'js/util.js', 'js/store.js', 'js/data.js', 'js/ors.js', 'js/planner.js', 'js/map.js', 'js/wiki.js', 'js/export.js', 'js/drawer.js', 'js/weather.js',
+  'js/account.js', 'js/compte.js', 'js/firebase-config.js', 'vendor/firebase/firebase.js',
   'icons/icon-192.png', 'icons/icon-512.png'
 ];
 const CORE_DATA = ['data/lieux.json', 'data/descriptions.json'];

@@ -1,0 +1,39 @@
+// Règles de sécurité de la base (à coller dans Firebase › Firestore › Règles).
+// Chacun ne lit et n'écrit que ses propres données. Créer un compte demande un code d'invitation jamais utilisé.
+// Remplacer ADMIN_EMAIL par l'adresse de la personne qui gère les codes (ne pas la publier ici).
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function me(uid) { return request.auth != null && request.auth.uid == uid; }
+    function adminEmail() { return request.auth != null && request.auth.token.email == 'ADMIN_EMAIL'; }
+    function admin() { return adminEmail() && request.auth.token.email_verified == true; }
+    function user(uid) { return /databases/$(db)/documents/users/$(uid); }
+    function invite(code) { return /databases/$(db)/documents/invites/$(code); }
+
+    match /invites/{code} {
+      allow get: if true;                       // vérifier un code que l'on connaît déjà
+      allow list, delete: if admin();
+      allow create: if admin() && request.resource.data.usedBy == null;
+      // Un code sert une seule fois, en même temps que la création du compte.
+      allow update: if request.auth != null && resource.data.usedBy == null
+        && request.resource.data.usedBy == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['usedBy', 'usedAt'])
+        && !exists(user(request.auth.uid)) && getAfter(user(request.auth.uid)).data.code == code;
+    }
+
+    match /users/{uid} {
+      allow read, delete: if me(uid);
+      allow create: if me(uid) && request.resource.data.pseudo is string && request.resource.data.pseudo.size() <= 24
+        && (adminEmail() || (request.resource.data.code is string
+          && get(invite(request.resource.data.code)).data.usedBy == null
+          && getAfter(invite(request.resource.data.code)).data.usedBy == uid));
+      allow update: if me(uid) && request.resource.data.code == resource.data.code
+        && request.resource.data.pseudo is string && request.resource.data.pseudo.size() <= 24;
+
+      match /{part}/{id} {                       // carnet et itinéraires
+        allow read, delete: if me(uid);
+        allow create, update: if me(uid) && exists(user(uid)) && part in ['data', 'trips'];
+      }
+    }
+  }
+}
