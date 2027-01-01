@@ -13,7 +13,7 @@ let weather = null;
 let drawer = null, sheet = null;   // volets du téléphone : liste et fiche
 import { navButtons, googlePlace, printRoadbook, trimIntro } from './export.js';
 
-export const VERSION = '2026-12-31 · 18';
+export const VERSION = '2026-12-31 · 18.0';
 
 const state = {
   view: 'route',

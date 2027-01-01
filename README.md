@@ -110,3 +110,9 @@ Points au centre des communes, outre-mer non couvert. Le poids de chaque réseau
 - Hébergements et restaurants près des étapes du soir.
 - Jardins remarquables, sites UNESCO, points d'intérêt à l'intérieur des villages.
 - Descriptifs maison pour tous les lieux.
+
+## Numéros de version
+
+- Nouvelles fonctions : numéro suivant, en `.0` (19.0).
+- Chaque série de retouches ou de corrections sur ces mêmes fonctions : `.1`, `.2`, etc. (19.1, 19.2).
+- À chaque mise en ligne : changer `VERSION` dans `js/main.js` et `sw.js`, et ajouter la ligne au journal des versions (Notion). Les lots de descriptifs de la nuit ne changent pas le numéro.
