@@ -13,7 +13,7 @@ let weather = null;
 let drawer = null, sheet = null;   // volets du téléphone : liste et fiche
 import { navButtons, printRoadbook, trimIntro } from './export.js';
 
-export const VERSION = '2027-01-01 · 18.12';
+export const VERSION = '2027-01-01 · 18.13';
 
 const state = {
   view: 'route',
@@ -377,7 +377,7 @@ function tripHtml(trip, { alts = false, saved = false, back = false } = {}) {
     </li>`;
   }).join('');
   // Route alternative choisie : on envoie aussi son point de passage, sinon l'app de navigation reprendrait la plus rapide.
-  const exp = trip.pass && !trip.stops.length ? [trip.A, trip.pass, trip.B] : pts;
+  const exp = trip.pass && !trip.stops.length ? [trip.A, trip.pass, trip.B] : pts;   // trip.pass : anciens trajets du carnet
   const actions = `
     <div class="acts">
       ${saved ? '' : '<button type="button" class="btn primary" data-act="save">Enregistrer dans le carnet</button>'}
@@ -506,21 +506,26 @@ async function computeRoute() {
     $('#retry')?.addEventListener('click', () => runRoute());
     throw e;
   }
-  if (r.alts) r.alts.trips = { [r.alts.sel]: r.trip };   // les autres sont à redécouper avec ces réglages
+  // L'utilisateur a pris pour arrêt la visite d'une autre route : on en cherche d'autres.
+  if (r.alts && !r.alts.sel && r.alts.routes.some(x => x.own && r.trip.stops.some(q => q.placeId === x.own.placeId))) r.alts = null;
+  if (r.alts) {   // les autres routes restent valables si le découpage n'a pas changé ; sinon elles sont à redécouper
+    const o = r.trip.opts, same = Object.entries(r.alts.trips).filter(([, t]) => t.opts.mode === o.mode && t.opts.value === o.value);
+    r.alts.trips = { ...Object.fromEntries(same), [r.alts.sel]: r.trip };
+  }
   renderRoute(true);
   if (!r.alts) loadAlts(key);
 }
 
 /* Routes alternatives : calculées après l'itinéraire principal, pour que celui-ci s'affiche tout de suite. */
-const altKey = () => { const r = state.route, s = store.settings(); return JSON.stringify([r.A, r.B, ...r.vias].map(p => p && [p.lat, p.lon]).concat([s.avoid, s.slowFactor])); };
+const altKey = () => { const r = state.route, s = store.settings(); return JSON.stringify([r.A, r.B, ...r.vias].map(p => p && [p.lat, p.lon]).concat([s.avoid, s.slowFactor, r.mode === 'n' && r.value.n < 1])); };
 async function loadAlts(key) {
   const r = state.route, trip = r.trip;
   r.alts = { key, routes: [], sel: 0, trips: { 0: trip }, loading: true };
   const mine = r.alts;
   renderAlts();
   let res;
-  try { res = await altRoutes({ A: r.A, B: r.B, vias: r.vias }); } catch (e) { res = { routes: [], error: e }; }
-  mine.loading = false; mine.routes = res.routes; mine.error = res.error?.message || null;
+  try { res = await altRoutes({ A: r.A, B: r.B, vias: r.vias, trip }); } catch (e) { res = { routes: [], trips: [], error: e }; }
+  mine.loading = false; mine.routes = res.routes; res.trips.forEach((t, i) => { mine.trips[i] ??= t; }); mine.error = res.error?.message || null;
   if (r.alts === mine && state.view === 'route') renderAlts(true);
 }
 /** Durée d'une route : exacte si ses arrêts sont calculés, sinon estimée avec les mêmes détours que la route affichée. */
@@ -537,12 +542,12 @@ function renderAlts(fit = false) {
   const al = state.route.alts, el = $('#alts');
   if (!al || !el) return;
   if (al.loading) { el.innerHTML = '<p class="hint">Recherche de deux autres routes…</p>'; mapx.showAlts([]); return; }
-  if (al.routes.length < 2) { el.innerHTML = `<p class="hint">${al.error ? `Autres routes non calculées. ${esc(al.error)}` : 'Pas d\'autre route assez différente pour ce trajet.'}</p>`; mapx.showAlts([]); return; }
+  if (al.routes.length < 2) { el.innerHTML = `<p class="hint">${al.error ? `Autres routes non calculées. ${esc(al.error)}` : 'Pas d\'autre route avec une visite qui vaille le détour.'}</p>`; mapx.showAlts([]); return; }
   const T = al.routes.map((_, i) => altTime(i)), tx = t => (t.about ? '≈ ' : '') + hm(t.hours);
   el.innerHTML = `<span class="lbl">${al.routes.length} routes possibles</span><div class="alt-l">${al.routes.map((x, i) =>
-    `<button type="button" class="alt-b" data-ri="${i}" aria-pressed="${i === al.sel}" style="--c:${altColor(i)}"><i></i><b>${tx(T[i])}</b><span>${km(T[i].km)}</span><small>${x.pass ? `par ${esc(x.pass.name)}` : 'la plus directe'}</small></button>`).join('')}</div>`;
+    `<button type="button" class="alt-b" data-ri="${i}" aria-pressed="${i === al.sel}" style="--c:${altColor(i)}"><i></i><b>${tx(T[i])}</b><span>${km(T[i].km)}</span><small>${x.own ? `visite de ${esc(x.own.name)}` : 'la plus directe'}</small></button>`).join('')}</div>`;
   el.onclick = e => { const b = e.target.closest('[data-ri]'); if (b) pickAlt(+b.dataset.ri); };
-  mapx.showAlts(al.routes.map((x, i) => ({ coords: al.trips[i]?.coords || x.coords, label: tx(T[i]), selected: i === al.sel, color: altColor(i) })), { fit, onPick: pickAlt, pins: [state.route.trip.A, ...state.route.trip.stops, state.route.trip.B] });
+  mapx.showAlts(al.routes.map((x, i) => ({ coords: al.trips[i]?.coords || x.coords, label: tx(T[i]), stop: x.own, selected: i === al.sel, color: altColor(i) })), { fit, onPick: pickAlt, pins: [state.route.trip.A, ...state.route.trip.stops, state.route.trip.B, ...al.routes.map(x => x.own).filter(Boolean)] });
 }
 /** Choisit une des routes : ses arrêts sont calculés le long de son tracé. */
 function pickAlt(i) {

@@ -107,13 +107,6 @@ export async function route(points, { times = false, avoid } = {}) {
   return parseRoute(f, points, times);
 }
 
-/** Jusqu'à 3 routes différentes entre deux points (limite d'ORS : 100 km). La première est la plus rapide. */
-export async function alternatives(A, B) {
-  const body = { ...routeBody([A, B], true), alternative_routes: { target_count: 3, share_factor: 0.6, weight_factor: 1.7 } };
-  const j = await call('/v2/directions/driving-car/geojson', body);
-  return (j.features || []).map(f => parseRoute(f, [A, B], true));
-}
-
 /** Durées et distances depuis `from` vers chaque point de `to` (max. 3 499). */
 export async function matrix(from, to) {
   const locs = [from, ...to].map(p => [+p.lon.toFixed(5), +p.lat.toFixed(5)]);

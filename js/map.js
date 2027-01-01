@@ -2,6 +2,7 @@
 /* global L */
 import { LABELS } from './data.js';
 import * as store from './store.js';
+import { esc } from './util.js';
 
 export const GREEN = '#0f4d2f';
 export const TRIP_COLORS = ['#16833f', '#1d5fd1', '#d9480f', '#8e2fa0'];   // vert, bleu, orange, violet : une couleur fixe par route ou par boucle
@@ -272,8 +273,10 @@ export function showAlts(routes, { fit = false, onPick, pins = [] } = {}) {
       L.polyline(lines[i], { color: r.color, weight: 26, opacity: 0 }).on('click', pick).addTo(altLayer).bringToBack();   // facile à toucher au doigt
       L.polyline(lines[i], { color: r.color, weight: 4.5, opacity: 0.9, interactive: false }).addTo(altLayer).bringToBack();
       L.polyline(lines[i], { color: '#fffaf0', weight: 7.5, opacity: 0.9, interactive: false }).addTo(altLayer).bringToBack();
+      // La visite qui justifie cette route : un rond à sa couleur, avec son nom sous la durée.
+      if (r.stop) L.circleMarker([r.stop.lat, r.stop.lon], { radius: 8, color: '#fffaf0', weight: 3, fillColor: r.color, fillOpacity: 1, bubblingMouseEvents: false }).on('click', pick).addTo(altLayer);
     }
-    return L.marker(lines[i][lines[i].length >> 1], { zIndexOffset: 1500, keyboard: false, icon: L.divIcon({ className: 'alt-w', iconSize: [0, 0], html: `<span class="alt-lbl${r.selected ? ' on' : ''}" style="--c:${r.color}">${r.label}</span>` }) }).on('click', pick).addTo(altLayer);
+    return L.marker(lines[i][lines[i].length >> 1], { zIndexOffset: 1500, keyboard: false, icon: L.divIcon({ className: 'alt-w', iconSize: [0, 0], html: `<span class="alt-lbl${r.selected ? ' on' : ''}" style="--c:${r.color}">${r.label}${r.stop && !r.selected ? `<small>${esc(r.stop.name)}</small>` : ''}</span>` }) }).on('click', pick).addTo(altLayer);
   });
   if (!routes.length) return;
   const thinned = lines.map(l => l.filter((_, i) => i % Math.max(1, Math.floor(l.length / 200)) === 0));
