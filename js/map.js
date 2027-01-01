@@ -121,7 +121,7 @@ export function showTrip(trip, { fit = true, onStopClick, color, weight } = {}) 
   routeLayer.clearLayers(); hiLayer.clearLayers(); altLayer.clearLayers();
   if (!trip) return;
   const line = drawTrip(trip, { onStopClick, color, weight });
-  if (fit) map.fitBounds(L.latLngBounds(line), pad(30));
+  if (fit) fitTo(L.latLngBounds(line), pad(30));
 }
 
 /** Plusieurs propositions à la fois, une couleur chacune ; celle choisie passe au premier plan. */
@@ -130,7 +130,7 @@ export function showTrips(trips, { selected = -1, fit = true, onPick, onStopClic
   const bounds = [];
   trips.forEach((t, i) => { if (i !== selected) bounds.push(...drawTrip(t, { color: TRIP_COLORS[i % 4], weight: selected < 0 ? 4 : 3, opacity: selected < 0 ? 0.85 : 0.35, markers: false, onLineClick: () => onPick?.(i), onHover: h => onHover?.(h ? i : -1) })); });
   if (selected >= 0) bounds.push(...drawTrip(trips[selected], { color: TRIP_COLORS[selected % 4], weight: 5, onStopClick }));
-  if (fit && bounds.length) map.fitBounds(L.latLngBounds(bounds), pad(24));
+  if (fit && bounds.length) fitTo(L.latLngBounds(bounds), pad(24));
 }
 
 export function showMe(pos, radiusKm, { fit = true, keepHighlight = false, onResize, label } = {}) {
@@ -154,17 +154,32 @@ export function showMe(pos, radiusKm, { fit = true, keepHighlight = false, onRes
       });
       h.on('dragend', () => onResize(km));
     }
-    if (fit) map.fitBounds(c.getBounds(), pad(10));
+    if (fit) fitTo(circleBounds(c), pad(10));
   } else if (fit) map.setView([pos.lat, pos.lon], 9);
 }
+
+/** Cadre la carte. Leaflet ignore sans rien dire un cadrage demandé pendant un zoom animé : on attend alors la fin du zoom. */
+let fitWait = null;
+function fitTo(b, opts) {
+  if (fitWait) { map.off('zoomend', fitWait); fitWait = null; }
+  if (!map._animatingZoom) { map.fitBounds(b, opts); return; }
+  fitWait = () => { fitWait = null; setTimeout(() => fitTo(b, opts)); };
+  map.once('zoomend', fitWait);
+}
+
+/** Cadre d'un cercle calculé en mètres : celui de Leaflet est faux tant que la carte est en train de zoomer. */
+const circleBounds = c => c.getLatLng().toBounds(c.getRadius() * 2);
 
 /** Cadre ce qui est dessiné : 'route' (itinéraire ou boucles) ou 'zone' (cercle d'Autour de moi). Renvoie false s'il n'y a rien. */
 export function fitWhat(what) {
   const b = L.latLngBounds([]);
-  (what === 'route' ? [routeLayer, altLayer] : [meLayer]).forEach(g => g.eachLayer(l => { if (l.getBounds) b.extend(l.getBounds()); else if (l.getLatLng) b.extend(l.getLatLng()); }));
+  (what === 'route' ? [routeLayer, altLayer] : [meLayer]).forEach(g => g.eachLayer(l => { if (l instanceof L.Circle) b.extend(circleBounds(l)); else if (l.getBounds) b.extend(l.getBounds()); else if (l.getLatLng) b.extend(l.getLatLng()); }));
   if (!b.isValid()) return false;
-  map.fitBounds(b, pad(16)); return true;
+  fitTo(b, pad(16)); return true;
 }
+
+export const fitFrance = () => fitTo([[42.2, -4.9], [51.1, 8.3]], { ...pad(0), animate: false });
+export function fitPlaces(list) { if (list.length) fitTo(L.latLngBounds(list.map(p => [p.lat, p.lon])), { ...pad(30), maxZoom: 10 }); }
 
 /** Centre un lieu dans la partie visible de la carte (sous la barre de recherche, au-dessus du volet). */
 export function centerOn(p, zoom = map.getZoom(), animate = true) {
@@ -172,7 +187,7 @@ export function centerOn(p, zoom = map.getZoom(), animate = true) {
   const pt = map.project([p.lat, p.lon], zoom).add([0, (padB - top) / 2]);
   map.setView(map.unproject(pt, zoom), zoom, { animate });
 }
-const topInset = () => { const el = map.getContainer().querySelector('.msearch'), c = el?.querySelector('.cats'); return c ? el.offsetTop + c.offsetTop + c.offsetHeight + 46 : 0; };   // + 46 : ligne météo et croix
+const topInset = () => { const el = map.getContainer().querySelector('.msearch'), c = el?.querySelector('.cats'); return c ? el.offsetTop + c.offsetTop + c.offsetHeight + 46 : 0; };   // + 46 : ligne météo
 
 /**
  * Met un lieu en évidence sans bouger la carte : trait depuis le départ (ou vrai tracé s'il est fourni).
@@ -243,7 +258,7 @@ export function showAlts(routes, { fit = false, onPick } = {}) {
     placed.push(at);
     L.marker(at, { zIndexOffset: 1500, keyboard: false, icon: L.divIcon({ className: 'alt-w', iconSize: [0, 0], html: `<span class="alt-lbl${r.selected ? ' on' : ''}" style="--c:${r.color}">${r.label}</span>` }) }).on('click', pick).addTo(altLayer);
   });
-  if (fit && all.isValid()) map.fitBounds(all, pad(30));
+  if (fit && all.isValid()) fitTo(all, pad(30));
 }
 /**
  * Où poser l'étiquette d'un tracé : loin des autres routes, et jamais sur une étiquette déjà posée.

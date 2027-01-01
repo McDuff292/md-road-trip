@@ -13,7 +13,7 @@ let weather = null;
 let drawer = null, sheet = null;   // volets du téléphone : liste et fiche
 import { navButtons, googlePlace, printRoadbook, trimIntro } from './export.js';
 
-export const VERSION = '2027-01-01 · 18.1';
+export const VERSION = '2027-01-01 · 18.2';
 
 const state = {
   view: 'route',
@@ -91,25 +91,32 @@ async function remoteSuggest(q, have = []) {
   } catch { return []; }   // la recherche locale suffit
 }
 
-let clearSearch = () => {};
-/** Croix sur la carte : annule la fonction en cours (itinéraire, zone ou boucles) et rend tous les lieux. */
-const MODE_OFF = { route: 'Annuler l\'itinéraire', around: 'Annuler Autour de moi', loop: 'Annuler les boucles' };
-function syncCancel() {
-  const b = $('.ms-off'), v = state.view; if (!b) return;
-  b.hidden = !((v === 'route' && state.route.trip) || (v === 'around' && state.around.pos && !state.around.off) || (v === 'loop' && state.loop.proposals.length));
-  if (MODE_OFF[v]) b.innerHTML = `<span aria-hidden="true">✕</span> ${MODE_OFF[v]}`;
+let found = null;   // lieu cherché, affiché sur la carte
+/** Ce que la barre de recherche affiche au repos : le lieu cherché, sinon celui de la fonction en cours. */
+function activeName() {
+  const v = state.view, name = p => p.me ? 'Ma position' : p.name;
+  if (found) return found.name;
+  if (v === 'route' && state.route.B && (state.route.trip || state.route.computing)) return name(state.route.B);
+  if (v === 'around' && state.around.pos && !state.around.off) return name(state.around.pos);
+  if (v === 'loop' && state.loop.proposals.length && state.loop.home) return name(state.loop.home);
+  return '';
 }
+let syncBar = () => {};
+/** Croix de la barre : retire le lieu cherché et annule la fonction en cours (itinéraire, zone ou boucles) ; tous les lieux reviennent. */
 function cancelMode() {
   const v = state.view;
-  closePlace();
+  found = null; closePlace();
   if (v === 'route') Object.assign(state.route, { B: null, vias: [], overrides: {}, trip: null, alts: null });
-  else if (v === 'around') Object.assign(state.around, { res: null, hi: null, off: true });
+  else if (v === 'around') Object.assign(state.around, { res: null, hi: null, off: true, pos: state.around.pos?.me ? state.around.pos : null });
   else if (v === 'loop') Object.assign(state.loop, { proposals: [], sel: -1 });
-  VIEWS[v]();
-  mapx.showPlaces(activePlaces());
-  if (isPhone()) drawer.set('mini');
-  syncCancel();
+  if (v in { route: 1, around: 1, loop: 1 }) {
+    VIEWS[v]();
+    mapx.showPlaces(activePlaces());
+    if (isPhone()) drawer.set('mini');
+  }
+  markTab(); syncBar();
 }
+const showFoundPlace = () => { mapx.highlight(found, null, { onClick: () => tapPlace(found) }); placeHl = true; };
 
 /** Barre de recherche en haut de la carte : chercher un lieu, le voir sur la carte, puis fiche / autour d'ici / y aller. */
 function mapSearch() {
@@ -127,15 +134,19 @@ function mapSearch() {
     </div>
     <div class="cats" role="group" aria-label="Ce que je veux voir">${CATS.map(c => `<button type="button" class="cat" data-cat="${c.k}" aria-pressed="${!!(store.settings().cats || {})[c.k]}"${c.labels.length ? '' : ' data-soon'}>${c.icon} ${c.name}</button>`).join('')}</div>
     <ul role="listbox" hidden></ul>
-    <div class="ms-low"><div class="wx" hidden></div><button type="button" class="ms-off" hidden></button></div>`;
+    <div class="wx" hidden></div>`;
   mapx.addOverlay(box);
   weather = makeWeather($('.wx', box));
   const inp = $('input', box), ul = $('ul[role=listbox]', box), x = $('.ms-x', box);
-  $('.ms-off', box).onclick = cancelMode;
-  let items = [], cur = -1, seq = 0, shown = false;   // shown : un résultat est affiché sur la carte
+  document.addEventListener('pointerdown', e => { if (!e.target.closest?.('.wx')) weather.close(); }, true);   // toucher ailleurs referme la météo
+  let items = [], cur = -1, seq = 0;
   const render = () => { ul.innerHTML = items.map((it, i) => `<li role="option" data-i="${i}" aria-selected="${i === cur}"><span>${esc(it.name)}</span><small>${esc(it.detail || '')}</small></li>`).join(''); ul.hidden = !items.length; };
-  const clear = () => { seq++; shown = false; inp.value = ''; items = []; render(); x.hidden = true; };
-  clearSearch = () => { if (shown) clear(); };
+  syncBar = () => {   // pas pendant qu'on tape
+    if (document.activeElement === inp) return;
+    seq++; items = []; render();
+    inp.value = activeName(); x.hidden = !inp.value;
+    x.setAttribute('aria-label', inp.value ? `Annuler ${inp.value}` : 'Effacer');
+  };
   const lookup = debounce(async () => {
     const q = inp.value.trim(), my = ++seq;
     x.hidden = !inp.value;
@@ -145,13 +156,13 @@ function mapSearch() {
     if (my === seq && extra.length) { items = [...items, ...extra].slice(0, 10); render(); }
   }, 180);
   const choose = it => {
-    closePlace(); clear(); inp.blur();
+    found = null; closePlace(); inp.blur();
     const p = (it.placeId && placeById(it.placeId)) || { name: it.name, dep: DEPS[it.dep] || it.dep || '', lat: it.lat, lon: it.lon, labels: [] };
     mapx.clearFound();
     // Le lieu s'affiche sur la carte ; sa fiche ne s'ouvre qu'en touchant son rond (ou son nom).
-    inp.value = it.name; x.hidden = false; shown = true;
+    found = p; syncBar();
     if (isPhone()) drawer.set('mini');
-    mapx.highlight(p, null, { onClick: () => tapPlace(p) }); placeHl = true;
+    showFoundPlace();
     mapx.centerOn(p, 10);   // assez large pour situer le lieu dans sa région
     weather?.set(p);
   };
@@ -160,11 +171,16 @@ function mapSearch() {
     if (e.key === 'ArrowDown' && items.length) { cur = (cur + 1) % items.length; render(); e.preventDefault(); }
     else if (e.key === 'ArrowUp' && items.length) { cur = (cur - 1 + items.length) % items.length; render(); e.preventDefault(); }
     else if (e.key === 'Enter') { e.preventDefault(); if (items[cur]) choose(items[cur]); }
-    else if (e.key === 'Escape') { clear(); inp.blur(); }
+    else if (e.key === 'Escape') inp.blur();
   });
-  inp.addEventListener('blur', () => setTimeout(() => { ul.hidden = true; }, 150));
-  inp.addEventListener('focus', () => { if (items.length) ul.hidden = false; if (shown) inp.select(); });
-  x.onclick = () => { if (shown) { clear(); closePlace(); } else { clear(); inp.focus(); } };
+  inp.addEventListener('blur', () => setTimeout(() => { ul.hidden = true; if (activeName()) syncBar(); }, 150));
+  inp.addEventListener('focus', () => { if (items.length) ul.hidden = false; if (inp.value) inp.select(); });
+  let typing = false;   // texte en cours de frappe : la croix l'efface, sans annuler la fonction en cours
+  x.addEventListener('pointerdown', e => { typing = document.activeElement === inp && inp.value !== activeName(); if (typing) e.preventDefault(); });
+  x.onclick = () => {
+    if (typing || !activeName()) { typing = false; seq++; items = []; render(); inp.value = ''; x.hidden = true; inp.focus(); }
+    else { inp.blur(); cancelMode(); }
+  };
   $('[data-ms="settings"]', box).onclick = () => go('settings');
   $('[data-ms="me"]', box).onclick = () => locate().then(me => { mapx.centerOn(me, Math.max(mapx.zoom(), 10)); if (state.view !== 'around') mapx.showMe(me, 0, { fit: false }); })
     .catch(e => toast(e.message || 'Position indisponible.'));
@@ -185,6 +201,7 @@ function mapSearch() {
 function placeAction(a, where, p) {
   if (!a) return;
   weather?.close();
+  if (a !== 'fiche') found = null;
   if (a === 'fiche') openPlace(p, { from: state.view === 'around' ? state.around.pos : null });
   else if (a === 'around') { mapx.clearFound(); closePlace(); Object.assign(state.around, { pos: { name: where.name, dep: where.dep, lat: where.lat, lon: where.lon }, res: null, hi: null, autoDone: true }); go('around'); runAround(); }
   else if (a === 'go') {
@@ -437,12 +454,17 @@ async function computeRoute() {
   busy(true, 'Calcul de l\'itinéraire…');
   const out = $('#out'); if (out) { out.hidden = false; out.innerHTML = `<h2>${esc(r.A.me ? 'Ma position' : r.A.name)} → ${esc(r.B.name)}</h2><p class="hint">Calcul de l'itinéraire par les petites routes…</p>`; }
   store.setLastRoute({ A: r.A, B: r.B, vias: r.vias, mode: r.mode, value: r.value });
+  r.computing = true; syncBar();
   const key = altKey();
   if (r.alts?.key !== key) r.alts = null;
   const base = r.alts?.sel ? r.alts.routes[r.alts.sel] : undefined;
   try {
-    r.trip = await planRoute({ A: r.A, B: r.B, vias: r.vias, mode: r.mode, value: r.value[r.mode], base }, r.overrides);
+    const t = await planRoute({ A: r.A, B: r.B, vias: r.vias, mode: r.mode, value: r.value[r.mode], base }, r.overrides);
+    r.computing = false;
+    if (!r.B) return;   // annulé entre-temps
+    r.trip = t;
   } catch (e) {
+    r.computing = false; syncBar();
     if (out) out.innerHTML = `<h2>Itinéraire non calculé</h2><p class="hint warn">${esc(e.message || 'Erreur inconnue')}</p><button type="button" class="btn primary" id="retry">Réessayer</button>`;
     $('#retry')?.addEventListener('click', () => runRoute());
     throw e;
@@ -481,7 +503,7 @@ function renderAlts(fit = false) {
   if (al.routes.length < 2) { el.innerHTML = `<p class="hint">${al.error ? `Autres routes non calculées. ${esc(al.error)}` : 'Pas d\'autre route assez différente pour ce trajet.'}</p>`; mapx.showAlts([]); return; }
   const T = al.routes.map((_, i) => altTime(i)), tx = t => (t.about ? '≈ ' : '') + hm(t.hours);
   el.innerHTML = `<span class="lbl">${al.routes.length} routes possibles</span><div class="alt-l">${al.routes.map((x, i) =>
-    `<button type="button" class="alt-b" data-ri="${i}" aria-pressed="${i === al.sel}" style="--c:${altColor(i)}"><i></i><b>${tx(T[i])}</b><span>${km(T[i].km)}</span><small>${x.pass ? `par ${esc(x.pass.name)}` : 'la plus rapide'}</small></button>`).join('')}</div>`;
+    `<button type="button" class="alt-b" data-ri="${i}" aria-pressed="${i === al.sel}" style="--c:${altColor(i)}"><i></i><b>${tx(T[i])}</b><span>${km(T[i].km)}</span><small>${x.pass ? `par ${esc(x.pass.name)}` : 'la plus directe'}</small></button>`).join('')}</div>`;
   el.onclick = e => { const b = e.target.closest('[data-ri]'); if (b) pickAlt(+b.dataset.ri); };
   mapx.showAlts(al.routes.map((x, i) => ({ coords: al.trips[i]?.coords || x.coords, label: tx(T[i]), selected: i === al.sel, color: altColor(i) })), { fit, onPick: pickAlt });
 }
@@ -511,7 +533,7 @@ function renderRoute(fit = false) {
   out.hidden = false;
   out.innerHTML = `<h2>${esc(r.A.me ? 'Ma position' : r.A.name)} → ${esc(r.B.me ? 'Ma position' : r.B.name)}</h2><p class="hint" style="margin:0 0 6px">${target}</p>${warn}<div id="alts"></div>` + tripHtml(t, { alts: true });
   bindTrip(out, t, { onAlt: (i, pid) => { for (const k of Object.keys(r.overrides)) if (+k > i) delete r.overrides[k]; r.overrides[i] = pid; closePlace(); runRoute(); } });
-  syncCancel();
+  syncBar();
   mapx.showPlaces(activePlaces(), true);
   const look = { color: altColor(r.alts?.sel || 0), weight: 7 };
   mapx.showTrip(t, { ...look, fit, onStopClick: (p, i) => openPlace(p, { from: i > 0 ? [t.A, ...t.stops][i - 1] : null }) });
@@ -566,7 +588,7 @@ function viewAround() {
     const n = Object.values(store.settings().labels).filter(Boolean).length;
     $('#asum').textContent = `${a.pos ? (a.pos.me ? (a.pos.sim ? `${a.pos.name} (simulée)` : 'Ma position') : a.pos.name) : 'Choisir un départ'} · ${a.limit === 'h' ? hm(a.maxH) : km(a.maxKm)} · ${n} label${n > 1 ? 's' : ''}`;
   };
-  const drawZone = fit => { a.off = false; syncCancel(); if (a.pos) weather?.set(a.pos);
+  const drawZone = fit => { a.off = false; markTab(); syncBar(); if (a.pos) weather?.set(a.pos);
     if (a.pos) mapx.showMe(a.pos, aroundRadius(a), { fit, keepHighlight: !!a.hi, ...zoneOpts(a) }); };
   sync();
   $('#maxh').oninput = e => { a.maxH = +e.target.value; a.limit = 'h'; sync(); drawZone(false); };
@@ -577,7 +599,7 @@ function viewAround() {
   if (a.res) renderAround(false);
   else if (a.off && a.pos) { weather?.set(a.pos); mapx.showMe(a.pos, 0, { fit: false }); mapx.showPlaces(activePlaces()); }   // annulé par la croix
   else if (a.pos) { drawZone(true); autoAround(); }
-  else locate().then(p => { a.pos = p; viewAround(); }).catch(() => {});
+  else locate().then(p => { a.pos = p; if (state.view === 'around') viewAround(); }).catch(() => {});
 }
 
 /** À l'ouverture de l'app : lance tout seul la recherche autour de la position (une fois). */
@@ -592,10 +614,12 @@ function autoAround() {
 function runAround() {
   const a = state.around;
   if (!a.pos) { toast('Choisissez un point de départ ou utilisez votre position.'); return; }
-  a.off = false; syncCancel();
+  a.off = false; markTab(); syncBar();
   guard(async () => {
     busy(true, 'Calcul des temps de trajet…');
-    a.res = await aroundMe(a.pos, a.limit === 'h' ? a.maxH : Infinity, a.limit === 'km' ? a.maxKm : null);
+    const res = await aroundMe(a.pos, a.limit === 'h' ? a.maxH : Infinity, a.limit === 'km' ? a.maxKm : null);
+    if (a.off) return;   // annulé entre-temps
+    a.res = res;
     a.res.limit = a.limit; a.res.value = a.limit === 'h' ? a.maxH : a.maxKm;
     a.hi = null;
     if (isPhone()) { drawer.set('mini'); const f = $('#aform'); if (f) f.open = false; }
@@ -622,14 +646,19 @@ function pickAround(id, { scroll = false, fromMap = false } = {}) {
 /* Route précise d'un point à un lieu, avec les options de l'utilisateur. Gardée en mémoire : la fiche, la carte et
    le survol partagent le même calcul. Entrée : { busy, done, r: route, err: 'nokey' ou message }. */
 const roads = new Map();
-function road(from, p, { retry = false } = {}) {
+/* Deux trajets par lieu : le plus rapide, et le tranquille, sans autoroute ni péage. Les ferries suivent les réglages. */
+const fastAvoid = () => ({ highways: false, tollways: false, ferries: !!store.settings().avoid.ferries });
+const calmAvoid = () => ({ highways: true, tollways: true, ferries: !!store.settings().avoid.ferries });
+/** Celui qu'on trace sur la carte : le tranquille, sauf si les réglages acceptent autoroutes et péages. */
+const drawnAvoid = () => { const a = store.settings().avoid; return a.highways || a.tollways ? calmAvoid() : fastAvoid(); };
+function road(from, p, { retry = false, avoid = drawnAvoid() } = {}) {
   const s = store.settings();
   if (!s.orsKey) return { err: 'nokey' };
-  const k = JSON.stringify([from.lat, from.lon, p.lat, p.lon, s.avoid, s.slowFactor, s.orsKey]);
+  const k = JSON.stringify([from.lat, from.lon, p.lat, p.lon, avoid, s.slowFactor, s.orsKey]);
   let e = roads.get(k);
   if (!e || (e.err && retry)) {
     e = { busy: true };
-    e.done = ors.route([from, p]).then(r => { e.r = r; }, x => { e.err = x.message || 'Erreur inconnue.'; }).then(() => { e.busy = false; });
+    e.done = ors.route([from, p], { avoid }).then(r => { e.r = r; }, x => { e.err = x.message || 'Erreur inconnue.'; }).then(() => { e.busy = false; });
     roads.set(k, e);
   }
   return e;
@@ -652,20 +681,24 @@ let fiche = null;   // { p, from, res, e }
 function ficheTimeHtml() {
   const f = fiche;
   if (!f?.from || hav(f.from, f.p) < 0.3) return '';
-  const e = f.e, est = hav(f.from, f.p) * ROAD_FACTOR, fast = f.res && !state.around.res?.estimated ? f.res : null;
+  const est = hav(f.from, f.p) * ROAD_FACTOR, { fast, calm } = f;
   const src = f.from.me ? (f.from.sim ? `${f.from.name} (position simulée)` : 'ma position') : f.from.name;
-  const line = (h, k, about) => `<p class="pv-time">🚗 <b>${about ? '≈ ' : ''}${hm(h)}</b> · ${about ? '≈ ' : ''}${km(k)}</p>`;
-  if (e.r) return line(e.r.hours, e.r.km) + `<div class="pv-slow"><small>${avoidLabel()}, depuis ${esc(src)}${fast && e.r.hours - fast.hours > 0.08 ? ` · au plus rapide ${hm(fast.hours)}` : ''}</small></div>`;
-  const wait = line(est / estSpeed(), est, true);
-  if (e.busy) return wait + '<div class="pv-slow"><small>Calcul du temps précis…</small></div>';
-  return wait + `<div class="pv-slow">${e.err === 'nokey'
+  const line = (e, icon, txt) => `<p class="pv-time">${icon} ${e?.r ? `<b>${hm(e.r.hours)}</b> · ${km(e.r.km)}` : e?.busy || !e ? '<b>…</b>' : '<b>non calculé</b>'} <span>${txt}</span></p>`;
+  const err = fast?.err || calm?.err;
+  if (err && !fast?.r && !calm?.r) return `<p class="pv-time"><b>≈ ${hm(est / estSpeed())}</b> · ≈ ${km(est)}</p><div class="pv-slow">${err === 'nokey'
     ? '<span class="slow-err">Durée estimée : il manque la clé OpenRouteService sur cet appareil.</span><button type="button" class="btn" data-slowfix="key">Ajouter la clé pour le temps précis et la vraie route</button>'
-    : `<span class="slow-err">Durée estimée, la vraie route n'a pas pu être calculée. ${esc(e.err)}</span><button type="button" class="btn" data-slowfix="retry">Réessayer</button>`}</div>`;
+    : `<span class="slow-err">Durée estimée, la vraie route n'a pas pu être calculée. ${esc(err)}</span><button type="button" class="btn" data-slowfix="retry">Réessayer</button>`}</div>`;
+  return line(fast, '⚡', 'le plus rapide') + line(calm, '🌿', 'sans autoroute ni péage')
+    + `<div class="pv-slow"><small>depuis ${esc(src)}</small>${err ? '<button type="button" class="btn" data-slowfix="retry">Réessayer</button>' : ''}</div>`;
 }
 const paintFiche = () => { const el = document.querySelector('[data-ftime]'); if (el) el.innerHTML = ficheTimeHtml(); };
 /** Prépare le temps de route de la fiche ouverte ; le tracé s'ajoute sur la carte si le lieu vient d'Autour de moi. */
 function ficheRoad(f, retry = false) {
+  f.calm = road(f.from, f.p, { retry, avoid: calmAvoid() });
+  // Le plus rapide est déjà connu si le lieu vient de la liste d'Autour de moi.
+  f.fast = f.res && !state.around.res?.estimated ? { r: f.res } : road(f.from, f.p, { retry, avoid: fastAvoid() });
   f.e = road(f.from, f.p, { retry }); paintFiche();
+  for (const x of [f.calm, f.fast]) x.done?.then(() => { if (fiche === f) paintFiche(); });
   const draw = () => {
     if (fiche !== f) return;
     paintFiche();
@@ -694,12 +727,6 @@ function onNavLink(e) {
   }, 2500);
 }
 
-const avoidLabel = () => {
-  const av = store.settings().avoid;
-  const parts = [av.highways && 'autoroute', av.tollways && 'péage', av.ferries && 'ferry'].filter(Boolean);
-  return parts.length ? `Sans ${parts.join(' ni ')}` : 'Avec vos options';
-};
-
 function renderAround(fit) {
   const a = state.around, out = $('#out'); if (!out) return;
   const items = [...a.res.items];
@@ -713,7 +740,7 @@ function renderAround(fit) {
     <div class="seg" id="sort"></div>
     <p class="hint" style="margin:6px 0 8px">${a.res.estimated
       ? `${typeof a.res.estimated === 'string' ? esc(a.res.estimated) + ' ' : ''}Durées et distances <b>estimées</b> (vol d'oiseau × 1,3)${store.settings().orsKey ? '' : ' : ajoutez une clé OpenRouteService dans les réglages pour les vrais temps de route'}.`
-      : 'Temps <b>par la route</b>, par le trajet le plus rapide. La fiche donne aussi le temps avec vos options d\'évitement.'}</p>
+      : 'Temps <b>par la route</b>, par le trajet le plus rapide. La fiche donne aussi le temps sans autoroute ni péage.'}</p>
     <ul class="list compact">${items.map(x => {
       const p = x.place, v = store.isVisited(p.id);
       return `<li class="${v ? 'visited' : ''} ${a.hi === p.id ? 'hi' : ''}" data-row="${esc(p.id)}">
@@ -807,7 +834,7 @@ function runLoops() {
 
 function renderProposals(fit) {
   const l = state.loop, el = $('#props'), out = $('#out'); if (!el) return;
-  el.hidden = !l.proposals.length; syncCancel();
+  el.hidden = !l.proposals.length; syncBar();
   el.innerHTML = `<h2>${l.proposals.length} trajet${l.proposals.length > 1 ? 's' : ''} possible${l.proposals.length > 1 ? 's' : ''}</h2>
     <p class="hint">Survolez un trajet pour voir ses étapes sur la carte, touchez-le pour les détailler.</p>
     <div class="props">${l.proposals.map((p, i) => `<button type="button" class="prop" data-i="${i}" aria-pressed="${l.sel === i}" style="--c:${mapx.TRIP_COLORS[i % 4]}">
@@ -852,20 +879,26 @@ function renderProposals(fit) {
 function viewBook() {
   const trips = store.trips();
   const vis = store.visitedIds().map(id => placeById(id)).filter(Boolean).sort((a, b) => (store.visitedAt(b.id) || '').localeCompare(store.visitedAt(a.id) || ''));
+  const wishes = store.wishedIds().map(id => placeById(id)).filter(Boolean);
+  const tab = state.book || 'wish';
   $('#panel').innerHTML = `
-    <section class="card">
+    <div class="seg" id="btab"></div>
+    ${tab === 'wish' ? `<section class="card">
+      <h2>Envies d'y aller (${wishes.length})</h2>
+      <ul class="list">${wishes.map(p => `<li><div class="li-main"><button type="button" class="nm link" data-pid="${esc(p.id)}">${esc(p.name)}</button><span class="meta">${esc(p.dep)}</span><span class="tags">${labelTags(p.labels, p)}</span>${controls(p.id)}</div></li>`).join('') || '<li class="empty">Cochez « Envie d\'y aller » dans la fiche d\'un lieu pour le retrouver ici.</li>'}</ul>
+    </section>` : tab === 'trips' ? `<section class="card">
       <h2>Itinéraires enregistrés</h2>
       <ul class="list">${trips.map(t => `<li><div class="li-main" role="button" tabindex="0" data-trip="${esc(t.id)}">
         <span class="nm">${esc(t.title)}</span>
         <span class="meta">${km(t.km)} · ${hm(t.hours)} · ${t.stops.length} arrêts · ${t.doneAt ? 'fait le ' + new Date(t.doneAt).toLocaleDateString('fr-FR') : 'enregistré le ' + new Date(t.savedAt).toLocaleDateString('fr-FR')}</span></div>
         <div class="li-side">${t.doneAt ? '' : `<button type="button" class="mini" data-done="${esc(t.id)}">Fait</button>`}<button type="button" class="mini danger" data-del="${esc(t.id)}">Suppr.</button></div></li>`).join('') || '<li class="empty">Aucun itinéraire enregistré pour l\'instant.</li>'}</ul>
       <p class="hint">« Fait » marque tous les arrêts comme visités : ils remonteront moins souvent dans les prochains itinéraires.</p>
-    </section>
-    <section class="card">
-      <h2>Villages visités (${vis.length})</h2>
+    </section>` : `<section class="card">
+      <h2>Lieux visités (${vis.length})</h2>
       <ul class="list">${vis.map(p => `<li><div class="li-main"><button type="button" class="nm link" data-pid="${esc(p.id)}">${esc(p.name)}</button><span class="meta">${esc(p.dep)} · visité le ${new Date(store.visitedAt(p.id)).toLocaleDateString('fr-FR')}</span>${controls(p.id)}</div></li>`).join('') || '<li class="empty">Cochez « Visité » sous le nom d\'un village pour le retrouver ici.</li>'}</ul>
-    </section>
+    </section>`}
     <section class="card" id="trip" hidden></section>`;
+  segmented($('#btab'), [['wish', 'Envies'], ['trips', 'Itinéraires'], ['seen', 'Visités']], tab, k => { state.book = k; viewBook(); });
   $('#panel').onclick = e => {
     if (e.target.closest('.ctl')) return;
     const t = e.target.closest('[data-trip]');
@@ -885,7 +918,10 @@ function viewBook() {
     const p = e.target.closest('[data-pid]');
     if (p) { const pl = placeById(p.dataset.pid); openPlace(pl); }
   };
-  mapx.clearTrip(); mapx.showPlaces(activePlaces());
+  mapx.clearTrip();
+  const shown = tab === 'wish' ? wishes : tab === 'seen' ? vis : [];   // la carte montre les lieux de l'onglet
+  mapx.showPlaces(shown.length ? shown : activePlaces());
+  if (shown.length) mapx.fitPlaces(shown);
 }
 
 /* ---------- réglages ---------- */
@@ -979,7 +1015,7 @@ function viewSettings() {
  */
 /** Toucher un lieu (rond de la carte, ligne de la liste, résultat de recherche) : sa fiche sort tout de suite. */
 function tapPlace(p, { zoom } = {}) {
-  clearSearch();
+  if (found !== p) { found = null; syncBar(); }   // le nom du lieu cherché reste dans la barre tant que c'est lui qu'on regarde
   const a = state.around, inRes = state.view === 'around' && a.res?.items?.some(x => x.place.id === p.id);
   if (inRes) pickAround(p.id, { scroll: true, fromMap: true });
   else { mapx.highlight(p, null, { label: false }); placeHl = true; }
@@ -1058,7 +1094,6 @@ async function openPlace(p, opts = {}) {
       if (list[1]) new Image().src = list[1].src;
     }
   };
-  if (f.from) f.e = road(f.from, p);
   render(undefined);
   if (!p.me) {
     if (f.from) ficheRoad(f);
@@ -1085,6 +1120,7 @@ function closePlace() {
     setTimeout(() => { if (sheet.state === 'hidden') { el.hidden = true; $('#sheet-body').innerHTML = ''; } }, 260);
     if (drawerBefore !== null) { drawer.set(drawerBefore === 'hidden' ? 'mini' : drawerBefore); drawerBefore = null; }
   }
+  if (found && placeHl) { showFoundPlace(); return; }   // la fiche se ferme, le lieu cherché reste sur la carte
   if (placeHl) { mapx.highlight(null); placeHl = false; if (state.view === 'around' && state.around.hi) { const id = state.around.hi; state.around.hi = null; pickAround(id); } }
 }
 
@@ -1130,6 +1166,12 @@ function onControl(e) {
 
 const VIEWS = { route: viewRoute, around: viewAround, loop: viewLoop, book: viewBook, settings: viewSettings };
 
+/** Onglet en cours. Autour de moi n'est allumé que si la zone est affichée. */
+function markTab() {
+  const on = state.view === 'around' && state.around.off ? null : state.view;
+  $$('[data-view]').forEach(b => b.setAttribute('aria-current', b.dataset.view === on ? 'page' : 'false'));
+}
+
 function go(view, { tab = false } = {}) {
   if (!VIEWS[view]) view = 'around';
   const again = tab && state.view === view;
@@ -1137,15 +1179,15 @@ function go(view, { tab = false } = {}) {
   if (again && view === 'around' && state.around.pos && !state.around.pos.me) Object.assign(state.around, { pos: null, res: null, hi: null, autoDone: false });
   if (tab && view === 'around' && state.around.off) Object.assign(state.around, { off: false, autoDone: false });
   state.view = view;
-  clearSearch(); closePlace();
-  $$('[data-view]').forEach(b => b.setAttribute('aria-current', b.dataset.view === view ? 'page' : 'false'));
+  found = null; closePlace();
+  markTab();
   if (view !== 'around') mapx.showMe(null);
   mapx.showPlaces(activePlaces(), view === 'route' && !!state.route.trip);
   VIEWS[view]();
   $('#panel').scrollTop = 0;
   if (isPhone()) drawer.set({ around: 'mini', route: state.route.trip ? 'mini' : 'half', loop: state.loop.proposals?.length ? 'mini' : 'half' }[view] || 'full');
   if (location.hash.slice(1) !== view) history.replaceState(null, '', '#' + view);
-  syncCancel();
+  syncBar();
   if (tab) frameView(view);
 }
 
@@ -1191,8 +1233,9 @@ async function boot() {
   await Promise.all([loadPlaces(), loadDescriptions()]);
   loadCommunes();
   const seeded = Object.entries(testBatches()).flatMap(([n, ids]) => store.seedVisited(`desc-test-${n}`, ids.filter(id => placeById(id))) ? ids : []);
-  go('around');   // l'app s'ouvre toujours sur Autour de moi, quel que soit le lien mémorisé
-  if (seeded.length) toast(`${seeded.length} nouveaux descriptifs à tester : ${seeded.map(id => placeById(id)?.name).filter(Boolean).join(', ')}. Ils sont dans Carnet › Villages visités (décochez « Visité » ensuite si vous voulez).`, 10000);
+  state.around.off = true; go('around');   // l'app s'ouvre sur tous les lieux de France ; Autour de moi se lance en touchant son onglet
+  mapx.fitFrance();
+  if (seeded.length) toast(`${seeded.length} nouveaux descriptifs à tester : ${seeded.map(id => placeById(id)?.name).filter(Boolean).join(', ')}. Ils sont dans Carnet › Visités (décochez « Visité » ensuite si vous voulez).`, 10000);
   else if (!store.settings().orsKey) toast('Bienvenue ! Ajoutez votre clé OpenRouteService dans les réglages (⚙) pour calculer les itinéraires.', 7000);
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').then(r => r.update()).catch(() => {});
 }

@@ -58,6 +58,8 @@ export const visitedIds = () => Object.keys(data.visited);
 
 export const rating = id => data.ratings[id] || 0;
 /** « Envie d'y aller » : lieux à favoriser dans les itinéraires. */
+/** Envies, les plus récentes d'abord. */
+export const wishedIds = () => Object.entries(data.wishes || {}).sort((a, b) => String(b[1]).localeCompare(String(a[1]))).map(([id]) => id);
 export const isWished = id => !!(data.wishes || {})[id];
 export function setWished(id, on = true) { data.wishes = { ...(data.wishes || {}) }; if (on) data.wishes[id] = new Date().toISOString(); else delete data.wishes[id]; save(); }
 /** Ajoute une seule fois des lieux aux visités (marque tag). Renvoie true si c'est fait maintenant. */

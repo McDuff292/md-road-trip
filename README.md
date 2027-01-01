@@ -90,7 +90,7 @@ Points au centre des communes, outre-mer non couvert. Le poids de chaque réseau
 ### Écran du téléphone
 
 - Carte plein écran ; la liste (`#drawer`) et la fiche d'un lieu (`#sheet`) sont des volets qui montent du bas, à tirer par la poignée (`js/drawer.js`). Sur grand écran : liste à gauche, carte à droite, fiche en fenêtre.
-- L'app s'ouvre toujours sur « Autour de moi » et cherche tout de suite les lieux à moins de 1 h 30. La position est simulée (Paris par défaut) tant que ⚙ Réglages › Position n'est pas passé sur « GPS du téléphone ».
+- L'app s'ouvre sur la carte de France avec tous les lieux ; toucher l'onglet « Autour de moi » cherche ceux à moins de 1 h 30. La position est simulée (Paris par défaut) tant que ⚙ Réglages › Position n'est pas passé sur « GPS du téléphone ».
 - Toucher un rond ou une ligne de la liste ouvre directement la fiche ; un résultat de la barre de recherche s'affiche d'abord sur la carte, et la fiche s'ouvre en touchant son rond (Y aller, Lieux autour, Naviguer, note, photos, descriptif).
 - « Y aller » calcule tout de suite l'itinéraire depuis la position, avec le découpage par défaut de ⚙ Réglages. Dans Itinéraire, le calcul part dès que départ et arrivée sont choisis.
 - Labels et options d'évitement se règlent seulement dans ⚙ Réglages.
@@ -113,6 +113,6 @@ Points au centre des communes, outre-mer non couvert. Le poids de chaque réseau
 
 ## Numéros de version
 
-- Nouvelles fonctions : numéro suivant, en `.0` (19.0).
-- Chaque série de retouches ou de corrections sur ces mêmes fonctions : `.1`, `.2`, etc. (19.1, 19.2).
+- Grand ajout (comptes utilisateur, navigation…) : numéro suivant, en `.0` (19.0).
+- Améliorations de l'interface, retouches et corrections : `.1`, `.2`, etc. (19.1, 19.2).
 - À chaque mise en ligne : changer `VERSION` dans `js/main.js` et `sw.js`, et ajouter la ligne au journal des versions (Notion). Les lots de descriptifs de la nuit ne changent pas le numéro.

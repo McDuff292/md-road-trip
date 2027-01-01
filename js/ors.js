@@ -53,14 +53,13 @@ async function diagnose() {
   return `OpenRouteService a répondu avec l'erreur ${r.status}.`;
 }
 
-function avoidList() {
-  const a = store.settings().avoid;
+function avoidList(a = store.settings().avoid) {
   return Object.entries({ highways: a.highways, tollways: a.tollways, ferries: a.ferries }).filter(([, v]) => v).map(([k]) => k);
 }
 
 /** Corps de requête commun aux itinéraires. */
-function routeBody(points, times) {
-  const avoid = avoidList();
+function routeBody(points, times, av) {
+  const avoid = avoidList(av);
   return {
     coordinates: points.map(p => [+p.lon.toFixed(5), +p.lat.toFixed(5)]),
     instructions: times || points.length > 2,   // sans instructions, ORS ne donne pas le détail des étapes
@@ -97,11 +96,12 @@ function parseRoute(f, points, times) {
 
 /**
  * Itinéraire voiture passant par `points` ({lat, lon}), dans l'ordre.
+ * avoid : options d'évitement ; par défaut, celles des réglages.
  * Renvoie { coords: [[lon,lat]...], km, hours, legs: [{km, hours}] }, durées corrigées pour une vieille voiture.
  */
-export async function route(points, { times = false } = {}) {
+export async function route(points, { times = false, avoid } = {}) {
   if (points.length > 50) throw new OrsError('OpenRouteService accepte 50 points au maximum par itinéraire.');
-  const j = await call('/v2/directions/driving-car/geojson', routeBody(points, times));
+  const j = await call('/v2/directions/driving-car/geojson', routeBody(points, times, avoid));
   const f = j.features?.[0];
   if (!f) throw new OrsError('Aucun itinéraire trouvé.');
   return parseRoute(f, points, times);

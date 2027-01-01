@@ -390,12 +390,9 @@ dialog#place::backdrop { background: rgb(10 15 20 / .5); }
 .alt-b[aria-pressed=true] { border-color: var(--c); box-shadow: inset 0 0 0 1.5px var(--c); }
 
 /* v18.1 : croix d'annulation, nombre d'avis, envies */
-.ms-low { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; margin-top: 2px; }
-.msearch > .ms-low { pointer-events: none; }
-.ms-low > * { pointer-events: auto; }
-.ms-low .wx { margin-top: 0; }
-.ms-off { min-height: 34px; padding: 0 14px 0 12px; border: 0; border-radius: 17px; background: #8c1f2b; color: #fffaf0; font: 700 14px/1 inherit; font-family: inherit; box-shadow: 0 2px 8px rgb(0 0 0 / .25); cursor: pointer; }
-.ms-off[hidden] { display: none; }
 .rate { display: inline-flex; flex-direction: column; }
 .rate small { color: var(--mute); font-size: 12px; padding-left: 3px; }
 .wish-t { color: #c2556a; white-space: nowrap; }
+.pv-time { margin: 3px 0; }
+.pv-time span { color: var(--mute); font-size: 13px; }
+#btab { margin-bottom: 12px; }
