@@ -13,7 +13,7 @@ let weather = null;
 let drawer = null, sheet = null;   // volets du téléphone : liste et fiche
 import { navButtons, printRoadbook, trimIntro } from './export.js';
 
-export const VERSION = '2027-01-01 · 18.10';
+export const VERSION = '2027-01-01 · 18.11';
 
 const state = {
   view: 'route',
@@ -115,10 +115,10 @@ function cancelMode() {
     syncBar(); return;
   }
   const v = state.view, on = p => !!(city && p && hav(city, p) < 0.1);   // ce qui concerne cette ville s'annule aussi dans les autres modes
-  const offRoute = v === 'route' || on(state.route.B), offAround = v === 'around' || on(state.around.pos), offLoop = v === 'loop' || on(state.loop.home);
+  const offRoute = v === 'route' || on(state.route.B), offLoop = v === 'loop' || on(state.loop.home);
   found = city = null;
   if (offRoute) Object.assign(state.route, { B: null, vias: [], overrides: {}, trip: null, alts: null, city: null });
-  if (offAround) Object.assign(state.around, { res: null, hi: null, off: true, pos: state.around.pos?.me ? state.around.pos : null });
+  Object.assign(state.around, { res: null, hi: null, off: true, pos: state.around.pos?.me ? state.around.pos : null });
   if (offLoop) Object.assign(state.loop, { proposals: [], sel: -1, home: null, city: null });
   if (v === 'book' || v === 'settings') { closePlace(); syncBar(); return; }
   state.around.off = true; go('around');   // retour à la carte seule, avec tous les lieux
@@ -829,11 +829,15 @@ function renderAround(fit) {
 
 function viewLoop() {
   const l = state.loop;
-  if (city && l.city !== city) Object.assign(l, { home: cityPlace(), city, proposals: [], sel: -1 });   // la boucle part de la ville de la barre
+  // Ville de la barre de recherche : des boucles de week-end au départ de cette ville se calculent tout de suite.
+  const fresh = city && (l.city !== city || !l.proposals.length);
+  if (city && l.city !== city) Object.assign(l, { home: cityPlace(), city, weekend: true, proposals: [], sel: -1 });
   if (!l.home) l.home = store.settings().home;
   $('#panel').innerHTML = `
-    <section class="card">
-      <h2>Boucle au départ de ${city ? esc(city.name) : 'chez soi'}</h2>
+    <section class="card" id="props" hidden></section>
+    <section class="card" id="out" hidden></section>
+    <details class="card asearch" id="lform" ${l.proposals.length ? '' : 'open'}>
+      <summary><span class="as-t">${l.proposals.length ? 'Modifier la boucle' : 'Boucle'}</span><span class="as-s">${l.home ? `au départ de ${esc(l.home.me ? 'ma position' : l.home.name)}` : 'au départ de chez soi'}</span></summary>
       <div id="fh" class="fld"></div>
       <label class="check"><input type="checkbox" id="sethome"> Enregistrer comme « chez moi »</label>
       <div class="seg" id="kind"></div>
@@ -845,9 +849,7 @@ function viewLoop() {
         <div class="fld"><label class="lbl" for="spacing">Un arrêt tous les (km)</label><input type="number" id="spacing" min="30" max="250" step="5"></div>
       </div>
       <button type="button" class="btn primary wide" id="go">Proposer des trajets</button>
-    </section>
-    <section class="card" id="props" hidden></section>
-    <section class="card" id="out" hidden></section>`;
+    </details>`;
   placeField($('#fh'), { label: 'Départ et retour', get: () => l.home, set: v => { l.home = v; } });
   const renderKind = () => {
     $('#kindf').innerHTML = l.weekend
@@ -866,6 +868,7 @@ function viewLoop() {
   renderKind(); syncD(); $('#spacing').value = l.spacing;
   $('#go').onclick = () => { read(); if ($('#sethome').checked && l.home) { store.setSettings({ home: l.home }); toast('Adresse enregistrée comme « chez moi ».'); } runLoops(); };
   if (l.proposals.length) renderProposals(false); else mapx.clearTrip();
+  if (fresh) runLoops();
 }
 
 function runLoops() {
@@ -881,18 +884,21 @@ function runLoops() {
     if (!props.length) { toast('Pas de trajet intéressant trouvé : essayez d\'autres réglages ou plus de labels.', 6000); }
     if (props.length && store.settings().orsKey) {
       busy(true, `Calcul des ${props.length} tracés…`);
-      const done = [];
-      for (const [i, p] of props.entries()) {
-        busy(true, `Calcul des tracés par les petites routes (${i + 1}/${props.length})…`);
-        done.push(await exactTrip(p).catch(e => ({ ...p, A: p.home, B: p.home, error: e.message })));
-      }
-      props = done;
+      let n = 0;   // tous en même temps : quatre fois moins d'attente
+      props = await Promise.all(props.map(p => exactTrip(p).catch(e => ({ ...p, A: p.home, B: p.home, error: e.message }))
+        .finally(() => busy(true, `Calcul des tracés par les petites routes (${++n}/${props.length})…`))));
       const failed = props.filter(p => p.error);
       if (failed.length) toast(`${failed.length} tracé${failed.length > 1 ? 's' : ''} sur ${props.length} n'${failed.length > 1 ? 'ont' : 'a'} pas pu être calculé${failed.length > 1 ? 's' : ''} : ${failed[0].error}`, 9000);
     } else props = props.map(p => ({ ...p, A: p.home, B: p.home }));
     l.proposals = props; l.sel = -1;
+    if (state.view !== 'loop') return;
     renderProposals(true);
-    if (props.length && isPhone()) { drawer.set('half'); $('#props').scrollIntoView({ block: 'start' }); }
+    if (props.length) {   // les trajets passent en haut, les réglages se replient
+      const f = $('#lform');
+      f.open = false; $('.as-t', f).textContent = 'Modifier la boucle'; $('.as-s', f).textContent = `au départ de ${l.home.me ? 'ma position' : l.home.name}`;
+      if (isPhone()) drawer.set('half');
+      $('#panel').scrollTop = 0;
+    }
   });
 }
 
@@ -900,7 +906,7 @@ function renderProposals(fit) {
   const l = state.loop, el = $('#props'), out = $('#out'); if (!el) return;
   el.hidden = !l.proposals.length; syncBar();
   el.innerHTML = `<h2>${l.proposals.length} trajet${l.proposals.length > 1 ? 's' : ''} possible${l.proposals.length > 1 ? 's' : ''}</h2>
-    <p class="hint">Survolez un trajet pour voir ses étapes sur la carte, touchez-le pour les détailler.</p>
+    <p class="hint">Touchez un trajet pour voir ses étapes.</p>
     <div class="props">${l.proposals.map((p, i) => `<button type="button" class="prop" data-i="${i}" aria-pressed="${l.sel === i}" style="--c:${mapx.TRIP_COLORS[i % 4]}">
       <b><i></i>${esc(p.short || p.title)}</b>
       <span>${p.legs ? '' : '≈ '}${km(p.legs ? p.km : p.estKm)} · ${p.legs ? hm(p.hours) : '≈ ' + hm(p.estKm / estSpeed())} · ${p.stops.length} arrêts</span>
