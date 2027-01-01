@@ -13,7 +13,7 @@ let weather = null;
 let drawer = null, sheet = null;   // volets du téléphone : liste et fiche
 import { navButtons, printRoadbook, trimIntro } from './export.js';
 
-export const VERSION = '2027-01-01 · 18.11';
+export const VERSION = '2027-01-01 · 18.12';
 
 const state = {
   view: 'route',
@@ -906,14 +906,21 @@ function renderProposals(fit) {
   const l = state.loop, el = $('#props'), out = $('#out'); if (!el) return;
   el.hidden = !l.proposals.length; syncBar();
   el.innerHTML = `<h2>${l.proposals.length} trajet${l.proposals.length > 1 ? 's' : ''} possible${l.proposals.length > 1 ? 's' : ''}</h2>
-    <p class="hint">Touchez un trajet pour voir ses étapes.</p>
+    <p class="hint">Touchez un trajet, ici ou sur la carte, pour voir ses étapes.</p>
     <div class="props">${l.proposals.map((p, i) => `<button type="button" class="prop" data-i="${i}" aria-pressed="${l.sel === i}" style="--c:${mapx.TRIP_COLORS[i % 4]}">
       <b><i></i>${esc(p.short || p.title)}</b>
       <span>${p.legs ? '' : '≈ '}${km(p.legs ? p.km : p.estKm)} · ${p.legs ? hm(p.hours) : '≈ ' + hm(p.estKm / estSpeed())} · ${p.stops.length} arrêts</span>
       <span class="small">${p.stops.filter(s => s.night).map(s => esc(s.name)).join(' · ') || 'Sans nuit'}</span>
       ${p.free ? `<span class="small">${p.free} arrêt${p.free > 1 ? 's' : ''} libre${p.free > 1 ? 's' : ''}</span>` : ''}
       ${p.error ? `<span class="small warn">Tracé estimé à vol d'oiseau : ${esc(p.error)}</span>` : ''}</button>`).join('')}</div>`;
-  const draw = (sel, fitIt) => mapx.showTrips(l.proposals, { selected: sel, fit: fitIt, onPick: i => select(i), onStopClick: p => openPlace(p), onHover: i => draw(i >= 0 ? i : l.sel, false) });
+  let shown = null;
+  const draw = (sel, fitIt) => {
+    shown = sel;
+    const pick = i => { if (i === l.sel) return; if (fiche) closePlace(); select(i); out.scrollIntoView({ block: 'start' }); };
+    mapx.showTrips(l.proposals, { selected: sel, fit: fitIt, onPick: pick,
+      onStopClick: p => { if (shown === l.sel) openPlace(p); else pick(shown); },   // simple survol : toucher une étape choisit d'abord le trajet
+      onHover: i => { const n = i >= 0 ? i : l.sel; if (n !== shown) draw(n, false); } });
+  };
   const overview = () => { l.sel = -1; out.hidden = true; renderProposals(false); draw(-1, true); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
   const select = i => {
     l.sel = i;

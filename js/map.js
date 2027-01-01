@@ -23,6 +23,7 @@ export function initMap(el) {
   hiLayer = L.layerGroup().addTo(map);
   foundLayer = L.layerGroup().addTo(map);
   map.on('zoomend', () => placeLabels?.());
+  map.on('mousemove', e => tripHover?.(e)); el.addEventListener('mouseleave', () => tripHover?.(null));
   if (location.search.includes('debug')) window.__map = map;   // pour les tests
   map.on('click', e => { if (onMapPick) { const f = onMapPick; onMapPick = null; el.classList.remove('picking'); f({ lat: e.latlng.lat, lon: e.latlng.lng }); } else onBg?.(); });
   return map;
@@ -56,7 +57,7 @@ function dot(p) {
   });
 }
 
-let lastShow = null;
+let lastShow = null, tripHover = null;   // tripHover : survol des propositions de boucles
 export const zoom = () => map.getZoom();
 /** Redessine les ronds (après « Envie d'y aller »). */
 export const refreshDots = () => { if (lastShow) showPlaces(...lastShow); };
@@ -98,12 +99,10 @@ function smooth(pts) {
   return out;
 }
 
-function drawTrip(trip, { color = GREEN, weight = 5, opacity = 0.9, markers = true, onStopClick, onLineClick, onHover } = {}) {
+function drawTrip(trip, { color = GREEN, weight = 5, opacity = 0.9, markers = true, onStopClick } = {}) {
   const line = tripLine(trip);
-  L.polyline(line, { color: '#fffaf0', weight: weight + 3, opacity: opacity * 0.9 }).addTo(routeLayer);
-  const pl = L.polyline(line, { color, weight, opacity, dashArray: trip.coords?.length ? null : '2 9', lineCap: 'round' }).addTo(routeLayer);
-  if (onLineClick) pl.on('click', onLineClick);
-  if (onHover) { pl.on('mouseover', () => onHover(true)); pl.on('mouseout', () => onHover(false)); }
+  L.polyline(line, { color: '#fffaf0', weight: weight + 3, opacity: opacity * 0.9, interactive: false }).addTo(routeLayer);
+  L.polyline(line, { color, weight, opacity, dashArray: trip.coords?.length ? null : '2 9', lineCap: 'round', interactive: false }).addTo(routeLayer);
   if (!markers) return line;
   const pts = [trip.A, ...trip.stops, trip.B];
   const same = trip.A.lat === trip.B.lat && trip.A.lon === trip.B.lon;
@@ -121,7 +120,7 @@ function drawTrip(trip, { color = GREEN, weight = 5, opacity = 0.9, markers = tr
 
 /** Trace un itinéraire avec ses arrêts numérotés. */
 export function showTrip(trip, { fit = true, onStopClick, color, weight } = {}) {
-  routeLayer.clearLayers(); hiLayer.clearLayers(); altLayer.clearLayers();
+  routeLayer.clearLayers(); tripHover = null; hiLayer.clearLayers(); altLayer.clearLayers();
   if (!trip) return;
   const line = drawTrip(trip, { onStopClick, color, weight });
   if (fit) fitTo(L.latLngBounds(line), pad(30));
@@ -129,10 +128,20 @@ export function showTrip(trip, { fit = true, onStopClick, color, weight } = {}) 
 
 /** Plusieurs propositions à la fois, une couleur chacune ; celle choisie passe au premier plan. */
 export function showTrips(trips, { selected = -1, fit = true, onPick, onStopClick, onHover } = {}) {
-  routeLayer.clearLayers(); hiLayer.clearLayers(); altLayer.clearLayers();
+  routeLayer.clearLayers(); tripHover = null; hiLayer.clearLayers(); altLayer.clearLayers();
   const bounds = [];
-  trips.forEach((t, i) => { if (i !== selected) bounds.push(...drawTrip(t, { color: TRIP_COLORS[i % 4], weight: selected < 0 ? 4 : 3, opacity: selected < 0 ? 0.85 : 0.35, markers: false, onLineClick: () => onPick?.(i), onHover: h => onHover?.(h ? i : -1) })); });
+  trips.forEach((t, i) => { if (i !== selected) bounds.push(...drawTrip(t, { color: TRIP_COLORS[i % 4], weight: selected < 0 ? 4 : 3, opacity: selected < 0 ? 0.85 : 0.35, markers: false })); });
   if (selected >= 0) bounds.push(...drawTrip(trips[selected], { color: TRIP_COLORS[selected % 4], weight: 5, onStopClick }));
+  // Bandes larges et invisibles, faciles à toucher au doigt. Là où elles se chevauchent, le tracé le plus proche du doigt gagne.
+  const lines = trips.map(t => { const l = tripLine(t), n = Math.max(1, Math.floor(l.length / 300)); return l.filter((_, k) => k % n === 0 || k === l.length - 1); });
+  const nearest = (e, max = Infinity) => {
+    const p = e.layerPoint; let best = -1, bd = max;
+    lines.forEach((l, i) => { const P = l.map(q => map.latLngToLayerPoint(q)); for (let k = 1; k < P.length; k++) { const d = L.LineUtil.pointToSegmentDistance(p, P[k - 1], P[k]); if (d < bd) { bd = d; best = i; } } });
+    return best;
+  };
+  lines.forEach(l => L.polyline(l, { weight: 28, opacity: 0 }).on('click', e => { L.DomEvent.stopPropagation(e); onPick?.(nearest(e)); }).addTo(routeLayer));
+  // Souris seulement : au doigt, redessiner au survol ferait perdre le toucher.
+  tripHover = onHover && trips.length && matchMedia('(hover: hover)').matches ? e => onHover(e ? nearest(e, 14) : -1) : null;
   if (fit && bounds.length) fitTo(L.latLngBounds(bounds), pad(24));
 }
 
@@ -247,7 +256,7 @@ export function showFound(p, html, onOpen) {
 export const clearFound = () => foundLayer.clearLayers();
 
 export function focus(p, z = 11) { map.setView([p.lat, p.lon], Math.max(map.getZoom(), z), { animate: false }); reveal(p); }
-export function clearTrip() { placeLabels = null; routeLayer.clearLayers(); hiLayer.clearLayers(); altLayer.clearLayers(); hoverLayer.clearLayers(); }
+export function clearTrip() { placeLabels = null; routeLayer.clearLayers(); tripHover = null; hiLayer.clearLayers(); altLayer.clearLayers(); hoverLayer.clearLayers(); }
 
 /**
  * Autres routes possibles, sous la route choisie, chacune avec sa durée posée dessus.
