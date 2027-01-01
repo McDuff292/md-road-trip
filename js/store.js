@@ -22,6 +22,7 @@ const DEFAULTS = {
   visited: {},            // id du lieu -> date ISO de visite
   ratings: {},            // id du lieu -> note 1..5
   lastRoute: null,        // dernier formulaire d'itinéraire
+  recents: [],            // dernières recherches
   seeds: []               // ajouts automatiques déjà faits une fois (ex. villages test)
 };
 
@@ -85,6 +86,10 @@ export function markTripDone(id) {
   save();
 }
 
+/** Dernières recherches de la barre, la plus récente d'abord. */
+export const recents = () => data.recents || [];
+export function addRecent(r) { data.recents = [r, ...recents().filter(x => x.name !== r.name || Math.abs(x.lat - r.lat) > 0.05)].slice(0, 6); save(); }
+export function clearRecents() { data.recents = []; save(); }
 export const lastRoute = () => data.lastRoute;
 export function setLastRoute(r) { data.lastRoute = r; save(); }
 
