@@ -22,6 +22,7 @@ export function initMap(el) {
   meLayer = L.layerGroup().addTo(map);
   hiLayer = L.layerGroup().addTo(map);
   foundLayer = L.layerGroup().addTo(map);
+  map.on('zoomend', () => placeLabels?.());
   if (location.search.includes('debug')) window.__map = map;   // pour les tests
   map.on('click', e => { if (onMapPick) { const f = onMapPick; onMapPick = null; el.classList.remove('picking'); f({ lat: e.latlng.lat, lon: e.latlng.lng }); } else onBg?.(); });
   return map;
@@ -178,6 +179,8 @@ export function fitWhat(what) {
   fitTo(b, pad(16)); return true;
 }
 
+/** Cadre environ `km` autour d'un point, sans rien dessiner. */
+export const fitRadius = (p, km) => fitTo(L.latLng(p.lat, p.lon).toBounds(km * 2000), { ...pad(4), animate: false });
 export const fitFrance = () => fitTo([[42.2, -4.9], [51.1, 8.3]], { ...pad(0), animate: false });
 export function fitPlaces(list) { if (list.length) fitTo(L.latLngBounds(list.map(p => [p.lat, p.lon])), { ...pad(30), maxZoom: 10 }); }
 
@@ -236,50 +239,57 @@ export function showFound(p, html, onOpen) {
 export const clearFound = () => foundLayer.clearLayers();
 
 export function focus(p, z = 11) { map.setView([p.lat, p.lon], Math.max(map.getZoom(), z), { animate: false }); reveal(p); }
-export function clearTrip() { routeLayer.clearLayers(); hiLayer.clearLayers(); altLayer.clearLayers(); hoverLayer.clearLayers(); }
+export function clearTrip() { placeLabels = null; routeLayer.clearLayers(); hiLayer.clearLayers(); altLayer.clearLayers(); hoverLayer.clearLayers(); }
 
 /**
  * Autres routes possibles, sous la route choisie, chacune avec sa durée posée dessus.
  * routes : [{ coords, label, selected, color }] ; la route choisie (déjà tracée) ne reçoit que son étiquette.
  */
-export function showAlts(routes, { fit = false, onPick } = {}) {
-  altLayer.clearLayers();
+export function showAlts(routes, { fit = false, onPick, pins = [] } = {}) {
+  altLayer.clearLayers(); placeLabels = null;
   const all = L.latLngBounds([]), lines = routes.map(r => r.coords.map(([lon, lat]) => [lat, lon]));
   lines.forEach(l => all.extend(l));
-  const placed = [];
-  routes.forEach((r, i) => {
+  const labels = routes.map((r, i) => {
     const pick = () => onPick?.(i);
     if (!r.selected) {
       L.polyline(lines[i], { color: r.color, weight: 26, opacity: 0 }).on('click', pick).addTo(altLayer).bringToBack();   // facile à toucher au doigt
       L.polyline(lines[i], { color: r.color, weight: 4.5, opacity: 0.9, interactive: false }).addTo(altLayer).bringToBack();
       L.polyline(lines[i], { color: '#fffaf0', weight: 7.5, opacity: 0.9, interactive: false }).addTo(altLayer).bringToBack();
     }
-    const at = labelSpot(lines[i], lines.filter((_, j) => j !== i), placed, all);
-    placed.push(at);
-    L.marker(at, { zIndexOffset: 1500, keyboard: false, icon: L.divIcon({ className: 'alt-w', iconSize: [0, 0], html: `<span class="alt-lbl${r.selected ? ' on' : ''}" style="--c:${r.color}">${r.label}</span>` }) }).on('click', pick).addTo(altLayer);
+    return L.marker(lines[i][lines[i].length >> 1], { zIndexOffset: 1500, keyboard: false, icon: L.divIcon({ className: 'alt-w', iconSize: [0, 0], html: `<span class="alt-lbl${r.selected ? ' on' : ''}" style="--c:${r.color}">${r.label}</span>` }) }).on('click', pick).addTo(altLayer);
   });
-  if (fit && all.isValid()) fitTo(all, pad(30));
+  if (!routes.length) return;
+  const thinned = lines.map(l => l.filter((_, i) => i % Math.max(1, Math.floor(l.length / 200)) === 0));
+  placeLabels = () => spotLabels(labels, thinned, pins);
+  if (fit && all.isValid()) { map.once('moveend', () => placeLabels?.()); fitTo(all, pad(30)); }
+  placeLabels();
 }
 /**
- * Où poser l'étiquette d'un tracé : loin des autres routes, et jamais sur une étiquette déjà posée.
- * box : cadre de toutes les routes (la carte vient se caler dessus)
+ * Pose chaque durée sur son tracé, au zoom affiché : jamais sur une étape (pins) ni sur une autre durée,
+ * dans la partie visible de la carte, et loin des autres routes. Refait à chaque changement de zoom.
  */
-function labelSpot(line, others, placed, box) {
-  const cl = Math.cos(line[0][0] * Math.PI / 180);
-  // Une étiquette (≈ 90 × 32 px) rapportée au cadre affiché, quelle que soit sa forme.
-  const H = box.getNorth() - box.getSouth(), W = (box.getEast() - box.getWest()) * cl, sz = map.getSize();
-  const deg = Math.max(H / Math.max(120, sz.y - padB - topInset() - 60), W / Math.max(120, sz.x - 60));   // degrés de latitude par pixel
-  const lh = 38 * 1.6 * deg, lw = 96 * 1.3 * deg;   // marge : la carte se cale sur un zoom entier, souvent plus large
-  const pts = others.flatMap(o => o.filter((_, i) => i % Math.max(1, Math.floor(o.length / 120)) === 0));
-  let best = line[line.length >> 1], bs = -Infinity;
-  for (let i = 0; i < line.length; i += Math.max(1, Math.floor(line.length / 80))) {
-    const p = line[i]; let d = Infinity;
-    for (const q of pts) d = Math.min(d, Math.hypot(p[0] - q[0], (p[1] - q[1]) * cl));
-    const hit = placed.filter(q => Math.abs(p[0] - q[0]) < lh && Math.abs(p[1] - q[1]) * cl < lw).length;
-    const sc = (pts.length ? d : 0) - hit * 1e3;
-    if (sc > bs) { bs = sc; best = p; }
-  }
-  return best;
+let placeLabels = null;
+function spotLabels(labels, lines, pins) {
+  const px = l => l.map(p => map.latLngToContainerPoint(p)), P = lines.map(px), stops = px(pins.map(p => [p.lat, p.lon]));
+  const sz = map.getSize(), top = topInset(), placed = [];
+  labels.forEach((m, k) => {
+    const el = m.getElement()?.firstElementChild, w = (el?.offsetWidth || 90) / 2, h = (el?.offsetHeight || 30) / 2;
+    const others = P.filter((_, j) => j !== k).flat();
+    // D'abord sur le tracé ; s'il n'y a pas la place entre deux étapes, juste à côté.
+    const side = [[0, 0], [w + 22, 0], [-w - 22, 0], [0, h + 22], [0, -h - 22]];
+    let best = P[k][0], bs = -Infinity;
+    P[k].forEach((c, i) => side.forEach(([dx, dy], s) => {
+      const p = { x: c.x + dx, y: c.y + dy };
+      let d = 80; for (const q of others) d = Math.min(d, Math.hypot(p.x - q.x, p.y - q.y));
+      const onStop = stops.filter(q => Math.abs(p.x - q.x) < w + 17 && Math.abs(p.y - q.y) < h + 17).length;
+      const onLabel = placed.filter(q => Math.abs(p.x - q.x) < w + q.w + 4 && Math.abs(p.y - q.y) < h + q.h + 4).length;
+      const out = p.x < w || p.x > sz.x - w || p.y < top + h || p.y > sz.y - padB - h;
+      const sc = d - Math.abs(i / P[k].length - 0.5) * 30 - (onStop + onLabel) * 1e4 - out * 1e3 - (s ? 200 : 0);
+      if (sc > bs) { bs = sc; best = p; }
+    }));
+    placed.push({ ...best, w, h });
+    m.setLatLng(map.containerPointToLatLng([best.x, best.y]));
+  });
 }
 
 /** Tracé montré au survol d'un lieu (null pour l'enlever). */

@@ -5,7 +5,7 @@ Web app de road trip par les petites routes, avec des pauses dans les plus beaux
 ## Ce que fait l'app
 
 - **Itinéraire** : départ (ou « où je suis ») et arrivée, découpage par nombre d'arrêts, distance ou durée moyenne entre deux arrêts. L'app calcule le vrai trajet (sans autoroute, péage ou ferry si on le demande), le coupe sur la route réelle et propose à chaque pause un lieu labellisé à quelques kilomètres de la route, avec d'autres idées pour chaque arrêt.
-- **Autour de moi** : les lieux labellisés à moins de X heures de route, triés par intérêt, distance ou durée.
+- **Autour** (de ma position, ou de la ville affichée dans la barre de recherche) : les lieux labellisés à moins de X heures de route, triés par intérêt, distance ou durée.
 - **Boucle** : départ et retour au même endroit, sur plusieurs jours ou en week-end (petite étape le vendredi soir). Quatre propositions, deux boucles et deux aller-retour par des villages différents, tracées sur la carte avec leur vrai itinéraire.
 - **Fiche d'un lieu** : galerie de photos (Wikipédia et Wikimedia Commons), description, lien vers la fiche Google Maps. Sous chaque nom, partout : note sur 5 et case « Visité ».
 - **Carnet** : itinéraires enregistrés, « fait » (marque les arrêts comme visités), villages visités et notés. Un lieu visité remonte moins souvent.
@@ -90,12 +90,12 @@ Points au centre des communes, outre-mer non couvert. Le poids de chaque réseau
 ### Écran du téléphone
 
 - Carte plein écran ; la liste (`#drawer`) et la fiche d'un lieu (`#sheet`) sont des volets qui montent du bas, à tirer par la poignée (`js/drawer.js`). Sur grand écran : liste à gauche, carte à droite, fiche en fenêtre.
-- L'app s'ouvre sur la carte de France avec tous les lieux ; toucher l'onglet « Autour de moi » cherche ceux à moins de 1 h 30. La position est simulée (Paris par défaut) tant que ⚙ Réglages › Position n'est pas passé sur « GPS du téléphone ».
+- L'app s'ouvre à environ 1 h 30 de route autour de la position, avec tous les lieux ; toucher l'onglet « Autour » cherche ceux à moins de 1 h 30. La position est simulée (Paris par défaut) tant que ⚙ Réglages › Position n'est pas passé sur « GPS du téléphone ».
 - Toucher un rond ou une ligne de la liste ouvre directement la fiche ; un résultat de la barre de recherche s'affiche d'abord sur la carte, et la fiche s'ouvre en touchant son rond (Y aller, Lieux autour, Naviguer, note, photos, descriptif).
 - « Y aller » calcule tout de suite l'itinéraire depuis la position, avec le découpage par défaut de ⚙ Réglages. Dans Itinéraire, le calcul part dès que départ et arrivée sont choisis.
 - Labels et options d'évitement se règlent seulement dans ⚙ Réglages.
 - Téléphone : onglets en bas ; à droite de la recherche, recentrer sur ma position et Réglages ; dessous, les catégories (Villages, Sites ; Musées, Restaurants, Hôtels, Architecture à venir), réglées dans `CATS` (`js/data.js`).
-- Le cercle d'Autour de moi se règle en tirant sa poignée, qui affiche la durée de route.
+- Le cercle d'Autour se règle en tirant sa poignée, qui affiche la durée de route.
 - « Envie d'y aller » (case dans la fiche) donne un gros bonus d'intérêt : les itinéraires et boucles passent par ces lieux quand c'est possible.
 
 ### Photos

@@ -394,5 +394,6 @@ dialog#place::backdrop { background: rgb(10 15 20 / .5); }
 .rate small { color: var(--mute); font-size: 12px; padding-left: 3px; }
 .wish-t { color: #c2556a; white-space: nowrap; }
 .pv-time { margin: 3px 0; }
-.pv-time span { color: var(--mute); font-size: 13px; }
+.pv-two { display: flex; flex-wrap: wrap; gap: 2px 18px; font-size: 15px; }
+.pv-t i { font-style: normal; font-size: 19px; }
 #btab { margin-bottom: 12px; }

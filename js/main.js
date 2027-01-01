@@ -13,7 +13,7 @@ let weather = null;
 let drawer = null, sheet = null;   // volets du téléphone : liste et fiche
 import { navButtons, googlePlace, printRoadbook, trimIntro } from './export.js';
 
-export const VERSION = '2027-01-01 · 18.2';
+export const VERSION = '2027-01-01 · 18.3';
 
 const state = {
   view: 'route',
@@ -93,14 +93,15 @@ async function remoteSuggest(q, have = []) {
 
 let found = null;   // lieu cherché, affiché sur la carte
 /** Ce que la barre de recherche affiche au repos : le lieu cherché, sinon celui de la fonction en cours. */
-function activeName() {
-  const v = state.view, name = p => p.me ? 'Ma position' : p.name;
-  if (found) return found.name;
-  if (v === 'route' && state.route.B && (state.route.trip || state.route.computing)) return name(state.route.B);
-  if (v === 'around' && state.around.pos && !state.around.off) return name(state.around.pos);
-  if (v === 'loop' && state.loop.proposals.length && state.loop.home) return name(state.loop.home);
-  return '';
+function activePlace() {
+  const v = state.view;
+  if (found) return found;
+  if (v === 'route' && (state.route.trip || state.route.computing)) return state.route.B;
+  if (v === 'around' && !state.around.off) return state.around.pos;
+  if (v === 'loop' && state.loop.proposals.length) return state.loop.home;
+  return null;
 }
+const activeName = () => { const p = activePlace(); return p ? (p.me ? 'Ma position' : p.name) : ''; };
 let syncBar = () => {};
 /** Croix de la barre : retire le lieu cherché et annule la fonction en cours (itinéraire, zone ou boucles) ; tous les lieux reviennent. */
 function cancelMode() {
@@ -505,7 +506,7 @@ function renderAlts(fit = false) {
   el.innerHTML = `<span class="lbl">${al.routes.length} routes possibles</span><div class="alt-l">${al.routes.map((x, i) =>
     `<button type="button" class="alt-b" data-ri="${i}" aria-pressed="${i === al.sel}" style="--c:${altColor(i)}"><i></i><b>${tx(T[i])}</b><span>${km(T[i].km)}</span><small>${x.pass ? `par ${esc(x.pass.name)}` : 'la plus directe'}</small></button>`).join('')}</div>`;
   el.onclick = e => { const b = e.target.closest('[data-ri]'); if (b) pickAlt(+b.dataset.ri); };
-  mapx.showAlts(al.routes.map((x, i) => ({ coords: al.trips[i]?.coords || x.coords, label: tx(T[i]), selected: i === al.sel, color: altColor(i) })), { fit, onPick: pickAlt });
+  mapx.showAlts(al.routes.map((x, i) => ({ coords: al.trips[i]?.coords || x.coords, label: tx(T[i]), selected: i === al.sel, color: altColor(i) })), { fit, onPick: pickAlt, pins: [state.route.trip.A, ...state.route.trip.stops, state.route.trip.B] });
 }
 /** Choisit une des routes : ses arrêts sont calculés le long de son tracé. */
 function pickAlt(i) {
@@ -572,7 +573,7 @@ function viewAround() {
   $('#panel').innerHTML = `
     <section class="card" id="out" hidden></section>
     <details class="card asearch" id="aform" ${a.res ? '' : 'open'}>
-      <summary><span class="as-t">Autour de moi</span><span class="as-s" id="asum"></span></summary>
+      <summary><span class="as-t">Autour</span><span class="as-s" id="asum"></span></summary>
       <div id="fp" class="fld"></div>
       <span class="lbl">Jusqu'où ? Le dernier curseur touché compte.</span>
       <div class="lim" id="limh"><label class="lbl" for="maxh">Trajet maximum : <b id="maxhv"></b></label><input type="range" id="maxh" min="0.25" max="3" step="0.25"></div>
@@ -683,12 +684,12 @@ function ficheTimeHtml() {
   if (!f?.from || hav(f.from, f.p) < 0.3) return '';
   const est = hav(f.from, f.p) * ROAD_FACTOR, { fast, calm } = f;
   const src = f.from.me ? (f.from.sim ? `${f.from.name} (position simulée)` : 'ma position') : f.from.name;
-  const line = (e, icon, txt) => `<p class="pv-time">${icon} ${e?.r ? `<b>${hm(e.r.hours)}</b> · ${km(e.r.km)}` : e?.busy || !e ? '<b>…</b>' : '<b>non calculé</b>'} <span>${txt}</span></p>`;
+  const line = (e, icon, txt) => `<span class="pv-t" title="${txt}"><i role="img" aria-label="${txt}">${icon}</i> ${e?.r ? `<b>${hm(e.r.hours)}</b> · ${km(e.r.km)}` : e?.busy || !e ? '<b>…</b>' : '<b>non calculé</b>'}</span>`;
   const err = fast?.err || calm?.err;
   if (err && !fast?.r && !calm?.r) return `<p class="pv-time"><b>≈ ${hm(est / estSpeed())}</b> · ≈ ${km(est)}</p><div class="pv-slow">${err === 'nokey'
     ? '<span class="slow-err">Durée estimée : il manque la clé OpenRouteService sur cet appareil.</span><button type="button" class="btn" data-slowfix="key">Ajouter la clé pour le temps précis et la vraie route</button>'
     : `<span class="slow-err">Durée estimée, la vraie route n'a pas pu être calculée. ${esc(err)}</span><button type="button" class="btn" data-slowfix="retry">Réessayer</button>`}</div>`;
-  return line(fast, '⚡', 'le plus rapide') + line(calm, '🌿', 'sans autoroute ni péage')
+  return `<p class="pv-time pv-two">${line(fast, '🐇', 'Le plus rapide')}${line(calm, '🐢', 'Sans autoroute ni péage')}</p>`
     + `<div class="pv-slow"><small>depuis ${esc(src)}</small>${err ? '<button type="button" class="btn" data-slowfix="retry">Réessayer</button>' : ''}</div>`;
 }
 const paintFiche = () => { const el = document.querySelector('[data-ftime]'); if (el) el.innerHTML = ficheTimeHtml(); };
@@ -937,7 +938,7 @@ function viewSettings() {
         <p class="hint">Gratuite : créez un compte sur <a href="https://openrouteservice.org/dev/#/signup" target="_blank" rel="noopener">openrouteservice.org</a>, puis créez un token. Il reste dans ce navigateur et n'est jamais publié.</p></div>
       <div id="labs" class="fld"></div>
       <div id="avoid" class="fld"></div>
-      <p class="hint" style="margin-top:-4px">Ces choix s'appliquent à tous les modes (Autour de moi, Itinéraire, Boucle).</p>
+      <p class="hint" style="margin-top:-4px">Ces choix s'appliquent à tous les modes (Autour, Itinéraire, Boucle).</p>
       <div class="grid2">
         <div class="fld"><label class="lbl" for="slow">Durées × (voiture ancienne)</label><input type="number" id="slow" min="1" max="1.6" step="0.05"></div>
         <div class="fld"><label class="lbl" for="det">Détour max. pour un arrêt (km)</label><input type="number" id="det" min="3" max="60" step="1"></div>
@@ -1174,10 +1175,11 @@ function markTab() {
 
 function go(view, { tab = false } = {}) {
   if (!VIEWS[view]) view = 'around';
-  const again = tab && state.view === view;
-  // Autour de moi touché alors qu'on regarde autour d'une autre ville : on revient à ma position
-  if (again && view === 'around' && state.around.pos && !state.around.pos.me) Object.assign(state.around, { pos: null, res: null, hi: null, autoDone: false });
-  if (tab && view === 'around' && state.around.off) Object.assign(state.around, { off: false, autoDone: false });
+  if (tab && view === 'around') {   // Autour s'applique à la ville de la barre de recherche ; barre vide : à ma position
+    const a = state.around, p = activePlace(), same = a.pos && (p && !p.me ? hav(p, a.pos) < 0.1 : a.pos.me);
+    if (!same) Object.assign(a, { pos: p && !p.me ? { name: p.name, dep: p.dep || '', lat: p.lat, lon: p.lon } : null, res: null, hi: null });
+    if (!same || a.off) Object.assign(a, { off: false, autoDone: false });
+  }
   state.view = view;
   found = null; closePlace();
   markTab();
@@ -1233,8 +1235,10 @@ async function boot() {
   await Promise.all([loadPlaces(), loadDescriptions()]);
   loadCommunes();
   const seeded = Object.entries(testBatches()).flatMap(([n, ids]) => store.seedVisited(`desc-test-${n}`, ids.filter(id => placeById(id))) ? ids : []);
-  state.around.off = true; go('around');   // l'app s'ouvre sur tous les lieux de France ; Autour de moi se lance en touchant son onglet
+  state.around.off = true; go('around');   // l'app s'ouvre avec tous les lieux ; Autour se lance en touchant son onglet
   mapx.fitFrance();
+  // Puis la carte se cadre à environ 1 h 30 de route (≈ 100 km à vol d'oiseau par le plus rapide) autour de ma position, sans cercle (sauf si l'on a déjà commencé autre chose).
+  locate().then(me => { if (state.view === 'around' && state.around.off && !found && !fiche) mapx.fitRadius(me, 100); }).catch(() => {});
   if (seeded.length) toast(`${seeded.length} nouveaux descriptifs à tester : ${seeded.map(id => placeById(id)?.name).filter(Boolean).join(', ')}. Ils sont dans Carnet › Visités (décochez « Visité » ensuite si vous voulez).`, 10000);
   else if (!store.settings().orsKey) toast('Bienvenue ! Ajoutez votre clé OpenRouteService dans les réglages (⚙) pour calculer les itinéraires.', 7000);
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').then(r => r.update()).catch(() => {});
