@@ -5,6 +5,10 @@ import * as ors from './ors.js';
 import * as store from './store.js';
 
 const baseCache = new Map();
+const wished = p => store.isWished(p.id);
+const WISH = 2;            // un lieu « Envie d'y aller » autorise un détour deux fois plus grand
+/** Autres idées d'arrêt : les envies d'abord, puis le meilleur score. */
+const wishFirst = l => [...l.filter(x => wished(x.p)), ...l.filter(x => !wished(x.p))];
 const ROAD = 1.3;          // km de route par km à vol d'oiseau, sans autoroute (estimation)
 const DETOUR_ROAD = 1.3;   // un arrêt à x km de la route rallonge chaque étape voisine d'environ x × 1,3
 
@@ -79,6 +83,44 @@ function compare(a, b) {
 }
 
 /**
+ * Enlève d'un tracé les allers-retours sur la même route (on quitte la route, puis on revient par le même chemin).
+ * keep : lieux imposés, qu'on ne retire jamais. Renvoie le tracé nettoyé, avec cut = true si on a coupé.
+ */
+export function dropSpurs(r, keep = []) {
+  const STEP = 0.1, TOL = 0.07, RUN = 8;   // échantillons tous les 100 m ; même route reprise sur au moins 800 m
+  for (let round = 0; round < 6; round++) {
+    const line = prepLine(r.coords), S = [], grid = new Map(), cl = Math.cos(line.pts[0].lat * Math.PI / 180);
+    for (let d = 0, k = 0; d <= line.total; d += STEP) {
+      while (k < line.cum.length - 2 && line.cum[k + 1] < d) k++;
+      const a = line.pts[k], b = line.pts[k + 1], t = (d - line.cum[k]) / ((line.cum[k + 1] - line.cum[k]) || 1);
+      S.push({ x: (a.lon + (b.lon - a.lon) * t) * 111.32 * cl, y: (a.lat + (b.lat - a.lat) * t) * 110.57, lat: a.lat + (b.lat - a.lat) * t, lon: a.lon + (b.lon - a.lon) * t, k });
+    }
+    const near = (p, q) => p && q && Math.hypot(p.x - q.x, p.y - q.y) < TOL;
+    const cell = (p, dx = 0, dy = 0) => (Math.round(p.x / STEP) + dx) + '|' + (Math.round(p.y / STEP) + dy);
+    S.forEach((p, i) => { const c = cell(p); if (!grid.has(c)) grid.set(c, []); grid.get(c).push(i); });
+    let hit = null;
+    for (let i = 0; i < S.length && !hit; i++) {
+      const js = [];
+      for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) for (const j of grid.get(cell(S[i], dx, dy)) || []) if (j > i + 2 * RUN && near(S[i], S[j])) js.push(j);
+      for (const j0 of js.sort((a, b) => b - a)) {
+        let j = j0, ok = true;
+        for (let s = 1; s <= RUN && ok; s++) { const n = [j - 1, j - 2, j].find(m => near(S[i + s], S[m])); if (n == null) ok = false; else j = n; }
+        if (ok && j0 - j >= RUN / 2 && !keep.some(q => S.slice(i, j0).some(p => hav(p, q) < 1.5))) { hit = [i, j0]; break; }
+      }
+    }
+    if (!hit) break;
+    const ki = S[hit[0]].k, kj = S[hit[1]].k + 1, ratio = r.km / (line.total || 1);
+    const dKm = (line.cum[kj] - line.cum[ki]) * ratio, dH = r.vtime ? r.vtime[kj] - r.vtime[ki] : r.hours * dKm / r.km;
+    let acc = 0, li = r.legs.findIndex(l => (acc += l.km) > line.cum[ki] * ratio); if (li < 0) li = r.legs.length - 1;
+    r = { ...r, cut: true, km: r.km - dKm, hours: r.hours - dH,
+      coords: [...r.coords.slice(0, ki + 1), ...r.coords.slice(kj)],
+      vtime: r.vtime && Float64Array.from([...r.vtime.slice(0, ki + 1), ...[...r.vtime.slice(kj)].map(t => t - dH)]),
+      legs: r.legs.map((l, i) => i === li ? { km: l.km - dKm, hours: l.hours - dH } : l) };
+  }
+  return r;
+}
+
+/**
  * Routes possibles pour un trajet : la principale, puis jusqu'à deux autres vraiment différentes.
  * Trajet court : alternatives d'OpenRouteService. Sinon (ou s'il n'y en a pas assez), on passe par un village
  * d'un côté puis de l'autre de la route principale.
@@ -88,10 +130,12 @@ export async function altRoutes({ A, B, vias = [] }) {
   await loadCommunes();
   const v = vias.filter(Boolean), pts = [A, ...v, B], main = await mainBase(A, v, B);
   const out = [{ ...main, pass: null }];
-  const add = (r, pass) => {
+  const add = (r0, pass) => {
+    const r = dropSpurs(r0, v);   // crochet inutile retiré ; ce qui reste doit être une vraie autre route
+    if (r.cut) pass = null;
     if (out.length >= 3 || r.hours > main.hours * 1.7 + 0.15) return;
     const cmp = out.map(o => compare(r, o));
-    if (cmp.some(c => c.shared > 0.75)) return;
+    if (cmp.some(c => c.shared > 0.7)) return;
     const p = pass || cmp[0].far.p;
     let name = pass?.name || nearestCommune(p)?.name || '';
     if (out.some(o => o.pass?.name === name)) {   // même nom que l'autre route : on prend une commune plus loin sur celle-ci
@@ -112,7 +156,7 @@ export async function altRoutes({ A, B, vias = [] }) {
   const len = main.legs[li].km / (main.km || 1) * line.total;
   const rad = Math.PI / 180;
   const brg = Math.atan2((Q.lon - P.lon) * Math.cos((P.lat + Q.lat) / 2 * rad), Q.lat - P.lat) / rad;
-  for (const [f, side] of [[0.22, 1], [0.22, -1], [0.38, 1], [0.38, -1]]) {
+  for (const [f, side] of [[0.22, 1], [0.22, -1], [0.38, 1], [0.38, -1], [0.55, 1], [0.55, -1]]) {
     if (out.length >= 3) break;
     const off = Math.min(80, d * f), pt = offsetPoint(pointAt(line, before + len / 2), off, brg + 90 * side);
     const near = activePlaces().map(p => ({ p, k: hav(p, pt) })).filter(x => x.k < off * 0.6 && !pts.some(q => hav(q, x.p) < 2))
@@ -143,6 +187,7 @@ export async function planRoute(opts, overrides = {}) {
   if (!base.vtime) for (let i = 0; i < times.length; i++) times[i] = line.cum[i] / line.total * base.hours;
   const kmh = base.km / base.hours;
   const detour = store.settings().detourKm || 20;
+  const reach = p => wished(p) ? detour * WISH : detour;
   const slowKmh = 45 / (store.settings().slowFactor || 1);           // vitesse sur les routes qui mènent aux villages
 
   // Mesure d'une étape entre deux positions du trajet : km ou heures, détours compris.
@@ -152,13 +197,13 @@ export async function planRoute(opts, overrides = {}) {
 
   // Lieux labellisés proches du trajet, projetés sur la route.
   const lats = line.pts.map(p => p.lat), lons = line.pts.map(p => p.lon);
-  const pad = detour / 70 + 0.1;
+  const pad = detour * WISH / 70 + 0.1;
   const box = [Math.min(...lats) - pad, Math.max(...lats) + pad, Math.min(...lons) - pad * 1.5, Math.max(...lons) + pad * 1.5];
   const viaIds = new Set(vias.map(v => v.placeId).filter(Boolean));
   const cands = activePlaces()
     .filter(p => !viaIds.has(p.id) && p.lat > box[0] && p.lat < box[1] && p.lon > box[2] && p.lon < box[3])
     .map(p => ({ p, ...project(line, p) }))
-    .filter(x => x.off <= detour * 1.8);
+    .filter(x => x.off <= reach(x.p) * (wished(x.p) ? 1 : 1.8));
 
   // Limites des tronçons : départ, chaque étape imposée, arrivée.
   const bounds = [0];
@@ -180,11 +225,11 @@ export async function planRoute(opts, overrides = {}) {
         for (let j = 0; j < n; j++, idx++) {
           const t = s0 + step * (j + 1);
           const pool = cands.filter(x => !used.has(x.p.id) && x.along > prev.along + step * 0.3 && x.along > t - step * 0.45 && x.along < Math.min(s1, t + step * 0.45))
-            .map(x => ({ ...x, score: Math.abs(x.along - t) / step * 40 + x.off * 1.2 - interest(x.p) }))
+            .map(x => ({ ...x, score: Math.abs(x.along - t) / step * 40 + x.off * (wished(x.p) ? 0.5 : 1.2) - interest(x.p) }))
             .sort((a, b) => a.score - b.score);
           let pick = overrides[idx] ? (pool.find(x => x.p.id === overrides[idx]) || cands.find(x => x.p.id === overrides[idx])) : null;
-          if (!pick) pick = pool.find(x => x.off <= detour) || null;
-          const alts = pool.filter(x => x !== pick).slice(0, 5).map(x => altOf(x));
+          if (!pick) pick = pool.find(x => x.off <= reach(x.p)) || null;
+          const alts = wishFirst(pool.filter(x => x !== pick)).slice(0, 5).map(x => altOf(x));
           if (pick) { used.add(pick.p.id); stops.push(stopFromPlace(pick.p, { off: pick.off, alts })); prev = pick; }
           else { stops.push(await freeStop(pointAt(line, t), { off: 0, alts })); prev = { along: t, off: 0 }; }
         }
@@ -200,11 +245,11 @@ export async function planRoute(opts, overrides = {}) {
           const scored = cands.filter(x => !used.has(x.p.id) && x.along > cur.along && x.along < s1)
             .map(x => ({ ...x, leg: measure(cur, x, f) }))
             .filter(x => x.leg > Tk * 0.6 && x.leg < Tk * 1.25)
-            .map(x => ({ ...x, score: Math.abs(x.leg - Tk) / Tk * 70 + Math.max(0, x.leg - T) / T * 120 + x.off * 0.8 - interest(x.p) }))
+            .map(x => ({ ...x, score: Math.abs(x.leg - Tk) / Tk * 70 + Math.max(0, x.leg - T) / T * 120 + x.off * (wished(x.p) ? 0.3 : 0.8) - interest(x.p) }))
             .sort((a, b) => a.score - b.score);
           let pick = overrides[idx] ? (scored.find(x => x.p.id === overrides[idx]) || cands.find(x => x.p.id === overrides[idx])) : null;
-          if (!pick) pick = scored.find(x => x.off <= detour && x.leg >= Tk * 0.8 && x.leg <= Math.min(Tk * 1.12, T * 1.12)) || null;
-          const alts = scored.filter(x => x !== pick).slice(0, 5).map(x => altOf(x, opts.mode === 'h' ? { legH: x.leg } : { legKm: x.leg }));
+          if (!pick) pick = scored.find(x => x.off <= reach(x.p) && x.leg >= Tk * 0.8 && x.leg <= Math.min(Tk * 1.12, T * 1.12)) || null;
+          const alts = wishFirst(scored.filter(x => x !== pick)).slice(0, 5).map(x => altOf(x, opts.mode === 'h' ? { legH: x.leg } : { legKm: x.leg }));
           if (pick) { used.add(pick.p.id); stops.push(stopFromPlace(pick.p, { off: pick.off, alts })); cur = pick; }
           else {
             // Pas de village au bon endroit : arrêt libre au point qui donne exactement la bonne étape.
@@ -261,7 +306,7 @@ export async function planRoute(opts, overrides = {}) {
 /** Lieux à faire dans la journée autour d'un point : durée et distance maximales. */
 export async function aroundMe(pos, maxHours, maxKm) {
   const reach = Math.min(maxHours * 80, maxKm || Infinity);
-  const near = activePlaces().map(p => ({ p, d: hav(pos, p) })).filter(x => x.d <= reach).sort((a, b) => a.d - b.d).slice(0, 90);
+  const near = activePlaces().map(p => ({ p, d: hav(pos, p) })).filter(x => x.d <= reach).sort((a, b) => wished(b.p) - wished(a.p) || a.d - b.d).slice(0, 90);
   let estimated = false, res;
   if (store.settings().orsKey && near.length) {
     try { res = await ors.matrix(pos, near.map(x => x.p)); }
@@ -336,11 +381,11 @@ export async function proposeLoops({ home, dayKm, spacingKm, dayNames, weekend =
       for (const mk of marks) {
         const target = pointAt(line, mk.at * line.total / L);
         const cand = pool.filter(p => !used.has(p.id)).map(p => ({ p, d: hav(target, p) }))
-          .filter(x => x.d <= detour).map(x => ({ ...x, s: x.d * 1.2 - interest(x.p) })).sort((a, b) => a.s - b.s);
+          .filter(x => x.d <= detour * (wished(x.p) ? WISH : 1)).map(x => ({ ...x, s: x.d * (wished(x.p) ? 0.5 : 1.2) - interest(x.p) })).sort((a, b) => a.s - b.s);
         const extra = { night: mk.night, day: mk.day, nightName: mk.night ? dayNames?.[mk.day] : null };
         if (cand[0]) {
           used.add(cand[0].p.id);
-          stops.push(stopFromPlace(cand[0].p, { ...extra, off: cand[0].d, alts: cand.slice(1, 6).map(x => ({ placeId: x.p.id, name: x.p.name, dep: x.p.dep, labels: x.p.labels, lat: x.p.lat, lon: x.p.lon, off: x.d })) }));
+          stops.push(stopFromPlace(cand[0].p, { ...extra, off: cand[0].d, alts: wishFirst(cand.slice(1)).slice(0, 5).map(x => ({ placeId: x.p.id, name: x.p.name, dep: x.p.dep, labels: x.p.labels, lat: x.p.lat, lon: x.p.lon, off: x.d })) }));
         } else {
           free++;
           const nc = nearestCommune(target);

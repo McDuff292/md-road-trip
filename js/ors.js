@@ -63,7 +63,7 @@ function routeBody(points, times) {
   const avoid = avoidList();
   return {
     coordinates: points.map(p => [+p.lon.toFixed(5), +p.lat.toFixed(5)]),
-    instructions: times,
+    instructions: times || points.length > 2,   // sans instructions, ORS ne donne pas le détail des étapes
     radiuses: points.map(() => 5000),
     ...(avoid.length ? { options: { avoid_features: avoid } } : {})
   };
@@ -91,6 +91,7 @@ function parseRoute(f, points, times) {
     const l = { km: s.distance / 1000, hours: s.duration / 3600 * slow };
     if (i > 0 && points[i]?.pass) { const p = legs[legs.length - 1]; p.km += l.km; p.hours += l.hours; } else legs.push(l);
   });
+  if (!legs.length) legs.push({ km: f.properties.summary.distance / 1000, hours: f.properties.summary.duration / 3600 * slow });   // trajet direct : une seule étape
   return { coords, vtime, km: f.properties.summary.distance / 1000, hours: f.properties.summary.duration / 3600 * slow, legs };
 }
 

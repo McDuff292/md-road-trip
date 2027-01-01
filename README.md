@@ -91,7 +91,7 @@ Points au centre des communes, outre-mer non couvert. Le poids de chaque réseau
 
 - Carte plein écran ; la liste (`#drawer`) et la fiche d'un lieu (`#sheet`) sont des volets qui montent du bas, à tirer par la poignée (`js/drawer.js`). Sur grand écran : liste à gauche, carte à droite, fiche en fenêtre.
 - L'app s'ouvre toujours sur « Autour de moi » et cherche tout de suite les lieux à moins de 1 h 30. La position est simulée (Paris par défaut) tant que ⚙ Réglages › Position n'est pas passé sur « GPS du téléphone ».
-- Toucher un rond, une ligne de la liste ou un résultat de la barre de recherche ouvre directement la fiche (Y aller, Lieux autour, Exporter l'itinéraire, note, photos, descriptif).
+- Toucher un rond ou une ligne de la liste ouvre directement la fiche ; un résultat de la barre de recherche s'affiche d'abord sur la carte, et la fiche s'ouvre en touchant son rond (Y aller, Lieux autour, Naviguer, note, photos, descriptif).
 - « Y aller » calcule tout de suite l'itinéraire depuis la position, avec le découpage par défaut de ⚙ Réglages. Dans Itinéraire, le calcul part dès que départ et arrivée sont choisis.
 - Labels et options d'évitement se règlent seulement dans ⚙ Réglages.
 - Téléphone : onglets en bas ; à droite de la recherche, recentrer sur ma position et Réglages ; dessous, les catégories (Villages, Sites ; Musées, Restaurants, Hôtels, Architecture à venir), réglées dans `CATS` (`js/data.js`).

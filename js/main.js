@@ -13,7 +13,7 @@ let weather = null;
 let drawer = null, sheet = null;   // volets du téléphone : liste et fiche
 import { navButtons, googlePlace, printRoadbook, trimIntro } from './export.js';
 
-export const VERSION = '2026-12-31 · 18.0';
+export const VERSION = '2027-01-01 · 18.1';
 
 const state = {
   view: 'route',
@@ -37,7 +37,9 @@ const starsHtml = id => `<span class="stars" role="group" aria-label="Ma note">$
   `<button type="button" data-rate="${n}" data-id="${esc(id)}" aria-label="${n} sur 5" aria-pressed="${store.rating(id) >= n}">${store.rating(id) >= n ? '★' : '☆'}</button>`).join('')}</span>`;
 
 /** Note + « visité » modifiables directement sous le nom d'un lieu labellisé. */
-const controls = id => id ? `<div class="ctl">${starsHtml(id)}<label class="vis-chk"><input type="checkbox" data-visit="${esc(id)}" ${store.isVisited(id) ? 'checked' : ''}> Visité</label>
+/** Pour l'instant, seule la note de l'utilisateur existe (pas de comptes) : on n'invente pas d'avis. */
+const nAvis = id => store.rating(id) ? '1 avis (le vôtre)' : 'Aucun avis';
+const controls = id => id ? `<div class="ctl"><span class="rate">${starsHtml(id)}<small data-navis="${esc(id)}">${nAvis(id)}</small></span><label class="vis-chk"><input type="checkbox" data-visit="${esc(id)}" ${store.isVisited(id) ? 'checked' : ''}> Visité</label>
   <label class="vis-chk wish"><input type="checkbox" data-wish="${esc(id)}" ${store.isWished(id) ? 'checked' : ''}> Envie d'y aller</label></div>` : '';
 
 function busy(on, msg = 'Calcul en cours…') {
@@ -89,6 +91,26 @@ async function remoteSuggest(q, have = []) {
   } catch { return []; }   // la recherche locale suffit
 }
 
+let clearSearch = () => {};
+/** Croix sur la carte : annule la fonction en cours (itinéraire, zone ou boucles) et rend tous les lieux. */
+const MODE_OFF = { route: 'Annuler l\'itinéraire', around: 'Annuler Autour de moi', loop: 'Annuler les boucles' };
+function syncCancel() {
+  const b = $('.ms-off'), v = state.view; if (!b) return;
+  b.hidden = !((v === 'route' && state.route.trip) || (v === 'around' && state.around.pos && !state.around.off) || (v === 'loop' && state.loop.proposals.length));
+  if (MODE_OFF[v]) b.innerHTML = `<span aria-hidden="true">✕</span> ${MODE_OFF[v]}`;
+}
+function cancelMode() {
+  const v = state.view;
+  closePlace();
+  if (v === 'route') Object.assign(state.route, { B: null, vias: [], overrides: {}, trip: null, alts: null });
+  else if (v === 'around') Object.assign(state.around, { res: null, hi: null, off: true });
+  else if (v === 'loop') Object.assign(state.loop, { proposals: [], sel: -1 });
+  VIEWS[v]();
+  mapx.showPlaces(activePlaces());
+  if (isPhone()) drawer.set('mini');
+  syncCancel();
+}
+
 /** Barre de recherche en haut de la carte : chercher un lieu, le voir sur la carte, puis fiche / autour d'ici / y aller. */
 function mapSearch() {
   const box = document.createElement('div');
@@ -105,13 +127,15 @@ function mapSearch() {
     </div>
     <div class="cats" role="group" aria-label="Ce que je veux voir">${CATS.map(c => `<button type="button" class="cat" data-cat="${c.k}" aria-pressed="${!!(store.settings().cats || {})[c.k]}"${c.labels.length ? '' : ' data-soon'}>${c.icon} ${c.name}</button>`).join('')}</div>
     <ul role="listbox" hidden></ul>
-    <div class="wx" hidden></div>`;
+    <div class="ms-low"><div class="wx" hidden></div><button type="button" class="ms-off" hidden></button></div>`;
   mapx.addOverlay(box);
   weather = makeWeather($('.wx', box));
   const inp = $('input', box), ul = $('ul[role=listbox]', box), x = $('.ms-x', box);
-  let items = [], cur = -1, seq = 0;
+  $('.ms-off', box).onclick = cancelMode;
+  let items = [], cur = -1, seq = 0, shown = false;   // shown : un résultat est affiché sur la carte
   const render = () => { ul.innerHTML = items.map((it, i) => `<li role="option" data-i="${i}" aria-selected="${i === cur}"><span>${esc(it.name)}</span><small>${esc(it.detail || '')}</small></li>`).join(''); ul.hidden = !items.length; };
-  const clear = () => { inp.value = ''; items = []; render(); x.hidden = true; };
+  const clear = () => { seq++; shown = false; inp.value = ''; items = []; render(); x.hidden = true; };
+  clearSearch = () => { if (shown) clear(); };
   const lookup = debounce(async () => {
     const q = inp.value.trim(), my = ++seq;
     x.hidden = !inp.value;
@@ -121,10 +145,15 @@ function mapSearch() {
     if (my === seq && extra.length) { items = [...items, ...extra].slice(0, 10); render(); }
   }, 180);
   const choose = it => {
-    clear(); inp.blur();
+    closePlace(); clear(); inp.blur();
     const p = (it.placeId && placeById(it.placeId)) || { name: it.name, dep: DEPS[it.dep] || it.dep || '', lat: it.lat, lon: it.lon, labels: [] };
     mapx.clearFound();
-    tapPlace(p, { zoom: 9 });   // assez large pour situer le lieu dans sa région
+    // Le lieu s'affiche sur la carte ; sa fiche ne s'ouvre qu'en touchant son rond (ou son nom).
+    inp.value = it.name; x.hidden = false; shown = true;
+    if (isPhone()) drawer.set('mini');
+    mapx.highlight(p, null, { onClick: () => tapPlace(p) }); placeHl = true;
+    mapx.centerOn(p, 10);   // assez large pour situer le lieu dans sa région
+    weather?.set(p);
   };
   inp.addEventListener('input', lookup);
   inp.addEventListener('keydown', e => {
@@ -134,8 +163,8 @@ function mapSearch() {
     else if (e.key === 'Escape') { clear(); inp.blur(); }
   });
   inp.addEventListener('blur', () => setTimeout(() => { ul.hidden = true; }, 150));
-  inp.addEventListener('focus', () => { if (items.length) ul.hidden = false; });
-  x.onclick = () => { clear(); inp.focus(); };
+  inp.addEventListener('focus', () => { if (items.length) ul.hidden = false; if (shown) inp.select(); });
+  x.onclick = () => { if (shown) { clear(); closePlace(); } else { clear(); inp.focus(); } };
   $('[data-ms="settings"]', box).onclick = () => go('settings');
   $('[data-ms="me"]', box).onclick = () => locate().then(me => { mapx.centerOn(me, Math.max(mapx.zoom(), 10)); if (state.view !== 'around') mapx.showMe(me, 0, { fit: false }); })
     .catch(e => toast(e.message || 'Position indisponible.'));
@@ -273,7 +302,7 @@ function tripHtml(trip, { alts = false, saved = false, back = false } = {}) {
     const a = pts[i], b = pts[i + 1];
     const estKm = hav(a, b) * 1.3;
     return `<div class="leg"><span>${l ? `<b>${km(l.km)}</b> · <b>${hm(l.hours)}</b>` : `≈ <b>${km(estKm)}</b> · ≈ <b>${hm(estKm / estSpeed())}</b> <small>(estimation)</small>`}</span>
-      <span class="leg-go">${navButtons([a, b], { cls: '', text: 'Exporter' })}</span></div>`;
+      <span class="leg-go">${navButtons([a, b], { cls: '' })}</span></div>`;
   };
   const totKm = exact ? trip.km : trip.estKm, totH = exact ? trip.hours : trip.estKm / estSpeed();
   const head = `
@@ -314,7 +343,7 @@ function tripHtml(trip, { alts = false, saved = false, back = false } = {}) {
       <button type="button" class="btn" data-act="pdf">Road book PDF</button>
       ${Object.keys(state.route.overrides).length && trip.kind === 'route' ? '<button type="button" class="btn" data-act="reset">Arrêts proposés d\'origine</button>' : ''}
     </div>
-    <p class="hint">${exact ? '' : 'Distances et durées estimées : le calcul exact a échoué' + (trip.error ? ` (${esc(trip.error)})` : '') + '. '}L'export s'ouvre dans l'app de navigation de votre appareil, qui recalcule sa propre route entre les arrêts.</p>`;
+    <p class="hint">${exact ? '' : 'Distances et durées estimées : le calcul exact a échoué' + (trip.error ? ` (${esc(trip.error)})` : '') + '. '}« Naviguer » ouvre l'app de navigation de votre appareil, qui recalcule sa propre route entre les arrêts.</p>`;
   return head + `<ol class="tl">${list}</ol>` + actions;
 }
 
@@ -442,8 +471,9 @@ function altTime(i) {
   const cur = al.trips[al.sel], b = al.routes[al.sel], n = cur.stops.length > cur.vias.length;
   return { hours: al.routes[i].hours * (n ? cur.hours / b.hours : 1), km: al.routes[i].km * (n ? cur.km / b.km : 1), about: n };
 }
-const altColor = i => { const al = state.route.alts; return i === al.sel ? mapx.GREEN : mapx.ALT_COLORS[al.routes.map((_, k) => k).filter(k => k !== al.sel).indexOf(i)]; };
-/** Autres routes sur la carte (tons plus clairs, durée posée dessus) et dans le volet. */
+/** Une couleur fixe par route : elle ne change pas quand on en choisit une autre. */
+const altColor = i => mapx.TRIP_COLORS[i % 4];
+/** Autres routes sur la carte (une couleur chacune, durée posée dessus) et dans le volet. */
 function renderAlts(fit = false) {
   const al = state.route.alts, el = $('#alts');
   if (!al || !el) return;
@@ -481,9 +511,11 @@ function renderRoute(fit = false) {
   out.hidden = false;
   out.innerHTML = `<h2>${esc(r.A.me ? 'Ma position' : r.A.name)} → ${esc(r.B.me ? 'Ma position' : r.B.name)}</h2><p class="hint" style="margin:0 0 6px">${target}</p>${warn}<div id="alts"></div>` + tripHtml(t, { alts: true });
   bindTrip(out, t, { onAlt: (i, pid) => { for (const k of Object.keys(r.overrides)) if (+k > i) delete r.overrides[k]; r.overrides[i] = pid; closePlace(); runRoute(); } });
+  syncCancel();
   mapx.showPlaces(activePlaces(), true);
-  mapx.showTrip(t, { fit, onStopClick: (p, i) => openPlace(p, { from: i > 0 ? [t.A, ...t.stops][i - 1] : null }) });
-  if (isPhone() && fit) { const f = $('#rform'); if (f) f.open = false; drawer.set('mini'); $('#panel').scrollTop = 0; mapx.showTrip(t, { fit: true, onStopClick: (p, i) => openPlace(p, { from: i > 0 ? [t.A, ...t.stops][i - 1] : null }) }); }
+  const look = { color: altColor(r.alts?.sel || 0), weight: 7 };
+  mapx.showTrip(t, { ...look, fit, onStopClick: (p, i) => openPlace(p, { from: i > 0 ? [t.A, ...t.stops][i - 1] : null }) });
+  if (isPhone() && fit) { const f = $('#rform'); if (f) f.open = false; drawer.set('mini'); $('#panel').scrollTop = 0; mapx.showTrip(t, { ...look, fit: true, onStopClick: (p, i) => openPlace(p, { from: i > 0 ? [t.A, ...t.stops][i - 1] : null }) }); }
   renderAlts(fit);
 }
 
@@ -534,7 +566,7 @@ function viewAround() {
     const n = Object.values(store.settings().labels).filter(Boolean).length;
     $('#asum').textContent = `${a.pos ? (a.pos.me ? (a.pos.sim ? `${a.pos.name} (simulée)` : 'Ma position') : a.pos.name) : 'Choisir un départ'} · ${a.limit === 'h' ? hm(a.maxH) : km(a.maxKm)} · ${n} label${n > 1 ? 's' : ''}`;
   };
-  const drawZone = fit => { if (a.pos) weather?.set(a.pos);
+  const drawZone = fit => { a.off = false; syncCancel(); if (a.pos) weather?.set(a.pos);
     if (a.pos) mapx.showMe(a.pos, aroundRadius(a), { fit, keepHighlight: !!a.hi, ...zoneOpts(a) }); };
   sync();
   $('#maxh').oninput = e => { a.maxH = +e.target.value; a.limit = 'h'; sync(); drawZone(false); };
@@ -543,6 +575,7 @@ function viewAround() {
   $('#go').onclick = () => runAround();
   mapx.clearTrip();
   if (a.res) renderAround(false);
+  else if (a.off && a.pos) { weather?.set(a.pos); mapx.showMe(a.pos, 0, { fit: false }); mapx.showPlaces(activePlaces()); }   // annulé par la croix
   else if (a.pos) { drawZone(true); autoAround(); }
   else locate().then(p => { a.pos = p; viewAround(); }).catch(() => {});
 }
@@ -559,6 +592,7 @@ function autoAround() {
 function runAround() {
   const a = state.around;
   if (!a.pos) { toast('Choisissez un point de départ ou utilisez votre position.'); return; }
+  a.off = false; syncCancel();
   guard(async () => {
     busy(true, 'Calcul des temps de trajet…');
     a.res = await aroundMe(a.pos, a.limit === 'h' ? a.maxH : Infinity, a.limit === 'km' ? a.maxKm : null);
@@ -670,7 +704,8 @@ function renderAround(fit) {
   const a = state.around, out = $('#out'); if (!out) return;
   const items = [...a.res.items];
   const sorters = { interest: (x, y) => y.interest - x.interest || x.hours - y.hours, km: (x, y) => x.km - y.km, h: (x, y) => x.hours - y.hours };
-  items.sort(sorters[a.sort]);
+  const wish = x => store.isWished(x.place.id);
+  items.sort((x, y) => wish(y) - wish(x) || sorters[a.sort](x, y));   // les envies toujours en haut
   out.hidden = false;
   out.innerHTML = `
     <h2 class="res-t">${items.length} lieu${items.length > 1 ? 'x' : ''} à moins de ${a.res.limit === 'h' ? hm(a.res.value) : km(a.res.value)}</h2>
@@ -683,7 +718,7 @@ function renderAround(fit) {
       const p = x.place, v = store.isVisited(p.id);
       return `<li class="${v ? 'visited' : ''} ${a.hi === p.id ? 'hi' : ''}" data-row="${esc(p.id)}">
         <div class="li-main" role="button" tabindex="0" data-hi="${esc(p.id)}">
-          <span class="nm">${esc(p.name)}${v ? ' <small>· visité</small>' : ''}</span>
+          <span class="nm">${esc(p.name)}${v ? ' <small>· visité</small>' : ''}${wish(x) ? ' <small class="wish-t">♥ envie d\'y aller</small>' : ''}</span>
           <span class="meta">${esc(p.dep)}</span>
           <span class="tags">${labelTags(p.labels, p)}</span>
         </div>
@@ -772,7 +807,7 @@ function runLoops() {
 
 function renderProposals(fit) {
   const l = state.loop, el = $('#props'), out = $('#out'); if (!el) return;
-  el.hidden = !l.proposals.length;
+  el.hidden = !l.proposals.length; syncCancel();
   el.innerHTML = `<h2>${l.proposals.length} trajet${l.proposals.length > 1 ? 's' : ''} possible${l.proposals.length > 1 ? 's' : ''}</h2>
     <p class="hint">Survolez un trajet pour voir ses étapes sur la carte, touchez-le pour les détailler.</p>
     <div class="props">${l.proposals.map((p, i) => `<button type="button" class="prop" data-i="${i}" aria-pressed="${l.sel === i}" style="--c:${mapx.TRIP_COLORS[i % 4]}">
@@ -944,6 +979,7 @@ function viewSettings() {
  */
 /** Toucher un lieu (rond de la carte, ligne de la liste, résultat de recherche) : sa fiche sort tout de suite. */
 function tapPlace(p, { zoom } = {}) {
+  clearSearch();
   const a = state.around, inRes = state.view === 'around' && a.res?.items?.some(x => x.place.id === p.id);
   if (inRes) pickAround(p.id, { scroll: true, fromMap: true });
   else { mapx.highlight(p, null, { label: false }); placeHl = true; }
@@ -1065,6 +1101,7 @@ function onControl(e) {
     const id = r.dataset.id, n = +r.dataset.rate;
     store.setRating(id, store.rating(id) === n ? 0 : n);
     $$(`[data-rate][data-id="${CSS.escape(id)}"]`).forEach(b => { const on = store.rating(id) >= +b.dataset.rate; b.textContent = on ? '★' : '☆'; b.setAttribute('aria-pressed', String(on)); });
+    $$(`[data-navis="${CSS.escape(id)}"]`).forEach(x => { x.textContent = nAvis(id); });
     e.stopPropagation();
     return;
   }
@@ -1074,7 +1111,7 @@ function onControl(e) {
     store.setWished(id, w.checked);
     $$(`[data-wish="${CSS.escape(id)}"]`).forEach(x => { x.checked = w.checked; });
     if (state.around.res) state.around.res.items.forEach(x => { x.interest = interest(x.place); });
-    mapx.refreshDots?.();
+    if (state.view === 'around' && state.around.res) renderAround(false); else mapx.refreshDots?.();
     toast(w.checked ? 'Ajouté à vos envies : les itinéraires et boucles passeront par là dès que possible.' : 'Retiré de vos envies.');
     return;
   }
@@ -1098,8 +1135,9 @@ function go(view, { tab = false } = {}) {
   const again = tab && state.view === view;
   // Autour de moi touché alors qu'on regarde autour d'une autre ville : on revient à ma position
   if (again && view === 'around' && state.around.pos && !state.around.pos.me) Object.assign(state.around, { pos: null, res: null, hi: null, autoDone: false });
+  if (tab && view === 'around' && state.around.off) Object.assign(state.around, { off: false, autoDone: false });
   state.view = view;
-  closePlace();
+  clearSearch(); closePlace();
   $$('[data-view]').forEach(b => b.setAttribute('aria-current', b.dataset.view === view ? 'page' : 'false'));
   if (view !== 'around') mapx.showMe(null);
   mapx.showPlaces(activePlaces(), view === 'route' && !!state.route.trip);
@@ -1107,6 +1145,7 @@ function go(view, { tab = false } = {}) {
   $('#panel').scrollTop = 0;
   if (isPhone()) drawer.set({ around: 'mini', route: state.route.trip ? 'mini' : 'half', loop: state.loop.proposals?.length ? 'mini' : 'half' }[view] || 'full');
   if (location.hash.slice(1) !== view) history.replaceState(null, '', '#' + view);
+  syncCancel();
   if (tab) frameView(view);
 }
 
@@ -1129,7 +1168,11 @@ async function boot() {
   drawer = makeDrawer($('#drawer'), $('#panel'), {
     order: ['mini', 'half', 'full'],
     snaps: h => ({ mini: 92, half: Math.round(h * 0.5), full: h - 8 }),
-    onChange: (s, v) => mapx.setPadBottom(v)
+    onChange: (s, v) => {
+      mapx.setPadBottom(v);
+      // Le volet a changé de hauteur : les routes (ou les boucles) restent toutes visibles au-dessus.
+      if (drawerBefore === null && (s === 'mini' || s === 'half') && ((state.view === 'route' && state.route.trip) || (state.view === 'loop' && state.loop.proposals.length))) mapx.fitWhat('route');
+    }
   });
   sheet = makeDrawer($('#sheet'), $('#sheet-body'), {
     order: ['half', 'full'],

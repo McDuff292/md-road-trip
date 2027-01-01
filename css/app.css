@@ -384,7 +384,18 @@ dialog#place::backdrop { background: rgb(10 15 20 / .5); }
 .alt-lbl.on { background: var(--c); color: #fffaf0; border-color: #fffaf0; }
 .alt-l { display: flex; gap: 8px; margin: 0 0 12px; }
 .alt-b { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 8px 10px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
-.alt-b i { width: 100%; height: 5px; border-radius: 3px; background: var(--c); margin-bottom: 4px; }
+.alt-b i { width: 100%; height: 6px; border-radius: 3px; background: var(--c); margin-bottom: 4px; }
 .alt-b b { font-size: 15px; }
 .alt-b small { color: var(--mute); overflow-wrap: anywhere; }
-.alt-b[aria-pressed=true] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.alt-b[aria-pressed=true] { border-color: var(--c); box-shadow: inset 0 0 0 1.5px var(--c); }
+
+/* v18.1 : croix d'annulation, nombre d'avis, envies */
+.ms-low { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; margin-top: 2px; }
+.msearch > .ms-low { pointer-events: none; }
+.ms-low > * { pointer-events: auto; }
+.ms-low .wx { margin-top: 0; }
+.ms-off { min-height: 34px; padding: 0 14px 0 12px; border: 0; border-radius: 17px; background: #8c1f2b; color: #fffaf0; font: 700 14px/1 inherit; font-family: inherit; box-shadow: 0 2px 8px rgb(0 0 0 / .25); cursor: pointer; }
+.ms-off[hidden] { display: none; }
+.rate { display: inline-flex; flex-direction: column; }
+.rate small { color: var(--mute); font-size: 12px; padding-left: 3px; }
+.wish-t { color: #c2556a; white-space: nowrap; }

@@ -51,8 +51,8 @@ export function navLinks(points) {
   if (isAndroid() && !mid.length) return [{ href: `geo:${ll(B)}?q=${ll(B)}(${encodeURIComponent(B.name || 'Arrivée')})` }];
   return (live && !mid.length ? [googleTo(B)] : googleLinks(points)).map(href => ({ href, web: true }));
 }
-/** Bouton(s) « Exporter l'itinéraire ». */
-export function navButtons(points, { cls = 'btn', text = 'Exporter l\'itinéraire' } = {}) {
+/** Bouton(s) « Naviguer ». */
+export function navButtons(points, { cls = 'btn', text = 'Naviguer ↗' } = {}) {
   const l = navLinks(points);
   return l.map((x, i) => `<a class="${cls}" href="${esc(x.href)}"${x.web ? ' target="_blank" rel="noopener"' : ''}${x.fallback ? ` data-navfb="${esc(x.fallback)}"` : ''}>${text}${l.length > 1 ? ` ${i + 1}/${l.length}` : ''}</a>`).join('');
 }
