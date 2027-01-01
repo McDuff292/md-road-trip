@@ -2460,5 +2460,677 @@
         "url": "https://fr.wikipedia.org/wiki/Pointe_du_Raz"
       }
     ]
+  },
+  "vincennes--val-de-marne": {
+    "why": "Au bout de la ligne 1 du métro, une forteresse royale posée en pleine ville. Louis VII n'avait ici qu'un pavillon de chasse ; Charles V en a fait au XIVe siècle une vraie résidence fortifiée. Le château a ensuite servi de prison et de caserne, et le bois commence juste au sud.",
+    "see": [
+      "Le donjon du XIVe siècle, présenté comme le plus haut édifice fortifié médiéval d'Europe, entouré de ses propres douves.",
+      "La Sainte-Chapelle du château et ses vitraux, face aux pavillons du Roi et de la Reine bâtis pour Louis XIV.",
+      "L'hôtel de ville, entre néo-Renaissance et Art déco, coiffé d'une coupole de verre de 12 m de diamètre.",
+      "L'église Saint-Louis, néo-byzantine, conçue en 1912, avec des fresques de Maurice Denis et d'Henri Marret."
+    ],
+    "tip": "Comptez une heure et demie pour le château. La Sainte-Chapelle ferme entre 13 h et 14 h, et le pont-levis en bois glisse par temps humide. Le plus simple est de venir en métro (ligne 1) ou en RER A, puis de finir par une promenade dans le bois.",
+    "sources": [
+      {
+        "title": "Visit Paris Region – Château de Vincennes",
+        "url": "https://www.visitparisregion.com/fr/chateau-de-vincennes"
+      },
+      {
+        "title": "Wikipédia – Vincennes",
+        "url": "https://fr.wikipedia.org/wiki/Vincennes"
+      }
+    ]
+  },
+  "boulogne-billancourt--hauts-de-seine": {
+    "why": "Ici, on vient surtout pour le XXe siècle : villas des années 1930 signées Le Corbusier ou Mallet-Stevens, souvenir des usines Renault sur l'île Seguin, et le jardin-monde du banquier Albert Kahn. Une halte pour amateurs d'architecture moderne, aux portes de Paris.",
+    "see": [
+      "Le musée Albert-Kahn : 4 ha de jardins créés entre 1895 et 1910 (japonais, anglais, français, verger) et un bâtiment de Kengo Kuma.",
+      "Le parcours des Années 30, environ 5 km à pied entre villas, ateliers d'artistes et l'immeuble Molitor de Le Corbusier.",
+      "Le musée des Années 30, installé dans l'Espace Landowski, près de l'hôtel de ville.",
+      "L'île Seguin, ancien site des usines Renault, où se dresse la Seine musicale de Shigeru Ban et Jean de Gastines."
+    ],
+    "tip": "Le musée Albert-Kahn ferme le lundi et du 1er au 15 janvier ; réservez le week-end. Il n'a pas de parking : arrivez par le métro Pont de Saint-Cloud (ligne 10). Le parcours des Années 30 part de la place Marcel-Sembat (ligne 9).",
+    "sources": [
+      {
+        "title": "Visit Paris Region – Musée Albert-Kahn",
+        "url": "https://www.visitparisregion.com/fr/musee-albert-kahn"
+      },
+      {
+        "title": "Visorando – Le parcours des Années 30",
+        "url": "https://www.visorando.com/randonnee-le-parcours-des-annees-30/"
+      },
+      {
+        "title": "Wikipédia – Boulogne-Billancourt",
+        "url": "https://fr.wikipedia.org/wiki/Boulogne-Billancourt"
+      }
+    ]
+  },
+  "noisiel--seine-et-marne": {
+    "why": "Une ville façonnée par le chocolat. Au XIXe siècle, la famille Menier a bâti au bord de la Marne une usine pionnière, puis une cité pour loger ses ouvriers. Un siècle plus tard, la ville nouvelle a ajouté ses propres curiosités, dont un château d'eau signé Portzamparc.",
+    "see": [
+      "Le moulin Saulnier (1865-1872), à structure métallique apparente, habillé de briques émaillées où l'on reconnaît des cacaoyers.",
+      "La cité ouvrière Menier, construite à partir de 1874, qui a compté 311 logements.",
+      "La Ferme du Buisson, achetée par les Menier en 1879, aujourd'hui scène nationale et centre d'art.",
+      "Le parc de Noisiel, 90 ha de prairies et de bois au bord de la Marne, avec la chocolaterie en vue."
+    ],
+    "tip": "La chocolaterie n'ouvre que quelques jours par an, en visite guidée, et elle était annoncée fermée temporairement fin 2026 : renseignez-vous avant de venir. Le parc permet de la voir de l'extérieur, et la cité se parcourt à pied.",
+    "sources": [
+      {
+        "title": "Visit Paris Region – L'ancienne chocolaterie Menier",
+        "url": "https://www.visitparisregion.com/fr/l-ancienne-chocolaterie-menier-de-noisiel"
+      },
+      {
+        "title": "Wikipédia – Noisiel",
+        "url": "https://fr.wikipedia.org/wiki/Noisiel"
+      }
+    ]
+  },
+  "pontoise--val-d-oise": {
+    "why": "Une ancienne ville royale perchée au-dessus de l'Oise, capitale du Vexin français, que Pissarro et Cézanne ont peinte. Du château il ne reste que des fondations et un jardin en belvédère, mais la ville haute a gardé sa cathédrale, des pans de remparts et de vieux hôtels.",
+    "see": [
+      "La cathédrale Saint-Maclou, des XIIe, XVe et XVIe siècles, qui passe du gothique primitif au flamboyant puis à la Renaissance.",
+      "L'hôtel d'Estouteville (1477-1483) et ses tourelles octogonales, siège du musée Tavet-Delacour.",
+      "Le jardin de l'ancien château, avec sa vue sur la vallée de l'Oise, autour de la maison du musée Pissarro.",
+      "Les remparts médiévaux, encore visibles rue de la Coutellerie et au jardin de la Ville."
+    ],
+    "tip": "Le musée Pissarro était annoncé fermé temporairement fin 2026 : vérifiez avant de venir pour lui. La ville haute se découvre à pied, avec des montées. À combiner avec L'Isle-Adam, à une dizaine de kilomètres.",
+    "sources": [
+      {
+        "title": "Visit Paris Region – Musée Pissarro",
+        "url": "https://www.visitparisregion.com/fr/musee-pissarro"
+      },
+      {
+        "title": "Wikipédia – Pontoise",
+        "url": "https://fr.wikipedia.org/wiki/Pontoise"
+      }
+    ]
+  },
+  "l-isle-adam--val-d-oise": {
+    "why": "Une petite ville d'eau douce au bord de l'Oise, où les Parisiens des années 1930 venaient se baigner. On y marche le long de la rivière, entre les îles, une plage à cabines rétro et un pavillon chinois sorti tout droit du siècle des Lumières.",
+    "see": [
+      "Le pavillon chinois du parc de Cassan, du XVIIIe siècle, dernier témoin du domaine anglo-chinois de la famille Bergeret.",
+      "La plage fluviale et ses cabines anciennes, très courue dans les années 1930.",
+      "L'église Saint-Martin, commencée vers 1487 et consacrée en 1567.",
+      "Le musée d'art et d'histoire Louis-Senlecq, dans une maison de religieux joséphites du XVIIe siècle."
+    ],
+    "tip": "Venez aux beaux jours : la baignade et les croisières sur l'Oise sont des plaisirs d'été. L'office de tourisme propose des visites guidées, dont celle du pavillon chinois. À combiner avec Pontoise, à une dizaine de kilomètres.",
+    "sources": [
+      {
+        "title": "Val-d'Oise Tourisme – L'Isle-Adam",
+        "url": "https://www.valdoise-tourisme.com/les-incontournables/lisle-adam-balzacs-heaven-on-earth/"
+      },
+      {
+        "title": "Wikipédia – L'Isle-Adam",
+        "url": "https://fr.wikipedia.org/wiki/L'Isle-Adam_(Val-d'Oise)"
+      }
+    ]
+  },
+  "chantilly--oise": {
+    "why": "Un château entouré d'eau, des écuries grandes comme un palais et une ville qui vit au rythme des chevaux. Le duc d'Aumale a relevé le château entre 1876 et 1882 pour y loger ses collections. Autour, Le Nôtre a dessiné les jardins et la forêt arrive aux portes de la ville.",
+    "see": [
+      "Le château et le musée Condé, où l'on voit des tableaux de Raphaël, Botticelli, Poussin et Ingres.",
+      "Les Grandes Écuries de Jean Aubert (XVIIIe siècle), avec le musée du Cheval et des spectacles sous le dôme.",
+      "Le parc de 115 ha : Grand Canal et jardins de Le Nôtre, jardin anglo-chinois et Hameau.",
+      "Les étangs de Commelles, en forêt, creusés au XIIIe siècle par les moines de Chaalis pour élever du poisson."
+    ],
+    "tip": "Réservez en ligne pour éviter la file. Le stationnement près du domaine est payant et vite plein les week-ends de courses, surtout en juin (prix de Diane et du Jockey Club). Les étangs, à 5 km, ont de petits parkings. La crème chantilly se goûte au Hameau.",
+    "sources": [
+      {
+        "title": "Génération Voyage – Visiter Chantilly",
+        "url": "https://generationvoyage.fr/visiter-chantilly-faire-voir/"
+      },
+      {
+        "title": "Routard – Château de Chantilly",
+        "url": "https://www.routard.com/fr/guide/france/picardie/oise/chantilly/chateau-de-chantilly"
+      },
+      {
+        "title": "Wikipédia – Chantilly",
+        "url": "https://fr.wikipedia.org/wiki/Chantilly"
+      }
+    ]
+  },
+  "meaux--seine-et-marne": {
+    "why": "La ville de Bossuet, du brie et de la bataille de la Marne. Son cœur tient dans une cité épiscopale bien groupée : cathédrale, palais des évêques, jardin et remparts romains se touchent. À l'écart du centre, un grand musée raconte la guerre de 1914-1918.",
+    "see": [
+      "La cathédrale Saint-Étienne, gothique, dont le chantier a couru du XIIe au XVIe siècle.",
+      "Le palais épiscopal (musée Bossuet) et son jardin à la française du XVIIe siècle, dont le tracé évoque une mitre.",
+      "Les remparts, vestiges de l'enceinte du Bas-Empire romain, où se cache le cabinet de travail de Bossuet.",
+      "Le musée de la Grande Guerre : 70 000 objets et documents, et des tranchées reconstituées à l'extérieur."
+    ],
+    "tip": "Venez le samedi matin pour le marché sous les halles métalliques. La Maison du Brie, à l'étage de l'office de tourisme face à la cathédrale, explique la fabrication et fait déguster. Gardez une demi-journée pour le musée de la Grande Guerre.",
+    "sources": [
+      {
+        "title": "SNCF Connect – Une journée à Meaux",
+        "url": "https://www.sncf-connect.com/article/une-journee-a-meaux"
+      },
+      {
+        "title": "Wikipédia – Meaux",
+        "url": "https://fr.wikipedia.org/wiki/Meaux"
+      }
+    ]
+  },
+  "maincy--seine-et-marne": {
+    "why": "Le village de Vaux-le-Vicomte : il a grandi au XVIIe siècle avec le chantier de Nicolas Fouquet, ses forges et ses ateliers de tapisserie. On vient pour le château, on reste pour les maisons briardes, le ru aux anciens moulins et un petit pont que Cézanne a rendu célèbre.",
+    "see": [
+      "Le château de Vaux-le-Vicomte, demeure du surintendant Fouquet au XVIIe siècle, et ses jardins dessinés par Le Nôtre.",
+      "Le pont de Maincy, sur l'Almont, peint par Cézanne en 1879 ; le tableau est au musée d'Orsay.",
+      "La ruelle du ru et ses anciens moulins, dont celui des Prés, l'un des plus vieux moulins à papier de France.",
+      "L'église Saint-Étienne, romane, dont le clocher s'élève à l'emplacement d'une tour gallo-romaine."
+    ],
+    "tip": "Une boucle facile de 9,8 km, balisée en jaune, part de la place des Fourneaux et relie le village, les moulins et le pont de Cézanne (environ 3 h 15). Prévoyez une autre demi-journée pour le château.",
+    "sources": [
+      {
+        "title": "Petites Cités de Caractère – Sur les pas de Paul Cézanne",
+        "url": "https://petitescitesdecaractere.com/sites/default/files/sur-les-pas-de-paul-cezanne_09-20.pdf"
+      },
+      {
+        "title": "Seine-et-Marne Tourisme – Balade à Maincy",
+        "url": "https://www.tourisme-seine-et-marne.fr/en/activities/walks-hikes/on-foot/5456639-a-walk-in-maincy"
+      },
+      {
+        "title": "Wikipédia – Maincy",
+        "url": "https://fr.wikipedia.org/wiki/Maincy"
+      }
+    ]
+  },
+  "rambouillet--yvelines": {
+    "why": "Un château de rois puis de présidents, au bord d'une forêt de chênes d'environ 200 km². François Ier y est mort, Louis XVI y a installé ses moutons mérinos et le premier G6 s'y est tenu en 1975. Les vraies surprises se cachent dans le parc.",
+    "see": [
+      "Le château, résidence royale puis présidentielle, et son jardin à la française bordé de canaux.",
+      "La Laiterie de la Reine (1785), petit temple néoclassique voulu par Louis XVI pour Marie-Antoinette.",
+      "La chaumière aux coquillages, dans le jardin anglais, tapissée à l'intérieur de coquilles, de nacre et d'éclats de marbre.",
+      "La Bergerie nationale, fondée en 1786 pour l'élevage des mérinos, et toujours école de bergers."
+    ],
+    "tip": "Le château ferme le mardi et entre 13 h et 14 h ; il faut réserver un créneau. Le parking est gratuit, et le parc de 150 ha reste ouvert même quand le château est fermé. Les amateurs de trains miniatures iront voir le Rambolitrain, en ville.",
+    "sources": [
+      {
+        "title": "Visit Paris Region – Château de Rambouillet",
+        "url": "https://www.visitparisregion.com/fr/chateau-de-rambouillet"
+      },
+      {
+        "title": "Wikipédia – Rambouillet",
+        "url": "https://fr.wikipedia.org/wiki/Rambouillet"
+      }
+    ]
+  },
+  "etampes--essonne": {
+    "why": "Une ville royale du Moyen Âge étirée le long de la Chalouette, avec quatre grandes églises médiévales à relier à pied. L'une a un clocher qui penche, une autre a des airs de forteresse, et un étrange donjon en trèfle à quatre feuilles domine le tout.",
+    "see": [
+      "La tour de Guinette, donjon du XIIe siècle à quatre lobes, seul reste debout du château royal.",
+      "L'église Saint-Martin, commencée au XIIe siècle, et son clocher du XVIe qui penche depuis l'origine, à cause du terrain.",
+      "La collégiale Notre-Dame-du-Fort, église gothique fortifiée des XIIe et XIIIe siècles.",
+      "L'église Saint-Gilles et les fresques de sa voûte, dans un quartier né d'une franchise royale de 1123."
+    ],
+    "tip": "Comptez une heure et demie pour la traversée à pied de Saint-Martin au centre (près de 5 km, presque plat). Après restauration, la tour de Guinette a rouvert pour les Journées du patrimoine 2026 : demandez à l'office de tourisme si l'intérieur se visite.",
+    "sources": [
+      {
+        "title": "Visorando – Promenade médiévale dans Étampes",
+        "url": "https://www.visorando.com/randonnee-promenade-medievale-dans-etampes/"
+      },
+      {
+        "title": "Paris Select Book – La tour de Guinette rouvre",
+        "url": "https://www.parisselectbook.com/en/2026/09/09/etampes-tour-guinette-patrimoine/"
+      },
+      {
+        "title": "Wikipédia – Étampes",
+        "url": "https://fr.wikipedia.org/wiki/Étampes"
+      }
+    ]
+  },
+  "epernon--eure-et-loir": {
+    "why": "Une petite cité de pierre au sud de la forêt de Rambouillet, qui a longtemps fourni des pavés et des meules. Le bourg médiéval grimpe vers le belvédère où se dressait le château ; en bas, la Drouette et la Prairie ont attiré les villas du XIXe siècle.",
+    "see": [
+      "Les Pressoirs, grand cellier voûté du XIIe siècle qui dépendait du prieuré de Haute-Bruyère.",
+      "La maison à pans de bois de la place du Change, du XVe siècle, avec saint Christophe et l'archange Gabriel sculptés en façade.",
+      "L'église Saint-Pierre, dont la charpente peinte du XVIe siècle est réapparue après un bombardement de 1940.",
+      "Le belvédère de la Diane, à l'emplacement du château fort du XIe siècle, détruit pendant la guerre de Cent Ans."
+    ],
+    "tip": "Deux parcours à pied, le bourg médiéval et la cité industrielle, se suivent avec les dépliants de l'office de tourisme. Le Conservatoire des meules et pavés n'ouvre que de mai à septembre, les samedis après-midi, dimanches et jours fériés.",
+    "sources": [
+      {
+        "title": "Petite Cité de Caractère – Épernon, la cité des carriers",
+        "url": "https://ville-epernon.fr/wp-content/uploads/2024/01/Depliant-PCC-Epernon-la-cite-des-carriers.pdf"
+      },
+      {
+        "title": "Wikipédia – Épernon",
+        "url": "https://fr.wikipedia.org/wiki/Épernon"
+      }
+    ]
+  },
+  "chaumont-en-vexin--oise": {
+    "why": "Un bourg du Vexin au pied d'une butte qui portait jadis un château royal. L'église a pris la place de la forteresse, et l'on y monte par une rue en escalier vieille de plusieurs siècles. En bas, la place de la Foulerie rappelle le travail du lin.",
+    "see": [
+      "L'église Saint-Jean-Baptiste, gothique flamboyante du XVIe siècle, au clocher resté inachevé.",
+      "Dans l'église, les stalles de 1507-1515 et leurs miséricordes sculptées de scènes satiriques.",
+      "Le platane de la place de la Foulerie, arbre remarquable qui aurait été planté vers 1800.",
+      "La mairie, installée dans l'ancien couvent des Récollets, présent au XVIIe siècle."
+    ],
+    "tip": "Garez-vous vers la place de la Mairie, d'où part une boucle de 6,8 km autour de la motte féodale (un peu plus de 2 h). On n'accède à l'église que par des escaliers. Le musée de paléontologie se visite sur rendez-vous.",
+    "sources": [
+      {
+        "title": "Diocèse de Beauvais – Église de Chaumont-en-Vexin",
+        "url": "https://oise.catholique.fr/services/Art_culture_foi/les-eglises-de-chez-nous/les-eglises-de-loise/eglise-st-jb-chaumont-en-vexin.pdf/view"
+      },
+      {
+        "title": "Visorando – Autour de la motte féodale",
+        "url": "https://www.visorando.com/randonnee-autour-de-la-motte-feodale-de-chaumont-e-3/"
+      },
+      {
+        "title": "Wikipédia – Chaumont-en-Vexin",
+        "url": "https://fr.wikipedia.org/wiki/Chaumont-en-Vexin"
+      }
+    ]
+  },
+  "la-roche-guyon--val-d-oise": {
+    "why": "Un village coincé entre la Seine et une falaise de craie, avec un château à demi enfoui dans la roche. Un escalier creusé dans la falaise le relie au donjon, tout en haut. Rommel y eut son quartier général, et Blake et Mortimer y ont vécu « Le Piège diabolique ».",
+    "see": [
+      "Le château, bâti du XIIe au XVIIIe siècle, et l'escalier souterrain de 250 marches vers le donjon des années 1190.",
+      "Le potager-fruitier du XVIIIe siècle, entre château et Seine, cultivé en bio et classé Jardin remarquable.",
+      "Les boves, caves et habitations creusées dans la craie, le long des anciennes charrières.",
+      "L'église Saint-Samson, commencée en 1404, et la halle en pierre surmontée de la mairie."
+    ],
+    "tip": "Le stationnement est payant selon la période. En voiture ancienne, la route des Crêtes, au-dessus du village, offre de belles vues sur la boucle de la Seine. La montée au donjon est raide : bonnes chaussures. L'arboretum en forêt est gratuit.",
+    "sources": [
+      {
+        "title": "Les Plus Beaux Villages de France – La Roche-Guyon",
+        "url": "https://www.les-plus-beaux-villages-de-france.org/en/our-villages/la-roche-guyon/"
+      },
+      {
+        "title": "Génération Voyage – La Roche-Guyon",
+        "url": "https://generationvoyage.fr/visiter-la-roche-guyon-faire-voir/"
+      },
+      {
+        "title": "Wikipédia – La Roche-Guyon",
+        "url": "https://fr.wikipedia.org/wiki/La_Roche-Guyon"
+      }
+    ]
+  },
+  "moret-loing-et-orvanne--seine-et-marne": {
+    "why": "Deux portes fortifiées, une église gothique et un vieux pont qui se reflètent dans le Loing : c'est le décor que Sisley a peint et repeint. Il a passé ses dernières années à Moret et y est enterré. On y croque aussi un sucre d'orge dont la recette vient des religieuses.",
+    "see": [
+      "La porte de Samois et la porte de Bourgogne, aux deux bouts de la grande rue, restes des fortifications.",
+      "L'église Notre-Dame, gothique, des XIIe-XVe siècles, et son buffet d'orgue Renaissance.",
+      "Le pont sur le Loing, d'origine médiévale et élargi au XIXe siècle, et les quais d'où Sisley peignait.",
+      "Le musée du Sucre d'orge, dans un ancien moulin sur le pont."
+    ],
+    "tip": "Garez-vous au parking du Grand Jardin, à l'entrée de la ville. Au GPS, cherchez « Moret-Loing-et-Orvanne ». Le musée du Sucre d'orge ouvre en général de mai à octobre, les après-midi du vendredi au dimanche et les jours fériés.",
+    "sources": [
+      {
+        "title": "Seine-et-Marne Tourisme – Moret-sur-Loing",
+        "url": "https://www.tourisme-seine-et-marne.fr/en/discover/must-see/727355-moret-sur-loing"
+      },
+      {
+        "title": "La Souris Globe-Trotteuse – Moret-sur-Loing",
+        "url": "https://www.lasourisglobe-trotteuse.fr/moret-sur-loing/"
+      },
+      {
+        "title": "Wikipédia – Moret-sur-Loing",
+        "url": "https://fr.wikipedia.org/wiki/Moret-sur-Loing"
+      }
+    ]
+  },
+  "beauvais--oise": {
+    "why": "Une cathédrale démesurée qui n'a jamais été finie : un chœur gothique plus haut que tous les autres, et pas de nef. Le chœur s'est écroulé en 1284, la flèche en 1573, et l'édifice tient toujours. Autour, un palais épiscopal devenu musée et la mémoire des tapissiers du roi.",
+    "see": [
+      "La cathédrale Saint-Pierre, commencée en 1225, dont les voûtes dépassent 46 m.",
+      "L'horloge astronomique du XIXe siècle, dans la cathédrale : 12 m de haut, 52 cadrans et 68 personnages.",
+      "Le MUDO, musée de l'Oise, dans l'ancien palais des évêques.",
+      "La maladrerie Saint-Lazare, ancienne léproserie des XIIe et XIIIe siècles, avec son jardin médiéval, à 3 km du centre."
+    ],
+    "tip": "Garez-vous sur les boulevards qui entourent le centre, gratuits et à moins de 500 m de la cathédrale. Le MUDO est gratuit et ferme le mardi ; la maladrerie ouvre d'avril à septembre. L'église Saint-Étienne était fermée pour travaux depuis 2025.",
+    "sources": [
+      {
+        "title": "La Souris Globe-Trotteuse – Beauvais",
+        "url": "https://www.lasourisglobe-trotteuse.fr/beauvais/"
+      },
+      {
+        "title": "Wikipédia – Beauvais",
+        "url": "https://fr.wikipedia.org/wiki/Beauvais"
+      }
+    ]
+  },
+  "yevre-le-chatel--loiret": {
+    "why": "Entre Beauce et Gâtinais, un village de pierre serré autour d'une forteresse du temps de Philippe Auguste. Des roses partout, des œuvres contemporaines au détour des rues, et une église jamais terminée, ouverte sur le ciel, que Victor Hugo avait admirée.",
+    "see": [
+      "La forteresse en losange à quatre tours, du XIIIe siècle, avec vue sur la Beauce et le Gâtinais depuis les remparts.",
+      "L'église Saint-Lubin, gothique et inachevée, posée hors des remparts près du cimetière.",
+      "L'église Saint-Gault, fondée au XIe siècle dans la basse-cour du château.",
+      "La roseraie Marcel Robichon, créée en 2020, à côté de Saint-Lubin."
+    ],
+    "tip": "Le parking est gratuit, Grande rue. Une à deux heures suffisent, de préférence quand les roses sont en fleur. Le château ouvre l'après-midi, du printemps à l'automne : vérifiez les horaires. Une boucle de 7,4 km part du château vers la vallée de la Rimarde.",
+    "sources": [
+      {
+        "title": "Les Plus Beaux Villages de France – Yèvre-le-Châtel",
+        "url": "https://www.les-plus-beaux-villages-de-france.org/en/our-villages/yevre-le-chatel/"
+      },
+      {
+        "title": "La Souris Globe-Trotteuse – Yèvre-le-Châtel",
+        "url": "https://www.lasourisglobe-trotteuse.fr/yevre-le-chatel/"
+      },
+      {
+        "title": "Wikipédia – Yèvre-le-Châtel",
+        "url": "https://fr.wikipedia.org/wiki/Yèvre-le-Châtel"
+      }
+    ]
+  },
+  "provins--seine-et-marne": {
+    "why": "Au Moyen Âge, les marchands affluaient aux foires de Champagne, et Provins en a gardé la silhouette : remparts, donjon, maisons à caves voûtées. La ville est inscrite à l'UNESCO depuis 2001. En bas, on cultive toujours la rose rapportée, dit-on, des croisades.",
+    "see": [
+      "La tour César, donjon du XIIe siècle octogonal sur base carrée, avec une vue panoramique au sommet.",
+      "Les remparts de la ville haute : environ 1,2 km conservé et 22 tours, entre les portes Saint-Jean et de Jouy.",
+      "Les souterrains, anciennes carrières de terre à foulon, en visite guidée de 45 minutes.",
+      "La collégiale Saint-Quiriace, du XIIe siècle, dont le chantier s'est arrêté faute d'argent."
+    ],
+    "tip": "Le Pass Provins donne accès à cinq monuments et vaut un an. Les spectacles de chevaliers et de rapaces ont surtout lieu le week-end en saison : regardez le calendrier sur provins.net. Gardez du temps pour la roseraie, au pied de la ville haute.",
+    "sources": [
+      {
+        "title": "Provins Tourisme – Guide du visiteur",
+        "url": "https://provins.net/wp-content/uploads/2026/01/BATWEB_GUIDE_VISITEUR-PROVINS-2025-A5.pdf"
+      },
+      {
+        "title": "Wikipédia – Provins",
+        "url": "https://fr.wikipedia.org/wiki/Provins"
+      }
+    ]
+  },
+  "gerberoy--oise": {
+    "why": "Une place forte miniature à la frontière de la Picardie et de la Normandie, devenue village de roses. Le peintre Henri Le Sidaner s'y est installé en 1901, a planté son jardin sur les ruines du château et poussé les habitants à fleurir leurs façades. Pavés, colombages et silence.",
+    "see": [
+      "Les jardins Henri Le Sidaner, 4 000 m² de terrasses, roseraie et jardin blanc sur les ruines du château.",
+      "La collégiale Saint-Pierre, rebâtie au XVe siècle, avec ses stalles sculptées et ses tapisseries anciennes.",
+      "Le jardin des Ifs et ses topiaires d'ifs et de buis, taillées depuis environ 350 ans.",
+      "La halle-hôtel de ville du XVIIIe siècle, qui abrite le petit musée du village."
+    ],
+    "tip": "Venez de mai à septembre pour les fleurs. La fête des Roses a lieu le premier dimanche de juin : attendez-vous à du monde. Le stationnement est gratuit ; laissez la voiture et montez à pied, les pavés sont irréguliers. Lyons-la-Forêt est à 31 km.",
+    "sources": [
+      {
+        "title": "Les Plus Beaux Villages de France – Gerberoy",
+        "url": "https://www.les-plus-beaux-villages-de-france.org/en/our-villages/gerberoy/"
+      },
+      {
+        "title": "Routard – Gerberoy",
+        "url": "https://www.routard.com/fr/guide/france/picardie/oise/gerberoy"
+      },
+      {
+        "title": "Wikipédia – Gerberoy",
+        "url": "https://fr.wikipedia.org/wiki/Gerberoy"
+      }
+    ]
+  },
+  "lyons-la-foret--eure": {
+    "why": "Un village à colombages au milieu d'une immense hêtraie. Autour de ses halles, le décor est si complet que Renoir puis Chabrol y ont tourné « Madame Bovary ». Ravel aimait y travailler au calme : il y a terminé « Le Tombeau de Couperin » en 1917.",
+    "see": [
+      "Les halles du XVIIe siècle et leur charpente de chêne, au centre de la place.",
+      "L'hôtel de ville, reconstruit en 1782, avec son ancienne salle d'audience et un cachot reconstitué.",
+      "L'église Saint-Denis, surtout du XVe siècle, aux murs en damier de grès et de silex.",
+      "La forêt de Lyons : 17 itinéraires de randonnée et un arboretum d'une centaine d'espèces."
+    ],
+    "tip": "Marché sous les halles les jeudi, samedi et dimanche matin. Le parking est gratuit toute l'année. L'automne convient bien, entre champignons et brame du cerf. Gerberoy (31 km) et La Roche-Guyon (37 km) se combinent bien avec Lyons.",
+    "sources": [
+      {
+        "title": "Les Plus Beaux Villages de France – Lyons-la-Forêt",
+        "url": "https://www.les-plus-beaux-villages-de-france.org/en/our-villages/lyons-la-foret/"
+      },
+      {
+        "title": "Wikipédia – Lyons-la-Forêt",
+        "url": "https://fr.wikipedia.org/wiki/Lyons-la-Forêt"
+      }
+    ]
+  },
+  "ferrieres-en-gatinais--loiret": {
+    "why": "Un bourg né d'une abbaye où deux rois, Louis III et Carloman, furent sacrés en 879. Les moines ont laissé une église à rotonde, un cellier et tout un jeu d'eau sur la Cléry : moulins, tanneries, lavoirs. Aujourd'hui, des artisans et des galeries animent la Grande Rue.",
+    "see": [
+      "L'abbatiale Saint-Pierre-Saint-Paul, rebâtie au XIIe siècle, avec sa rotonde octogonale.",
+      "L'église Notre-Dame-de-Bethléem, juste à côté, lieu d'un pèlerinage chaque 8 septembre, et son retable de 1650.",
+      "Le lavoir des Martinets, sur la Cléry, dont le plancher mobile suit le niveau de l'eau.",
+      "La cour du couvent, par la porte Saint-Macé, avec son puits du XIIIe siècle."
+    ],
+    "tip": "Le marché a lieu le vendredi, tradition qui remonte au XIIe siècle. La Maison des métiers d'art, Grande Rue, expose des artisans toute l'année. Finissez par le parc aménagé sur l'ancien étang des moines. À combiner avec Montargis, à une douzaine de kilomètres.",
+    "sources": [
+      {
+        "title": "Petites Cités de Caractère – Ferrières-en-Gâtinais",
+        "url": "https://carte.petitescitesdecaractere.com/ferrieres-en-gatinais.html?lang=en"
+      },
+      {
+        "title": "Petites Cités de Caractère – Livret de visite",
+        "url": "https://www.petitescitesdecaractere.com/sites/default/files/ferrires_livret_vnc.pdf"
+      },
+      {
+        "title": "Wikipédia – Ferrières-en-Gâtinais",
+        "url": "https://fr.wikipedia.org/wiki/Ferrières-en-Gâtinais"
+      }
+    ]
+  },
+  "soissons--aisne": {
+    "why": "La ville de Clovis et du fameux vase, très marquée par la Grande Guerre. Son image la plus forte est une façade d'abbaye sans église derrière : deux flèches dressées dans le vide. La cathédrale, elle, a été relevée après 1918.",
+    "see": [
+      "Saint-Jean-des-Vignes, abbaye fondée au XIe siècle : il reste surtout la façade et ses deux flèches de plus de 75 m.",
+      "La cathédrale Saint-Gervais-et-Saint-Protais, gothique, et son bras sud de transept de la fin du XIIe siècle.",
+      "L'ancienne abbaye Saint-Léger, devenue musée d'art et d'histoire.",
+      "La crypte de l'abbaye Saint-Médard, du IXe siècle, témoin de l'époque carolingienne."
+    ],
+    "tip": "Une demi-journée suffit pour relier à pied les deux abbayes et la cathédrale. Renseignez-vous à l'office de tourisme pour la crypte Saint-Médard. Aux environs : le Chemin des Dames, le château de Coucy et Laon, ces deux derniers à une trentaine de kilomètres.",
+    "sources": [
+      {
+        "title": "Routard – Soissons",
+        "url": "https://www.routard.com/fr/guide/france/picardie/aisne/soissons"
+      },
+      {
+        "title": "Wikipédia – Soissons",
+        "url": "https://fr.wikipedia.org/wiki/Soissons"
+      }
+    ]
+  },
+  "noyon--oise": {
+    "why": "Une petite ville d'évêques, détruite à 80 % en 1918 puis patiemment relevée. Son quartier cathédral a gardé une ambiance rare : maisons de chanoines, cloître et bibliothèque à pans de bois autour d'une des premières cathédrales gothiques. Jean Calvin est né ici.",
+    "see": [
+      "La cathédrale Notre-Dame (1145-1235), à nef sur quatre niveaux et transept arrondi.",
+      "La bibliothèque du chapitre, bâtiment à pans de bois du début du XVIe siècle.",
+      "L'hôtel de ville gothique flamboyant (1485-1523), à la façade peuplée d'animaux et de grappes sculptés.",
+      "Le musée Jean-Calvin, construit de 1927 à 1930 à l'emplacement présumé de sa maison natale."
+    ],
+    "tip": "Flânez d'abord derrière la cathédrale, dans le quartier canonial. La crypte et les caves médiévales ne se voient qu'en visite guidée. La ville a aussi son marché aux fruits rouges, créé en 1988. Compiègne et sa forêt sont à environ 25 km.",
+    "sources": [
+      {
+        "title": "Routard – Noyon",
+        "url": "https://www.routard.com/fr/guide/france/picardie/oise/noyon"
+      },
+      {
+        "title": "Sites & Cités remarquables – Noyon au fil de la ville",
+        "url": "https://www.sites-cites.fr/app/uploads/2021/01/Au-fil-de-la-ville-2017.pdf"
+      },
+      {
+        "title": "Wikipédia – Noyon",
+        "url": "https://fr.wikipedia.org/wiki/Noyon"
+      }
+    ]
+  },
+  "nogent-sur-seine--aube": {
+    "why": "Une petite ville de bord de Seine qui a compté pour deux artistes : Camille Claudel y a vécu adolescente et rencontré son premier maître, et Flaubert y a situé une partie de « L'Éducation sentimentale ». Le musée consacré à la sculptrice justifie le détour à lui seul.",
+    "see": [
+      "Le musée Camille Claudel, ouvert en 2017 et en partie installé dans sa maison : « La Valse », « L'Âge mûr », et Rodin, Bourdelle ou Dubois.",
+      "L'église Saint-Laurent, des XVe et XVIe siècles, avec des vitraux anciens et contemporains.",
+      "Le pavillon Henri IV, maison à pans de bois du XVIe siècle où exposent des artistes locaux.",
+      "Les bords de Seine, les grands moulins de brique et l'île Olive, boisée, pour pique-niquer."
+    ],
+    "tip": "Le musée ferme le lundi, et aussi le mardi à certaines périodes : vérifiez. Tout se fait à pied. Ajoutez le château de La Motte-Tilly, du XVIIIe siècle et entièrement meublé, à quelques kilomètres. Provins est à une vingtaine de kilomètres.",
+    "sources": [
+      {
+        "title": "SNCF Connect – Que faire à Nogent-sur-Seine",
+        "url": "https://www.sncf-connect.com/article/que-faire-a-nogent-sur-seine"
+      },
+      {
+        "title": "Aube en Champagne – Musée Camille Claudel",
+        "url": "https://aube-champagne.com/en/poi/musee-camille-claudel"
+      },
+      {
+        "title": "Wikipédia – Nogent-sur-Seine",
+        "url": "https://fr.wikipedia.org/wiki/Nogent-sur-Seine"
+      }
+    ]
+  },
+  "montargis--loiret": {
+    "why": "On la surnomme la Venise du Gâtinais : 131 ponts et passerelles enjambent ses canaux et ses bras de rivière. La ville se découvre le nez au-dessus de l'eau, et se termine par une praline, dont la recette est attribuée à l'officier de bouche du duc de Praslin.",
+    "see": [
+      "Les canaux du centre et la passerelle Victor-Hugo (1891), de style Eiffel, au-dessus du canal de Briare.",
+      "L'église Sainte-Madeleine : nef de la fin du XIIe siècle, chœur des XVIe-XVIIe, restauration de Viollet-le-Duc.",
+      "Le musée Girodet, dans l'hôtel Durzy (1859-1861), et la statue du chien de Montargis dans le jardin.",
+      "La maison Mazet, qui a repris la recette des pralines à la fin du XIXe siècle."
+    ],
+    "tip": "Garez-vous au parking de la rue du Port, près du cinéma : une boucle facile de 7,7 km en part et passe par les canaux, le lac des Closiers et le musée. À combiner avec Ferrières-en-Gâtinais, à une douzaine de kilomètres.",
+    "sources": [
+      {
+        "title": "Visorando – Montargis, la Venise du Gâtinais",
+        "url": "https://www.visorando.com/randonnee-montargis-la-venise-du-gatinais/"
+      },
+      {
+        "title": "Wikipédia – Montargis",
+        "url": "https://fr.wikipedia.org/wiki/Montargis"
+      }
+    ]
+  },
+  "forges-les-eaux--seine-maritime": {
+    "why": "Une ancienne ville d'eaux du pays de Bray, lancée en 1633 par la cure de Louis XIII, d'Anne d'Autriche et de Richelieu. Les sources ferrugineuses ne servent plus, mais il reste le casino, des villas de villégiature et un parfum de Belle Époque.",
+    "see": [
+      "Les villas proches du casino, de la fin du XIXe et du début du XXe siècle, mêlant brique, bois et métal.",
+      "L'hôtel Continental (1870), de style chalet, le plus ancien de la ville.",
+      "Le bois de l'Épinay, environ 75 ha, avec ses étangs et la source de la Chevrette.",
+      "Le musée de la Résistance et de la Déportation, sur deux étages, consacré à la guerre dans le pays de Bray."
+    ],
+    "tip": "Le marché se tient le jeudi et le dimanche. L'Avenue verte Londres-Paris passe ici : l'ancienne voie ferrée file vers Dieppe, à faire à vélo. Gerberoy est à une vingtaine de kilomètres, par les petites routes.",
+    "sources": [
+      {
+        "title": "Seine-Maritime Tourisme – Forges-les-Eaux",
+        "url": "https://www.seine-maritime-tourisme.com/en/i-visit/10-key-places/forges-les-eaux/forges-les-eaux.php"
+      },
+      {
+        "title": "Routes touristiques – Forges-les-Eaux",
+        "url": "https://www.routes-touristiques.com/tourisme/visiter-nos-regions/haute-normandie/seine-maritime/visites-et-a-voir/villes-cites-et-villages/forges-les-eaux-76.html"
+      },
+      {
+        "title": "Avenue verte London-Paris – Forges-les-Eaux",
+        "url": "https://www.avenuevertelondonparis.co.uk/highlights/forges-les-eaux"
+      }
+    ]
+  },
+  "bonneval--eure-et-loir": {
+    "why": "En pleine Beauce, une petite ville ceinturée d'eau : le Loir coule dans les anciens fossés, au pied des tours et des lavoirs. On en fait le tour en barque électrique, sans permis, ce qui lui vaut son surnom de petite Venise de la Beauce.",
+    "see": [
+      "Les fossés en eau, avec leurs ponts, leurs lavoirs et les restes de remparts, à pied ou en barque.",
+      "La porte Saint-Roch, du XVe siècle, entre ses deux tours rondes.",
+      "La tour du Roi, ancien donjon du XIIIe siècle haut de 22 m, qui servit de prison.",
+      "L'église Notre-Dame, gothique, surtout du XIIIe siècle, et sa flèche de 65 m."
+    ],
+    "tip": "Les barques se louent à la Capitainerie, rue Saint-Roch ; appelez avant, surtout hors saison. L'ancienne abbaye Saint-Florentin, fondée en 857, abrite un hôpital : on la regarde de l'extérieur. Illiers-Combray est à une vingtaine de kilomètres.",
+    "sources": [
+      {
+        "title": "Vinci Autoroutes – Bonneval, Venise de la Beauce",
+        "url": "https://www.vinci-autoroutes.com/fr/decouvertes/idees-sorties/sites-touristiques/bonneval-venise-de-la-beauce/"
+      },
+      {
+        "title": "Routard – Bonneval",
+        "url": "https://www.routard.com/fr/guide/france/chateaux-de-la-loire/eure-et-loir/bonneval"
+      },
+      {
+        "title": "Wikipédia – Bonneval",
+        "url": "https://fr.wikipedia.org/wiki/Bonneval_(Eure-et-Loir)"
+      }
+    ]
+  },
+  "illiers-combray--eure-et-loir": {
+    "why": "Un bourg qui a ajouté à son nom celui d'un lieu de roman : Illiers est devenu Illiers-Combray en 1971, pour le centenaire de Marcel Proust. L'écrivain y passait ses vacances d'enfant, et l'on retrouve sur place l'église, le jardin et la maison de tante Léonie.",
+    "see": [
+      "La maison de tante Léonie, musée Marcel-Proust, meublée comme à l'époque, avec des lettres et des objets de l'écrivain.",
+      "Le Pré Catelan, jardin à l'anglaise créé au XIXe siècle par l'oncle Jules Amiot, modèle du parc de Tansonville.",
+      "L'église Saint-Jacques, achevée en 1497, avec son décor peint du XIXe siècle et sa tour inachevée.",
+      "Les restes du château : deux tours, un bout de rempart et le pavillon d'entrée."
+    ],
+    "tip": "Le musée ferme le lundi ; en 2026, il ouvrait de 11 h à 17 h 30. Le Pré Catelan se rejoint à pied, au bord du Loir, et le GR 35 prolonge la promenade. À combiner avec Bonneval, à une vingtaine de kilomètres.",
+    "sources": [
+      {
+        "title": "Petites Cités de Caractère – Parcours d'Illiers-Combray",
+        "url": "https://www.petitescitesdecaractere.com/sites/default/files/0_illiers_parcours_vn_vc.pdf"
+      },
+      {
+        "title": "Chartres Tourisme – Musée Marcel Proust",
+        "url": "https://www.chartres-tourisme.com/en/explore/tours-and-visits/musee-marcel-proust-maison-de-tante-leonie-4867164"
+      },
+      {
+        "title": "Wikipédia – Illiers-Combray",
+        "url": "https://fr.wikipedia.org/wiki/Illiers-Combray"
+      }
+    ]
+  },
+  "senonches--eure-et-loir": {
+    "why": "Une petite ville du Perche entourée par la plus grande forêt domaniale d'Eure-et-Loir. Le château raconte les arbres, l'église de pierre brune fut fortifiée, et même le cinéma des années 1950 est protégé. Une étape pour marcher et respirer.",
+    "see": [
+      "Le château, d'origine médiévale (XIIe siècle), avec son centre d'interprétation de la forêt.",
+      "L'église Notre-Dame, du XIIe siècle, bâtie en grison et fortifiée.",
+      "La forêt domaniale, 4 287 ha, avec des arbres remarquables comme le « chêne fauteuil » et les « trois frères ».",
+      "Le cinéma L'Ambiance, de la fin des années 1950, avec son balcon d'époque, inscrit monument historique."
+    ],
+    "tip": "L'office de tourisme est dans le château : prenez-y les itinéraires de forêt. Le lac Arthur-Rémy, avec le parc du Petit Bossard en face, convient bien à une pause. L'étang de la Benette plaira aux amateurs de nature. La Ferté-Vidame est à une dizaine de kilomètres.",
+    "sources": [
+      {
+        "title": "Petites Cités de Caractère – Parcours de Senonches",
+        "url": "https://www.petitescitesdecaractere.com/sites/default/files/senonches_parcours_de_decouverte_2025_versionnumerisee_8pages.pdf"
+      },
+      {
+        "title": "France Vélo Tourisme – Château de Senonches",
+        "url": "https://www.francevelotourisme.com/loisirs/musees-et-sites-touristiques/chateau-de-senonches-foret-d-histoires"
+      },
+      {
+        "title": "Wikipédia – Senonches",
+        "url": "https://fr.wikipedia.org/wiki/Senonches"
+      }
+    ]
+  },
+  "sezanne--marne": {
+    "why": "La porte ouest de la Champagne, entre vignes et vergers. Une ceinture de promenades plantées a remplacé les fossés, et le centre a gardé ses ruelles pavées, ses puits et de minuscules échoppes collées à l'église. Napoléon y a dormi une nuit de février 1814.",
+    "see": [
+      "L'église Saint-Denis (nef de 1520-1547, tour de 1582) et ses ouvroirs, petites boutiques logées entre les contreforts.",
+      "Les mails, plus d'un kilomètre de promenades ombragées sur les anciens fossés, avec une tour à canonnières du XVe siècle.",
+      "Le puits Doré, du XVIe siècle, le plus ancien de la ville, et sa ferronnerie.",
+      "La halle de 1892 et, rue de la Juiverie, un cadran solaire de 1783 portant un vers d'Horace."
+    ],
+    "tip": "Suivez les 18 panneaux du parcours « Sézanne au fil de l'histoire ». L'office de tourisme, place de la République, organise sur réservation la visite des Récollets et de leurs tableaux de frère Luc. Le vignoble, surtout planté de chardonnay, commence aux portes de la ville.",
+    "sources": [
+      {
+        "title": "Petites Cités de Caractère – Balade urbaine à Sézanne",
+        "url": "https://petitescitesdecaractere.com/sites/default/files/user/122/uploads/balade_urbaine_sezanne_web.pdf"
+      },
+      {
+        "title": "Tourisme en Champagne – Sézanne",
+        "url": "https://tourisme-en-champagne.com/en/activities-visits/culture-heritage/petites-cites-de-caractere-small-towns-of-character/sezanne/"
+      },
+      {
+        "title": "Wikipédia – Sézanne",
+        "url": "https://fr.wikipedia.org/wiki/Sézanne"
+      }
+    ]
+  },
+  "verneuil-sur-avre--eure": {
+    "why": "Une ville-frontière fondée en 1120 par Henri Ier Beauclerc pour garder le duché de Normandie face au roi de France. Il en reste un donjon, des hôtels particuliers et une tour d'église si ouvragée qu'on la repère de loin. Le samedi, le marché remplit la place.",
+    "see": [
+      "La tour de l'église de la Madeleine, 56 m de gothique flamboyant et une trentaine de statues.",
+      "La tour Grise, donjon élevé par Philippe Auguste au début du XIIIe siècle en grison, la pierre brune du pays.",
+      "L'abbaye Saint-Nicolas, fondée en 1627 et habitée par des bénédictines jusqu'en 2001.",
+      "Les rues anciennes autour de la Madeleine : maison à tourelle et hôtels du XVIIIe siècle."
+    ],
+    "tip": "Venez le samedi matin : une centaine de marchands s'installent place de la Madeleine. L'office de tourisme donne le livret du circuit historique. L'abbaye se voit surtout en visite guidée. La N12, très fréquentée, passe à côté : préférez les petites routes du Perche.",
+    "sources": [
+      {
+        "title": "Routard – Verneuil-sur-Avre",
+        "url": "https://www.routard.com/fr/guide/france/normandie/eure/verneuil-sur-avre"
+      },
+      {
+        "title": "Normandie Sud Tourisme – Entre France et Normandie",
+        "url": "https://www.normandie-sud-tourisme.fr/wp-content/uploads/2021/05/entre_france-et-normandie.pdf"
+      },
+      {
+        "title": "Wikipédia – Verneuil-sur-Avre",
+        "url": "https://fr.wikipedia.org/wiki/Verneuil-sur-Avre"
+      }
+    ]
   }
 }
