@@ -2,6 +2,7 @@
 import { $, $$, esc, toast } from './util.js';
 import * as account from './account.js';
 import * as store from './store.js';
+import * as inviteMail from './invitation.js';
 
 const TYPES = { classique: 'Classique', sportive: 'Sportive', daily: 'Daily', moto: 'Moto', 'camping-car': 'Camping-car' };
 const FUELS = { sp95: 'SP95', e10: '95-E10', sp98: 'SP98', e85: 'E85', diesel: 'Diesel', hybride: 'Hybride', gpl: 'GPL', elec: 'Électrique' };
@@ -195,10 +196,22 @@ async function extras(ui, P) {
   const paint = () => {
     here.hidden = false;
     here.innerHTML = `<h2>Codes d'invitation</h2><p class="hint">Un code par personne, valable une seule fois.</p>
-      <form id="nc">${field('nc-note', 'Pour qui ?', 'maxlength="60" autocomplete="off" placeholder="Prénom de votre ami"')}${errLine}<button type="submit" class="btn primary wide">Créer un code</button></form>
-      ${list.map(i => `<div class="inv"><div><code>${esc(i.code)}</code><small>${esc(i.note || 'Sans nom')} · ${i.usedBy ? 'utilisé' : 'pas encore utilisé'}</small></div>${i.usedBy ? '' : `<button type="button" class="mini" data-cp="${esc(i.code)}">Copier</button><button type="button" class="mini danger" data-rm="${esc(i.code)}">Suppr.</button>`}</div>`).join('')}`;
-    onSubmit($('#nc'), async () => { const note = val('nc-note'), code = await account.createInvite(note); list = [{ code, note, usedBy: null }, ...list]; paint(); });
-    $$('[data-cp]', here).forEach(b => { b.onclick = () => navigator.clipboard.writeText(b.dataset.cp).then(() => toast('Code copié.'), () => toast('Copie refusée par le navigateur.')); });
+      <form id="nc">${field('nc-note', 'Prénom', 'maxlength="60" autocomplete="off" placeholder="Prénom de votre ami"')}
+      ${field('nc-mail', 'Son adresse email', 'autocomplete="off" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="Facultatif"', 'email')}
+      <p class="hint">Votre app mail s'ouvre avec l'email tout prêt : le code et la marche à suivre pour installer l'app. Il reste à toucher Envoyer. Son adresse n'est pas gardée ici.</p>${errLine}<button type="submit" class="btn primary wide">Préparer l'invitation</button></form>
+      ${list.map(i => `<div class="inv"><div><code>${esc(i.code)}</code><small>${esc(i.note || 'Sans nom')} · ${i.usedBy ? 'utilisé' : 'pas encore utilisé'}</small></div>${i.usedBy ? '' : `<button type="button" class="mini" data-ml="${esc(i.code)}">Email</button><button type="button" class="mini" data-tx="${esc(i.code)}">Texte</button><button type="button" class="mini danger" data-rm="${esc(i.code)}">Suppr.</button>`}</div>`).join('')}`;
+    const write = (i, to) => { location.href = inviteMail.mailto(to, { name: i.note, code: i.code, from: account.profile()?.pseudo }); };
+    onSubmit($('#nc'), async () => {
+      const note = val('nc-note'), to = val('nc-mail');
+      if (to && !inviteMail.validMail(to)) throw new Error('Cette adresse email n\'est pas valide.');
+      const i = { code: await account.createInvite(note), note, usedBy: null };
+      list = [i, ...list]; paint();
+      if (!to) { toast('Code créé. Touchez « Email » ou « Texte » pour l\'envoyer.'); return; }
+      toast('Code créé. Si votre app mail ne s\'ouvre pas, touchez « Texte » et collez-le où vous voulez.', 8000);
+      write(i, to);
+    });
+    $$('[data-ml]', here).forEach(b => { b.onclick = () => write(list.find(i => i.code === b.dataset.ml), ''); });
+    $$('[data-tx]', here).forEach(b => { b.onclick = () => { const i = list.find(x => x.code === b.dataset.tx); navigator.clipboard.writeText(inviteMail.body({ name: i.note, code: i.code, from: account.profile()?.pseudo })).then(() => toast('Texte de l\'invitation copié.'), () => toast('Copie refusée par le navigateur.')); }; });
     $$('[data-rm]', here).forEach(b => { b.onclick = () => {
       if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = 'Sûr ?'; return; }
       ui.guard(async () => { await account.deleteInvite(b.dataset.rm); list = list.filter(i => i.code !== b.dataset.rm); paint(); });
