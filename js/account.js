@@ -42,6 +42,8 @@ export function start() {
 }
 
 const MSG = {
+  'auth/operation-not-allowed': 'La connexion par email n\'est pas encore activée. Réessayez plus tard.',
+  'auth/password-login-disabled': 'La connexion par email n\'est pas encore activée. Réessayez plus tard.',
   'auth/invalid-email': 'Cette adresse email n\'est pas valable.',
   'auth/missing-password': 'Entrez votre mot de passe.',
   'auth/weak-password': 'Mot de passe trop court : 8 caractères au moins.',
