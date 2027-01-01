@@ -411,3 +411,8 @@ details.more summary { cursor: pointer; font-weight: 600; font-size: 14px; min-h
       background-color: #0d3b24; background-clip: text; -webkit-background-clip: text; pointer-events: none; }
   }
 }
+
+/* ---------- v18.10 : toucher une durée trace sa route, l'autre s'éclaircit ---------- */
+button.pv-t { background: none; border: 0; margin: -6px 0; padding: 9px 0; font: inherit; color: inherit; cursor: pointer; transition: opacity .15s; }
+button.pv-t[aria-pressed=false] { opacity: .58; }
+@media (hover: hover) { button.pv-t[aria-pressed=false]:hover { opacity: .8; } }

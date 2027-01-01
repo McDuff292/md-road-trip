@@ -11,15 +11,15 @@ import { makeWeather } from './weather.js';
 
 let weather = null;
 let drawer = null, sheet = null;   // volets du téléphone : liste et fiche
-import { navButtons, googlePlace, printRoadbook, trimIntro } from './export.js';
+import { navButtons, printRoadbook, trimIntro } from './export.js';
 
-export const VERSION = '2027-01-01 · 18.9';
+export const VERSION = '2027-01-01 · 18.10';
 
 const state = {
   view: 'route',
   route: { A: null, B: null, vias: [], mode: 'h', value: { n: 3, km: 150, h: 2 }, overrides: {}, trip: null, alts: null },
   around: { pos: null, limit: 'h', maxH: 1.5, maxKm: 120, sort: 'interest', res: null, hi: null },
-  loop: { home: null, weekend: false, days: 3, fridayH: 1.5, dailyMode: 'h', daily: { h: 4, km: 220 }, spacing: 90, proposals: [], sel: -1 },
+  loop: { home: null, weekend: true, days: 3, fridayH: 1.5, dailyMode: 'h', daily: { h: 4, km: 220 }, spacing: 90, proposals: [], sel: -1 },
   busy: false
 };
 
@@ -665,7 +665,7 @@ function runAround() {
 }
 
 /** Met un village en évidence (liste + carte) et calcule son trajet par les petites routes. */
-function pickAround(id, { scroll = false, fromMap = false } = {}) {
+function pickAround(id, { scroll = false, fromMap = false, swap = false } = {}) {
   const a = state.around, p = placeById(id);
   if (!p) return;
   a.hi = id;
@@ -673,11 +673,12 @@ function pickAround(id, { scroll = false, fromMap = false } = {}) {
   const row = $(`#out [data-row="${CSS.escape(id)}"]`);
   if (scroll && row && !isPhone()) { const pn = $('#panel'), r0 = row.getBoundingClientRect(), p0 = pn.getBoundingClientRect();
     if (r0.top < p0.top || r0.bottom > p0.bottom) pn.scrollTo({ top: pn.scrollTop + r0.top - p0.top - 60, behavior: 'smooth' }); }
-  const open = () => openPlace(p, { from: a.pos }), e = road(a.pos, p);
+  const open = () => openPlace(p, { from: a.pos }), e = road(a.pos, p), kind = drawnKind();
   // Vrai tracé dès qu'on l'a ; rien pendant le calcul ; pointillé seulement si la route n'a pas pu être calculée.
-  const draw = () => { if (a.hi === id) mapx.highlight(p, e.err ? a.pos : null, { coords: e.r?.coords, onClick: open, label: !fromMap }); };
-  draw();
-  if (e.busy) e.done.then(draw);
+  const draw = () => { if (a.hi === id && kind === drawnKind()) mapx.highlight(p, e.err ? a.pos : null, { coords: e.r?.coords, onClick: open, label: !fromMap }); };
+  const fit = () => { draw(); if (swap && a.hi === id && kind === drawnKind()) mapx.fitHighlight(); };
+  if (!(swap && e.busy)) fit();   // en changeant de route, l'ancienne reste visible pendant le calcul
+  if (e.busy) e.done.then(fit);
 }
 
 /* Route précise d'un point à un lieu, avec les options de l'utilisateur. Gardée en mémoire : la fiche, la carte et
@@ -686,8 +687,10 @@ const roads = new Map();
 /* Deux trajets par lieu : le plus rapide, et le tranquille, sans autoroute ni péage. Les ferries suivent les réglages. */
 const fastAvoid = () => ({ highways: false, tollways: false, ferries: !!store.settings().avoid.ferries });
 const calmAvoid = () => ({ highways: true, tollways: true, ferries: !!store.settings().avoid.ferries });
-/** Celui qu'on trace sur la carte : le tranquille, sauf si les réglages acceptent autoroutes et péages. */
-const drawnAvoid = () => { const a = store.settings().avoid; return a.highways || a.tollways ? calmAvoid() : fastAvoid(); };
+/** Celui qu'on trace sur la carte : celui touché dans la fiche (gardé d'un lieu à l'autre), sinon le tranquille, sauf si les réglages acceptent autoroutes et péages. */
+let roadPick = null;   // 'fast' ou 'calm'
+const drawnKind = () => { const a = store.settings().avoid; return roadPick || (a.highways || a.tollways ? 'calm' : 'fast'); };
+const drawnAvoid = () => drawnKind() === 'calm' ? calmAvoid() : fastAvoid();
 function road(from, p, { retry = false, avoid = drawnAvoid() } = {}) {
   const s = store.settings();
   if (!s.orsKey) return { err: 'nokey' };
@@ -720,34 +723,53 @@ function ficheTimeHtml() {
   if (!f?.from || hav(f.from, f.p) < 0.3) return '';
   const est = hav(f.from, f.p) * ROAD_FACTOR, { fast, calm } = f;
   const src = f.from.me ? (f.from.sim ? `${f.from.name} (position simulée)` : 'ma position') : f.from.name;
-  const line = (e, icon, txt) => `<span class="pv-t" title="${txt}"><i role="img" aria-label="${txt}">${icon}</i> ${e?.r ? `<b>${hm(e.r.hours)}</b> · ${km(e.r.km)}` : e?.busy || !e ? '<b>…</b>' : '<b>non calculé</b>'}</span>`;
+  // Toucher une durée trace sa route ; l'autre durée s'éclaircit. Pas quand la carte montre déjà un itinéraire ou une boucle.
+  const pickable = f.draw || state.view === 'around';
+  const line = (e, icon, txt, kind) => {
+    const t = `<i role="img" aria-label="${txt}">${icon}</i> ${e?.r ? `<b>${hm(e.r.hours)}</b> · ${km(e.r.km)}` : e?.busy || !e ? '<b>…</b>' : '<b>non calculé</b>'}`;
+    return pickable ? `<button type="button" class="pv-t" data-road="${kind}" aria-pressed="${kind === drawnKind()}" title="${txt} : voir la route">${t}</button>` : `<span class="pv-t" title="${txt}">${t}</span>`;
+  };
   const err = fast?.err || calm?.err;
   if (err && !fast?.r && !calm?.r) return `<p class="pv-time"><b>≈ ${hm(est / estSpeed())}</b> · ≈ ${km(est)}</p><div class="pv-slow">${err === 'nokey'
     ? '<span class="slow-err">Durée estimée : il manque la clé OpenRouteService sur cet appareil.</span><button type="button" class="btn" data-slowfix="key">Ajouter la clé pour le temps précis et la vraie route</button>'
     : `<span class="slow-err">Durée estimée, la vraie route n'a pas pu être calculée. ${esc(err)}</span><button type="button" class="btn" data-slowfix="retry">Réessayer</button>`}</div>`;
-  return `<p class="pv-time pv-two">${line(fast, '🐆', 'Le plus rapide')}${line(calm, '🐢', 'Sans autoroute ni péage')}</p>`
+  return `<p class="pv-time pv-two">${line(fast, '🐆', 'Le plus rapide', 'fast')}${line(calm, '🐢', 'Sans autoroute ni péage', 'calm')}</p>`
     + `<div class="pv-slow"><small>depuis ${esc(src)}</small>${err ? '<button type="button" class="btn" data-slowfix="retry">Réessayer</button>' : ''}</div>`;
 }
-const paintFiche = () => { const el = document.querySelector('[data-ftime]'); if (el) el.innerHTML = ficheTimeHtml(); };
+const paintFiche = () => {
+  const el = document.querySelector('[data-ftime]'); if (!el) return;
+  const had = el.contains(document.activeElement) && document.activeElement.dataset.road;
+  el.innerHTML = ficheTimeHtml();
+  if (had) el.querySelector(`[data-road="${had}"]`)?.focus({ preventScroll: true });   // le clavier garde sa place
+};
 /** Prépare le temps de route de la fiche ouverte ; le tracé s'ajoute sur la carte si le lieu vient d'Autour de moi. */
-function ficheRoad(f, retry = false) {
+function ficheRoad(f, retry = false, swap = false) {
   f.calm = road(f.from, f.p, { retry, avoid: calmAvoid() });
   // Le plus rapide est déjà connu si le lieu vient de la liste d'Autour de moi.
-  f.fast = f.res && !state.around.res?.estimated ? { r: f.res } : road(f.from, f.p, { retry, avoid: fastAvoid() });
-  f.e = road(f.from, f.p, { retry }); paintFiche();
+  if (drawnKind() === 'fast') f.exact = true;   // la vraie route a été demandée : on garde sa durée
+  f.fast = f.res && !f.exact && !state.around.res?.estimated ? { r: f.res } : road(f.from, f.p, { retry, avoid: fastAvoid() });
+  const e = f.e = road(f.from, f.p, { retry }); paintFiche();
   for (const x of [f.calm, f.fast]) x.done?.then(() => { if (fiche === f) paintFiche(); });
   const draw = () => {
-    if (fiche !== f) return;
+    if (fiche !== f || f.e !== e) return;
     paintFiche();
     if (f.draw) {
       if (f.p === found) foundRoute = f.e.r?.coords || null;
       mapx.highlight(f.p, f.e.err ? f.from : null, { coords: f.e.r?.coords, label: false });
     }
-    if (sheet.state === 'peek') mapx.fitHighlight();
+    if (sheet.state === 'peek' || (swap && f.draw)) mapx.fitHighlight();
   };
   if (f.e.busy) f.e.done.then(draw); else draw();
 }
 function onSlowFix(e) {
+  const k = e.target.closest('[data-road]');
+  if (k) {
+    if (!fiche?.from || k.dataset.road === drawnKind()) return;
+    roadPick = k.dataset.road;
+    ficheRoad(fiche, true, true);
+    if (!fiche.draw && state.around.hi) pickAround(state.around.hi, { fromMap: true, swap: true });
+    return;
+  }
   const b = e.target.closest('[data-slowfix]'); if (!b) return;
   if (b.dataset.slowfix === 'key') { go('settings'); $('#key')?.focus(); }
   else if (fiche) { ficheRoad(fiche, true); if (state.view === 'around' && state.around.hi) pickAround(state.around.hi, { fromMap: true }); }
@@ -1112,7 +1134,6 @@ async function openPlace(p, opts = {}) {
           <p class="src">Sources : ${own.sources.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>`).join(' · ')}</p></div>`
         : `<p class="desc">${d?.text ? esc(d.text) : d === undefined ? '' : 'Pas de description trouvée sur Wikipédia.'}</p>`}
         ${d?.url ? `<p><a href="${esc(d.url)}" target="_blank" rel="noopener">${own ? 'Article Wikipédia' : 'Lire la suite sur Wikipédia'}</a></p>` : ''}
-        <div class="acts"><a class="btn" href="${googlePlace(p)}" target="_blank" rel="noopener">Photos et avis sur Google Maps</a></div>
       </div>`;
     $('[data-choose]', root)?.addEventListener('click', () => opts.choose());
     const here = { name: p.name, dep: p.dep || '', lat: p.lat, lon: p.lon, placeId: id || null };

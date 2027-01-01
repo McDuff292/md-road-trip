@@ -19,9 +19,6 @@ export function googleLinks(points) {
   return parts;
 }
 
-/** Fiche Google Maps du lieu (photos, avis, horaires). */
-export const googlePlace = p => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q(p));
-
 /** Itinéraire depuis la position actuelle de l'appareil. */
 export function googleTo(p) {
   const a = store.settings().avoid;
