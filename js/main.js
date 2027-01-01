@@ -13,7 +13,7 @@ let weather = null;
 let drawer = null, sheet = null;   // volets du téléphone : liste et fiche
 import { navButtons, googlePlace, printRoadbook, trimIntro } from './export.js';
 
-export const VERSION = '2027-01-01 · 18.6';
+export const VERSION = '2027-01-01 · 18.7';
 
 const state = {
   view: 'route',
@@ -92,11 +92,13 @@ async function remoteSuggest(q, have = []) {
 }
 
 let found = null;   // lieu cherché, mis en évidence sur la carte
+let foundRoute = null;   // et sa route, si elle est calculée
+let tapped = null;  // village touché pendant qu'une fonction est en cours : il passe devant dans la barre, jusqu'à la croix
 let city = null;    // ville de la barre de recherche : elle y reste dans tous les modes, jusqu'à la croix ou une autre recherche
 /** Ce que la barre de recherche affiche au repos : le lieu cherché, sinon celui de la fonction en cours. */
 function activePlace() {
   const v = state.view;
-  if (city) return city;
+  if (tapped || city) return tapped || city;
   if (v === 'route' && (state.route.trip || state.route.computing)) return state.route.B;
   if (v === 'around' && !state.around.off) return state.around.pos;
   if (v === 'loop' && state.loop.proposals.length) return state.loop.home;
@@ -106,6 +108,12 @@ const activeName = () => { const p = activePlace(); return p ? (p.me ? 'Ma posit
 let syncBar = () => {};
 /** Croix de la barre : retire le lieu cherché et annule la fonction en cours (itinéraire, zone ou boucles) ; tous les lieux reviennent. */
 function cancelMode() {
+  if (tapped) {   // la croix retire d'abord le village touché ; la zone ou l'itinéraire en cours reste
+    tapped = found = null; state.around.hi = null;
+    closePlace(); mapx.highlight(null); placeHl = false;
+    $$('#out [data-row].hi').forEach(li => li.classList.remove('hi'));
+    syncBar(); return;
+  }
   const v = state.view, on = p => !!(city && p && hav(city, p) < 0.1);   // ce qui concerne cette ville s'annule aussi dans les autres modes
   const offRoute = v === 'route' || on(state.route.B), offAround = v === 'around' || on(state.around.pos), offLoop = v === 'loop' || on(state.loop.home);
   found = city = null;
@@ -117,7 +125,7 @@ function cancelMode() {
 }
 /** La ville de la barre, sous la forme attendue par les formulaires. */
 const cityPlace = () => ({ name: city.name, dep: city.dep || '', lat: city.lat, lon: city.lon, placeId: city.id || null });
-const showFoundPlace = () => { mapx.highlight(found, null, { onClick: () => tapPlace(found) }); placeHl = true; };
+const showFoundPlace = () => { mapx.highlight(found, null, { coords: foundRoute, onClick: () => tapPlace(found) }); placeHl = true; };
 
 /** Barre de recherche en haut de la carte : chercher un lieu, le voir sur la carte, puis fiche / autour d'ici / y aller. */
 function mapSearch() {
@@ -160,7 +168,7 @@ function mapSearch() {
     if (my === seq && extra.length) { items = [...items, ...extra].slice(0, 10); render(); }
   }, 180);
   const choose = it => {
-    found = null; closePlace(); inp.blur();
+    found = foundRoute = tapped = null; closePlace(); inp.blur();
     const p = (it.placeId && placeById(it.placeId)) || { name: it.name, dep: DEPS[it.dep] || it.dep || '', lat: it.lat, lon: it.lon, labels: [] };
     mapx.clearFound();
     // Le lieu s'affiche sur la carte ; sa fiche ne s'ouvre qu'en touchant son rond (ou son nom).
@@ -215,7 +223,10 @@ function mapSearch() {
 function placeAction(a, where, p) {
   if (!a) return;
   weather?.close();
-  if (a !== 'fiche') found = null;
+  if (a !== 'fiche') {   // ce lieu devient celui de la barre de recherche
+    if (!city || hav(city, where) > 0.1) city = p || { ...where, id: where.placeId };
+    found = tapped = null;
+  }
   if (a === 'fiche') openPlace(p, { from: state.view === 'around' ? state.around.pos : null });
   else if (a === 'around') { mapx.clearFound(); closePlace(); Object.assign(state.around, { pos: { name: where.name, dep: where.dep, lat: where.lat, lon: where.lon }, res: null, hi: null, autoDone: true }); go('around'); runAround(); }
   else if (a === 'go') {
@@ -728,7 +739,11 @@ function ficheRoad(f, retry = false) {
   const draw = () => {
     if (fiche !== f) return;
     paintFiche();
-    if (f.draw) mapx.highlight(f.p, f.e.err ? f.from : null, { coords: f.e.r?.coords, label: false });
+    if (f.draw) {
+      if (f.p === found) foundRoute = f.e.r?.coords || null;
+      mapx.highlight(f.p, f.e.err ? f.from : null, { coords: f.e.r?.coords, label: false });
+    }
+    if (sheet.state === 'peek') mapx.fitHighlight();
   };
   if (f.e.busy) f.e.done.then(draw); else draw();
 }
@@ -1043,9 +1058,17 @@ function viewSettings() {
 /** Toucher un lieu (rond de la carte, ligne de la liste, résultat de recherche) : sa fiche sort tout de suite. */
 function tapPlace(p, { zoom } = {}) {
   const a = state.around, inRes = state.view === 'around' && a.res?.items?.some(x => x.place.id === p.id);
-  if (inRes) pickAround(p.id, { scroll: true, fromMap: true });
-  else { mapx.highlight(p, null, { label: false }); placeHl = true; }
-  openPlace(p, { from: inRes ? a.pos : null, center: true, zoom, draw: !inRes && state.view === 'around' });
+  // Comme si on l'avait cherché : son nom va dans la barre et il reste actif jusqu'à la croix, même fiche baissée ou fermée.
+  const running = (state.view === 'around' && !a.off) || state.view === 'route' || state.view === 'loop';
+  if (p !== (tapped || city)) {
+    if (running) tapped = p === city ? null : p; else { city = p; tapped = null; }
+    if (p.id) store.addRecent({ name: p.name, dep: '', detail: p.dep || '', lat: p.lat, lon: p.lon, placeId: p.id });
+  }
+  if (p !== found) foundRoute = null;
+  if (inRes) { found = null; placeHl = false; pickAround(p.id, { scroll: true, fromMap: true }); }
+  else { found = p; mapx.highlight(p, null, { coords: foundRoute, label: false }); placeHl = true; }
+  syncBar();
+  openPlace(p, { from: inRes ? a.pos : null, center: true, zoom, draw: !inRes && !(state.view === 'route' && state.route.trip) && !(state.view === 'loop' && state.loop.proposals.length) });
 }
 let placeSeq = 0, placeHl = false, drawerBefore = null;
 
@@ -1202,6 +1225,9 @@ function markTab() {
 
 function go(view, { tab = false } = {}) {
   if (!VIEWS[view]) view = 'around';
+  // Le village touché devient la ville de la barre, sauf si l'on revient simplement à l'itinéraire affiché.
+  if (tapped && !(tab && view === 'route' && state.view === 'route' && state.route.trip)) city = tapped;
+  tapped = null;
   if (tab && view === 'around') {   // Autour s'applique à la ville de la barre de recherche ; barre vide : à ma position
     const a = state.around, p = activePlace(), same = a.pos && (p && !p.me ? hav(p, a.pos) < 0.1 : a.pos.me);
     if (!same) Object.assign(a, { pos: p && !p.me ? { name: p.name, dep: p.dep || '', lat: p.lat, lon: p.lon } : null, res: null, hi: null });
@@ -1235,7 +1261,7 @@ function frameView(view) {
 async function boot() {
   mapx.initMap($('#map'));
   mapSearch();
-  mapx.setBackgroundClick(() => { if (isPhone() && !$('#sheet').hidden) closePlace(); });
+  mapx.setBackgroundClick(() => { if (isPhone() && !$('#sheet').hidden) sheet.set('peek'); });
   mapx.setPlaceClick(p => { hoverPlace(null); tapPlace(p); });
   mapx.setPlaceHover(hoverPlace);
   drawer = makeDrawer($('#drawer'), $('#panel'), {
@@ -1248,10 +1274,9 @@ async function boot() {
     }
   });
   sheet = makeDrawer($('#sheet'), $('#sheet-body'), {
-    order: ['half', 'full'],
-    snaps: h => ({ half: Math.round(h * 0.5), full: h - 8 }),
-    onChange: (s, v) => { if (s !== 'hidden') mapx.setPadBottom(v); },
-    onDismiss: () => closePlace()
+    order: ['peek', 'half', 'full'],   // peek : fiche baissée mais toujours active, pour voir la route
+    snaps: h => ({ peek: 122, half: Math.round(h * 0.5), full: h - 8 }),
+    onChange: (s, v) => { if (s !== 'hidden') mapx.setPadBottom(v); if (s === 'peek') mapx.fitHighlight(); }
   });
   $('#sheet').addEventListener('click', e => { if (e.target.closest('[data-close]')) closePlace(); });
   $$('[data-view]').forEach(b => b.addEventListener('click', () => go(b.dataset.view, { tab: true })));

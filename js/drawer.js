@@ -11,7 +11,7 @@ export const isPhone = () => matchMedia('(max-width: 899px)').matches;
  * order : crans du plus bas au plus haut ; 'hidden' = rangé.
  */
 export function makeDrawer(el, scroller, { snaps, order, onChange, onDismiss }) {
-  let state = 'hidden', y = 0, dragging = null;
+  let state = 'hidden', y = 0, dragging = null, dragEnd = -1e3;
   const area = () => el.parentElement.clientHeight;
   const heightOf = s => s === 'hidden' ? 0 : Math.min(area() - 8, snaps(area())[s]);
   const place = (visible, anim = true) => {
@@ -62,6 +62,7 @@ export function makeDrawer(el, scroller, { snaps, order, onChange, onDismiss }) 
     if (!dragging) return;
     const d = dragging; dragging = null;
     if (!d.moved) return;
+    dragEnd = performance.now();
     const vis = area() - d.cur;
     if (onDismiss && (vis < heightOf(order[0]) * 0.6 || (state === order[0] && d.v > 0.5))) { onDismiss(); return; }   // tiré vers le bas : on range
     set(nearest(vis, d.v || 0));
@@ -74,7 +75,7 @@ export function makeDrawer(el, scroller, { snaps, order, onChange, onDismiss }) 
   grip.addEventListener('mousedown', e => { start(e, false); const up = () => { end(); removeEventListener('mousemove', move); removeEventListener('mouseup', up); }; addEventListener('mousemove', move); addEventListener('mouseup', up); });
   // toucher la poignée : cran suivant (et retour en bas depuis le haut)
   grip.addEventListener('click', () => {
-    if (!isPhone()) return;
+    if (!isPhone() || performance.now() - dragEnd < 300) return;   // fin d'un glissement, pas un toucher
     const i = order.indexOf(state);
     set(i === order.length - 1 ? order[0] : order[i + 1]);
   });

@@ -181,6 +181,12 @@ export function fitWhat(what) {
   fitTo(b, pad(16)); return true;
 }
 
+/** Cadre la route du lieu mis en évidence. */
+export function fitHighlight() {
+  const b = L.latLngBounds([]);
+  hiLayer.eachLayer(l => { if (l instanceof L.Polyline) b.extend(l.getBounds()); });
+  if (b.isValid()) fitTo(b, pad(34));
+}
 /** Cadre environ `km` autour d'un point, sans rien dessiner. */
 export const fitRadius = (p, km) => fitTo(L.latLng(p.lat, p.lon).toBounds(km * 2000), { ...pad(4), animate: false });
 export const fitFrance = () => fitTo([[42.2, -4.9], [51.1, 8.3]], { ...pad(0), animate: false });
