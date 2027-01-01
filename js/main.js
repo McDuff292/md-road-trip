@@ -13,7 +13,7 @@ let weather = null;
 let drawer = null, sheet = null;   // volets du téléphone : liste et fiche
 import { navButtons, googlePlace, printRoadbook, trimIntro } from './export.js';
 
-export const VERSION = '2027-01-01 · 18.3';
+export const VERSION = '2027-01-01 · 18.4';
 
 const state = {
   view: 'route',
@@ -689,7 +689,7 @@ function ficheTimeHtml() {
   if (err && !fast?.r && !calm?.r) return `<p class="pv-time"><b>≈ ${hm(est / estSpeed())}</b> · ≈ ${km(est)}</p><div class="pv-slow">${err === 'nokey'
     ? '<span class="slow-err">Durée estimée : il manque la clé OpenRouteService sur cet appareil.</span><button type="button" class="btn" data-slowfix="key">Ajouter la clé pour le temps précis et la vraie route</button>'
     : `<span class="slow-err">Durée estimée, la vraie route n'a pas pu être calculée. ${esc(err)}</span><button type="button" class="btn" data-slowfix="retry">Réessayer</button>`}</div>`;
-  return `<p class="pv-time pv-two">${line(fast, '🐇', 'Le plus rapide')}${line(calm, '🐢', 'Sans autoroute ni péage')}</p>`
+  return `<p class="pv-time pv-two">${line(fast, '🐆', 'Le plus rapide')}${line(calm, '🐢', 'Sans autoroute ni péage')}</p>`
     + `<div class="pv-slow"><small>depuis ${esc(src)}</small>${err ? '<button type="button" class="btn" data-slowfix="retry">Réessayer</button>' : ''}</div>`;
 }
 const paintFiche = () => { const el = document.querySelector('[data-ftime]'); if (el) el.innerHTML = ficheTimeHtml(); };
