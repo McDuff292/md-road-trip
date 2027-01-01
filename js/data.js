@@ -35,9 +35,15 @@ export function labelText(p, l) {
 
 let places = [], byId = new Map(), communes = [];
 
-export async function loadPlaces() {
-  const r = await fetch('data/lieux.json');
-  places = await r.json();
+export async function loadPlaces(onWait) {
+  // Réseau lent ou coupé : on abandonne après 10 s et on réessaie, l'app ne reste jamais bloquée sur une carte vide.
+  for (let n = 0; !places.length; n++) {
+    try {
+      const r = await fetch('data/lieux.json', { signal: AbortSignal.timeout(10000) });
+      if (!r.ok) throw new Error(String(r.status));
+      places = await r.json();
+    } catch { onWait?.(); await new Promise(z => setTimeout(z, Math.min(8000, 1000 * 2 ** n))); }
+  }
   places.forEach(p => byId.set(p.id, p));
   return places;
 }

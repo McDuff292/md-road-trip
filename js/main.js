@@ -13,7 +13,7 @@ let weather = null;
 let drawer = null, sheet = null;   // volets du téléphone : liste et fiche
 import { navButtons, googlePlace, printRoadbook, trimIntro } from './export.js';
 
-export const VERSION = '2027-01-01 · 18.8';
+export const VERSION = '2027-01-01 · 18.9';
 
 const state = {
   view: 'route',
@@ -1212,7 +1212,7 @@ function onControl(e) {
 const VIEWS = { route: viewRoute, around: viewAround, loop: viewLoop, book: viewBook, settings: viewSettings };
 
 /** Onglet en cours. Autour de moi n'est allumé que si la zone est affichée. */
-let mapOnly = false;
+let mapOnly = true;   // comme dans index.html : la carte seule dès le départ
 function markTab() {
   const on = state.view === 'around' && state.around.off ? null : state.view;
   if ($('#app').classList.toggle('map-only', !on) !== mapOnly) { mapOnly = !mapOnly; mapx.resized(); }   // grand écran : rien en cours, la carte prend toute la place
@@ -1283,16 +1283,44 @@ async function boot() {
   document.addEventListener('change', onControl, true);
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#sheet').hidden) closePlace(); });
   window.addEventListener('hashchange', () => go(location.hash.slice(1)));
-  await Promise.all([loadPlaces(), loadDescriptions()]);
-  loadCommunes();
-  const seeded = Object.entries(testBatches()).flatMap(([n, ids]) => store.seedVisited(`desc-test-${n}`, ids.filter(id => placeById(id))) ? ids : []);
+  watchUpdates();
+  mapx.fitFrance();
+  const slow = setTimeout(() => toast('Chargement des lieux…', 6000), 2500);
+  const descs = loadDescriptions();   // les descriptifs n'empêchent pas l'app de s'ouvrir
+  await loadPlaces(() => toast('Réseau lent ou coupé : nouvel essai pour charger les lieux…', 8000));
+  clearTimeout(slow);
+  loadCommunes().catch(() => {});
   state.around.off = true; go('around');   // l'app s'ouvre avec tous les lieux ; Autour se lance en touchant son onglet
   mapx.fitFrance();
   // Puis la carte se cadre à environ 1 h 30 de route (≈ 100 km à vol d'oiseau par le plus rapide) autour de ma position, sans cercle (sauf si l'on a déjà commencé autre chose).
   locate().then(me => { if (state.view === 'around' && state.around.off && !found && !fiche) mapx.fitRadius(me, 100); }).catch(() => {});
-  if (seeded.length) toast(`${seeded.length} nouveaux descriptifs à tester : ${seeded.map(id => placeById(id)?.name).filter(Boolean).join(', ')}. Ils sont dans Carnet › Visités (décochez « Visité » ensuite si vous voulez).`, 10000);
-  else if (!store.settings().orsKey) toast('Bienvenue ! Ajoutez votre clé OpenRouteService dans les réglages (⚙) pour calculer les itinéraires.', 7000);
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').then(r => r.update()).catch(() => {});
+  descs.then(() => {
+    const seeded = Object.entries(testBatches()).flatMap(([n, ids]) => store.seedVisited(`desc-test-${n}`, ids.filter(id => placeById(id))) ? ids : []);
+    if (seeded.length) toast(`${seeded.length} nouveaux descriptifs à tester : ${seeded.map(id => placeById(id)?.name).filter(Boolean).join(', ')}. Ils sont dans Carnet › Visités (décochez « Visité » ensuite si vous voulez).`, 10000);
+    else if (!store.settings().orsKey) toast('Bienvenue ! Ajoutez votre clé OpenRouteService dans les réglages (⚙) pour calculer les itinéraires.', 7000);
+  });
+}
+
+/** Nouvelle version installée en arrière-plan : on recharge si l'on n'a encore rien touché, sinon on le propose. */
+function watchUpdates() {
+  const sw = navigator.serviceWorker;
+  if (!sw) return;
+  const had = !!sw.controller;
+  let used = false;
+  for (const ev of ['pointerdown', 'keydown']) document.addEventListener(ev, () => { used = true; }, { capture: true, once: true });
+  const renew = () => {
+    if (!used && !sessionStorage.getItem('mdrt-renew')) { sessionStorage.setItem('mdrt-renew', '1'); location.reload(); return; }   // une seule fois par ouverture : jamais de boucle
+    toast('', 15000);
+    const b = Object.assign(document.createElement('a'), { href: '#', textContent: 'Recharger', onclick: e => { e.preventDefault(); location.reload(); } });
+    $('#toast').append('Nouvelle version prête. ', b);
+  };
+  let told = false;
+  const once = () => { if (!told) { told = true; renew(); } };
+  sw.addEventListener('controllerchange', () => { if (had) once(); });   // sauf à la toute première visite
+  // La nouvelle version a pu prendre la main avant que cette page écoute : ses fichiers ont alors remplacé les nôtres.
+  const mine = `mdrt-v${VERSION.split(' ').pop()}`;
+  if (had) caches.keys().then(k => { const v = k.filter(x => x.startsWith('mdrt-v')); if (v.length && !v.includes(mine)) once(); }).catch(() => {});
+  sw.register('sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(() => {});
 }
 
 boot();

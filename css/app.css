@@ -400,3 +400,14 @@ details.more summary { cursor: pointer; font-weight: 600; font-size: 14px; min-h
 .msearch li.ms-past:hover { background: none; }
 .ms-past button { border: 0; background: none; color: var(--mute); font: inherit; font-size: 13px; text-decoration: underline; min-height: 34px; padding: 0 8px; }
 @media (min-width: 900px) { .map-only #drawer { display: none; } .map-only .body { grid-template-columns: 0 1fr; } }
+
+/* ---------- v18.9 : pas de flou en haut de l'écran (iPhone, iPad) ----------
+   Depuis iOS 26, le système floute le haut d'une app de l'écran d'accueil, sauf s'il y trouve un élément fixe,
+   plein de large, de plus de 10 px et d'une couleur unie. Cette bande est là pour ça ; background-clip: text la rend invisible. */
+.top-edge { display: none; }
+@media (display-mode: standalone) {
+  @supports (-webkit-touch-callout: none) {
+    .top-edge { display: block; position: fixed; top: 0; left: 0; right: 0; height: 12px; z-index: 2147483647;
+      background-color: #0d3b24; background-clip: text; -webkit-background-clip: text; pointer-events: none; }
+  }
+}
