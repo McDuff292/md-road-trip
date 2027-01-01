@@ -10,7 +10,8 @@ export const isPhone = () => matchMedia('(max-width: 899px)').matches;
  * snaps(h) : { nom: hauteur visible en px } selon la hauteur h de la zone.
  * order : crans du plus bas au plus haut ; 'hidden' = rangé.
  */
-export function makeDrawer(el, scroller, { snaps, order, onChange, onDismiss }) {
+export function makeDrawer(el, scroller, { snaps, order, onChange, onDismiss, always = false }) {
+  const on = () => always || isPhone();   // always : volet aussi sur tablette et ordinateur (fiche d'un lieu)
   let state = 'hidden', y = 0, dragging = null, dragEnd = -1e3;
   const area = () => el.parentElement.clientHeight;
   const heightOf = s => s === 'hidden' ? 0 : Math.min(area() - 8, snaps(area())[s]);
@@ -22,7 +23,7 @@ export function makeDrawer(el, scroller, { snaps, order, onChange, onDismiss }) 
     scroller.style.overflowY = state === order[order.length - 1] ? 'auto' : 'hidden';
   };
   const set = (s, anim = true) => {
-    if (!isPhone()) { state = s; return; }
+    if (!on()) { state = s; return; }
     state = s; place(heightOf(s), anim);
     el.dataset.state = s;
     onChange?.(s, heightOf(s));
@@ -39,7 +40,7 @@ export function makeDrawer(el, scroller, { snaps, order, onChange, onDismiss }) 
 
   // --- tirer au doigt
   const start = (ev, fromContent) => {
-    if (!isPhone() || state === 'hidden') return;
+    if (!on() || state === 'hidden') return;
     const t = ev.touches ? ev.touches[0] : ev;
     dragging = { y0: t.clientY, top0: y, t0: performance.now(), last: t.clientY, lt: performance.now(), moved: false, fromContent };
   };
@@ -75,11 +76,20 @@ export function makeDrawer(el, scroller, { snaps, order, onChange, onDismiss }) 
   grip.addEventListener('mousedown', e => { start(e, false); const up = () => { end(); removeEventListener('mousemove', move); removeEventListener('mouseup', up); }; addEventListener('mousemove', move); addEventListener('mouseup', up); });
   // toucher la poignée : cran suivant (et retour en bas depuis le haut)
   grip.addEventListener('click', () => {
-    if (!isPhone() || performance.now() - dragEnd < 300) return;   // fin d'un glissement, pas un toucher
+    if (!on() || performance.now() - dragEnd < 300) return;   // fin d'un glissement, pas un toucher
     const i = order.indexOf(state);
     set(i === order.length - 1 ? order[0] : order[i + 1]);
   });
-  addEventListener('resize', () => { if (isPhone()) set(state, false); else { el.style.transform = ''; scroller.style.overflowY = ''; } });
+  // À la souris : la molette ouvre la fiche en entier pour la lire, et la rebaisse une fois revenu en haut.
+  let wheelAt = 0;
+  scroller.addEventListener('wheel', e => {
+    if (!on() || performance.now() - wheelAt < 500) return;
+    const i = order.indexOf(state), last = order.length - 1;
+    if (e.deltaY > 8 && i >= 0 && i < last) { wheelAt = performance.now(); set(order[last]); }
+    else if (e.deltaY < -8 && i === last && scroller.scrollTop <= 0) { wheelAt = performance.now(); set(order[last - 1]); }
+  }, { passive: true });
+  grip.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); grip.click(); } });
+  addEventListener('resize', () => { if (on()) set(state, false); else { el.style.transform = ''; scroller.style.overflowY = ''; } });
 
   return { set, get state() { return state; }, visible: () => heightOf(state) };
 }

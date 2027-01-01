@@ -13,7 +13,7 @@ let weather = null;
 let drawer = null, sheet = null;   // volets du téléphone : liste et fiche
 import { navButtons, googlePlace, printRoadbook, trimIntro } from './export.js';
 
-export const VERSION = '2027-01-01 · 18.7';
+export const VERSION = '2027-01-01 · 18.8';
 
 const state = {
   view: 'route',
@@ -1072,12 +1072,11 @@ function tapPlace(p, { zoom } = {}) {
 }
 let placeSeq = 0, placeHl = false, drawerBefore = null;
 
-/** Fiche d'un lieu : volet qui monte du bas sur téléphone (on le tire pour tout voir), fenêtre sur grand écran. */
+/** Fiche d'un lieu : volet qui monte du bas, sur tous les écrans ; la carte reste accessible derrière. */
 async function openPlace(p, opts = {}) {
-  const phone = isPhone(), dlg = $('#place');
-  const root = phone ? $('#sheet-body') : $('#place-body');
+  const root = $('#sheet-body');
   const my = ++placeSeq;
-  const alive = () => my === placeSeq && (phone ? !$('#sheet').hidden : dlg.open);
+  const alive = () => my === placeSeq && !$('#sheet').hidden;
   const pl = placeById(p.placeId || p.id);
   const id = pl?.id;
   const from = opts.from;
@@ -1148,12 +1147,10 @@ async function openPlace(p, opts = {}) {
     if (f.from) ficheRoad(f);
     else locate().then(me => { if (fiche === f) { f.from = me; ficheRoad(f); } }).catch(() => {});
   }
-  if (phone) {
-    const el = $('#sheet');
-    if (el.hidden) { if (drawerBefore === null) drawerBefore = drawer.state; el.hidden = false; sheet.set('hidden', false); }
-    drawer.set('hidden');
-    requestAnimationFrame(() => { sheet.set(opts.full ? 'full' : 'half'); if (opts.center) mapx.centerOn(p, opts.zoom || mapx.zoom()); });
-  } else { if (opts.center) mapx.centerOn(p, opts.zoom || mapx.zoom()); if (!dlg.open) dlg.showModal(); }
+  const el = $('#sheet');
+  if (el.hidden) { if (drawerBefore === null) drawerBefore = drawer.state; el.hidden = false; sheet.set('hidden', false); }
+  drawer.set('hidden');
+  requestAnimationFrame(() => { sheet.set(opts.full ? 'full' : 'half'); if (opts.center) mapx.centerOn(p, opts.zoom || mapx.zoom()); });
   root.scrollTop = 0;
   try { const d = await describe(pl || p); if (alive()) render(d || null); } catch { if (alive()) render(null); }
 }
@@ -1162,7 +1159,6 @@ async function openPlace(p, opts = {}) {
 function closePlace() {
   placeSeq++; fiche = null;
   weather?.set(state.around.pos || simPos());
-  const dlg = $('#place'); if (dlg.open) dlg.close();
   const el = $('#sheet');
   if (!el.hidden) {
     sheet.set('hidden');
@@ -1261,7 +1257,7 @@ function frameView(view) {
 async function boot() {
   mapx.initMap($('#map'));
   mapSearch();
-  mapx.setBackgroundClick(() => { if (isPhone() && !$('#sheet').hidden) sheet.set('peek'); });
+  mapx.setBackgroundClick(() => { if (!$('#sheet').hidden) sheet.set('peek'); });
   mapx.setPlaceClick(p => { hoverPlace(null); tapPlace(p); });
   mapx.setPlaceHover(hoverPlace);
   drawer = makeDrawer($('#drawer'), $('#panel'), {
@@ -1276,7 +1272,8 @@ async function boot() {
   sheet = makeDrawer($('#sheet'), $('#sheet-body'), {
     order: ['peek', 'half', 'full'],   // peek : fiche baissée mais toujours active, pour voir la route
     snaps: h => ({ peek: 122, half: Math.round(h * 0.5), full: h - 8 }),
-    onChange: (s, v) => { if (s !== 'hidden') mapx.setPadBottom(v); if (s === 'peek') mapx.fitHighlight(); }
+    always: true,
+    onChange: (s, v) => { if (s !== 'hidden' || !isPhone()) mapx.setPadBottom(v); if (s === 'peek') mapx.fitHighlight(); }
   });
   $('#sheet').addEventListener('click', e => { if (e.target.closest('[data-close]')) closePlace(); });
   $$('[data-view]').forEach(b => b.addEventListener('click', () => go(b.dataset.view, { tab: true })));
@@ -1284,7 +1281,7 @@ async function boot() {
   document.addEventListener('click', onSlowFix);
   document.addEventListener('click', onNavLink);
   document.addEventListener('change', onControl, true);
-  $('#place').addEventListener('click', e => { if (e.target.id === 'place' || e.target.closest('[data-close]')) closePlace(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#sheet').hidden) closePlace(); });
   window.addEventListener('hashchange', () => go(location.hash.slice(1)));
   await Promise.all([loadPlaces(), loadDescriptions()]);
   loadCommunes();
