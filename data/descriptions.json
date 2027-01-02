@@ -3132,5 +3132,673 @@
         "url": "https://fr.wikipedia.org/wiki/Verneuil-sur-Avre"
       }
     ]
+  },
+  "chateau-renard--loiret": {
+    "why": "Une petite ville de la vallée de l'Ouanne dominée par les restes de sa forteresse, démantelée au XVIIe siècle. On monte vers l'église et les tours pour la vue, puis on redescend entre les maisons à colombages. Jeanne d'Arc aurait logé dans l'une d'elles en septembre 1429.",
+    "see": [
+      "La porte Rouge et les autres tours rescapées de la forteresse, reconstruite en 1232 avec un donjon et seize tours.",
+      "L'église Saint-Étienne, des XIIe et XIIIe siècles, sur la colline, et ses vitraux offerts en 2002 par le maître-verrier Hidéo Matsuda.",
+      "La maison dite de Jeanne d'Arc, à colombages, du XVe siècle, et la maison des notaires, du XVIe.",
+      "Le château de la Motte, élevé à partir de 1609 pour Louise de Coligny, fille de l'amiral."
+    ],
+    "tip": "L'office de tourisme, 45 place de la République, est le point de départ du circuit du Calvaire (4,5 km). Une fête de la pomme a lieu un an sur deux en octobre. Châtillon-Coligny, l'autre ville des Coligny, se combine bien dans la même journée.",
+    "sources": [
+      {
+        "title": "Petites Cités de Caractère – Visite de Château-Renard",
+        "url": "https://www.petitescitesdecaractere.com/sites/default/files/pcc_cvl_support_visite_chateau_renard_vnc.pdf"
+      },
+      {
+        "title": "Petites Cités de Caractère – Guide Centre-Val de Loire (Château-Renard)",
+        "url": "https://www.petitescitesdecaractere.com/sites/default/files/pcc_cvl_guide_regional_v2024_vc.pdf"
+      },
+      {
+        "title": "Wikipédia – Château-Renard",
+        "url": "https://fr.wikipedia.org/wiki/Château-Renard"
+      }
+    ]
+  },
+  "orleans--loiret": {
+    "why": "Un grand centre piéton au bord de la Loire, où plus de 300 maisons à colombages se serrent entre la cathédrale et les quais. Jeanne d'Arc est partout, du vitrail à la statue de la place du Martroi. En une demi-journée, on passe du gothique à la Renaissance sans reprendre la voiture.",
+    "see": [
+      "La cathédrale Sainte-Croix, chantier ouvert en 1287 et achevé en 1829, avec des vitraux qui racontent la vie de Jeanne d'Arc.",
+      "L'hôtel Groslot, demeure de brique du XVIe siècle devenue hôtel de ville après la Révolution.",
+      "La maison de Jeanne d'Arc, reconstituée dans les années 1960 là où elle logea en 1429.",
+      "Les rues de Bourgogne, de la Charpenterie et de l'Empereur, bordées de façades à pans de bois."
+    ],
+    "tip": "Du 29 avril au 8 mai, les fêtes de Jeanne d'Arc animent la ville : superbe ambiance, mais beaucoup de monde. Le matin ou en semaine, les vieilles rues sont plus calmes. Goûtez le cotignac, une gelée de coing vendue dans une petite boîte en épicéa.",
+    "sources": [
+      {
+        "title": "France.fr – Balade à Orléans",
+        "url": "https://www.france.fr/fr/article/balade-orleans/"
+      },
+      {
+        "title": "Génération Voyage – Visiter Orléans",
+        "url": "https://generationvoyage.fr/visiter-orleans-faire-voir/"
+      }
+    ]
+  },
+  "la-ferte-vidame--eure-et-loir": {
+    "why": "Aux portes du Perche, le fief du duc de Saint-Simon, le mémorialiste de Versailles. Un immense château du XVIIIe siècle y dresse ses murs vides devant une enfilade d'étangs, au milieu d'un parc clos de près de 1 000 hectares. Citroën y a essayé en secret les premières 2 CV.",
+    "see": [
+      "Les ruines du château bâti pour le financier Jean-Joseph de Laborde, démantelé après sa vente à la Révolution.",
+      "Le parc, entouré d'environ 14 km de murs, avec quatre étangs alignés en perspective.",
+      "L'église Saint-Nicolas, du XVIIe siècle, dont le clocher en dôme surprend dans le Perche.",
+      "La chapelle de Réveillon, à 5 km : des peintures murales y montrent la rencontre de trois morts et de trois vivants."
+    ],
+    "tip": "La maison Saint-Simon ouvre d'avril à novembre, la chapelle de Réveillon se visite le dimanche en été. La Fête des livres se tient en septembre. Pour arriver en beauté, prenez la ligne droite de 13 km depuis Verneuil-sur-Avre.",
+    "sources": [
+      {
+        "title": "Petites Cités de Caractère – Parcours de La Ferté-Vidame",
+        "url": "https://www.petitescitesdecaractere.com/sites/default/files/parcours_lafertevidame_pcc_cvl.pdf"
+      },
+      {
+        "title": "Petites Cités de Caractère – Guide Centre-Val de Loire (La Ferté-Vidame)",
+        "url": "https://www.petitescitesdecaractere.com/sites/default/files/pcc_cvl_guide_regional_v2024_vc.pdf"
+      },
+      {
+        "title": "Wikipédia – La Ferté-Vidame",
+        "url": "https://fr.wikipedia.org/wiki/La_Ferté-Vidame"
+      }
+    ]
+  },
+  "saint-benoit-sur-loire--loiret": {
+    "why": "Un bourg de bord de Loire né autour de l'abbaye de Fleury, où reposent les reliques de saint Benoît. Des moines y vivent toujours, autour d'une grande église romane commencée au XIe siècle. Le poète Max Jacob avait choisi cet endroit pour se retirer, jusqu'à son arrestation en 1944.",
+    "see": [
+      "La basilique romane, commencée en 1067, avec le gisant du roi Philippe Ier, mort en 1108.",
+      "La crypte, qui garde les reliques de saint Benoît de Nursie, apportées ici à la fin du VIIe siècle.",
+      "Le Belvédère, centre d'interprétation de l'abbaye ouvert en 2019.",
+      "Le parcours Max Jacob et l'exposition qui lui est consacrée à l'office de tourisme ; sa tombe est au cimetière du village."
+    ],
+    "tip": "Le vendredi, un marché de producteurs s'installe au village. Poussez jusqu'au hameau du Port pour voir la Loire : ses bancs de sable servent d'étape aux oiseaux migrateurs. La Loire à vélo passe tout près.",
+    "sources": [
+      {
+        "title": "Petites Cités de Caractère – Guide Centre-Val de Loire (Saint-Benoît-sur-Loire)",
+        "url": "https://www.petitescitesdecaractere.com/sites/default/files/pcc_cvl_guide_regional_v2024_vc.pdf"
+      },
+      {
+        "title": "Wikipédia – Saint-Benoît-sur-Loire",
+        "url": "https://fr.wikipedia.org/wiki/Saint-Benoît-sur-Loire"
+      }
+    ]
+  },
+  "chateaudun--eure-et-loir": {
+    "why": "Un château planté sur un éperon rocheux au-dessus du Loir, à la fois forteresse et demeure d'agrément. C'est celui de Dunois, compagnon de Jeanne d'Arc. À côté, quelques rues anciennes ont échappé au grand incendie de 1723, et le reste du centre a été rebâti dans la foulée autour d'une vaste place.",
+    "see": [
+      "Le château, avec son donjon du XIIe siècle et l'aile Longueville, marquée par la Renaissance italienne.",
+      "La Sainte-Chapelle du château, du XVe siècle, et ses statues peintes grandeur nature.",
+      "La place du 18-Octobre, redessinée après l'incendie de 1723 ; son nom rappelle la défense de la ville en 1870.",
+      "Les grottes du Foulon, cavités naturelles occupées dès la préhistoire."
+    ],
+    "tip": "Après le château, descendez vous promener au bord du Loir. Vérifiez ses horaires avant de venir ; il n'est pas accessible aux personnes à mobilité réduite. Le premier week-end de juillet, la ville fête le Moyen Âge.",
+    "sources": [
+      {
+        "title": "Chartres Tourisme – Château de Châteaudun",
+        "url": "https://www.chartres-tourisme.com/en/explore/tours-and-visits/chateau-de-chateaudun-1644123"
+      },
+      {
+        "title": "France-Voyage – Châteaudun",
+        "url": "https://www.france-voyage.com/villes-villages/chateaudun-8543.htm"
+      },
+      {
+        "title": "Wikipédia – Châteaudun",
+        "url": "https://fr.wikipedia.org/wiki/Châteaudun"
+      }
+    ]
+  },
+  "thiron-gardais--eure-et-loir": {
+    "why": "Un village du Perche qui doit tout à une abbaye fondée au XIIe siècle dans un fond marécageux, et dont l'influence allait jusqu'en Écosse. L'ancien collège royal, restauré par Stéphane Bern, lui a redonné des couleurs. Les amateurs d'anciennes retiendront surtout l'usine Alpine, installée ici de 1968 à 1974.",
+    "see": [
+      "L'abbatiale de la Sainte-Trinité de Tiron, dont le chantier commença vers 1114.",
+      "Le Collège royal et militaire, fondé en 1630, devenu musée ; sa restauration continue, seules certaines salles sont ouvertes.",
+      "Les jardins de l'abbaye : herbes aromatiques, allée de tilleuls, vivier et terrasse d'arbres fruitiers.",
+      "La grange aux dîmes, rénovée en 2006, qui abrite l'office de tourisme et l'entrée des jardins."
+    ],
+    "tip": "En voiture ancienne, visez septembre : un rassemblement d'Alpine s'y tient. Le samedi en été, des concerts ont lieu au jardin Imbert. L'étang Sainte-Anne, sur la route de La Gaudaine, fait une bonne pause.",
+    "sources": [
+      {
+        "title": "Petites Cités de Caractère – Guide Centre-Val de Loire (Thiron-Gardais)",
+        "url": "https://www.petitescitesdecaractere.com/sites/default/files/pcc_cvl_guide_regional_v2024_vc.pdf"
+      },
+      {
+        "title": "Wikipédia – Thiron-Gardais",
+        "url": "https://fr.wikipedia.org/wiki/Thiron-Gardais"
+      }
+    ]
+  },
+  "chatillon-coligny--loiret": {
+    "why": "La ville de l'amiral de Coligny, chef protestant tué à la Saint-Barthélemy. Du château, il reste un étonnant donjon, des terrasses et un puits sculpté. En bas, le Loing et le canal de Briare donnent au bourg un air tranquille ; Colette y vécut et s'y maria avec Willy en 1893.",
+    "see": [
+      "Le donjon des années 1180, tour à plusieurs pans et contreforts, rare vestige du château médiéval.",
+      "Le puits Renaissance attribué à Jean Goujon, sauvé de la démolition du château après 1798.",
+      "L'église Saint-Pierre-et-Saint-Paul, incendiée en 1569, dont le clocher est posé sur une tour de fortification du XIVe siècle.",
+      "L'ancien Hôtel-Dieu, devenu musée, et la statue du physicien Antoine Becquerel, né ici en 1788."
+    ],
+    "tip": "Le château est une propriété privée : renseignez-vous à l'office de tourisme avant de compter sur une visite. Le canal se longe à pied ou à vélo. Rogny-les-Sept-Écluses, à une dizaine de kilomètres par le canal, complète bien la sortie.",
+    "sources": [
+      {
+        "title": "Wikipedia – Château de Châtillon-Coligny",
+        "url": "https://en.wikipedia.org/wiki/Ch%C3%A2teau_de_Ch%C3%A2tillon-Coligny"
+      },
+      {
+        "title": "France-Voyage – Châtillon-Coligny",
+        "url": "https://france-voyage.com/cities-towns/chatillon-coligny-15801.htm"
+      },
+      {
+        "title": "Wikipédia – Châtillon-Coligny",
+        "url": "https://fr.wikipedia.org/wiki/Châtillon-Coligny"
+      }
+    ]
+  },
+  "joigny--yonne": {
+    "why": "Une ville en gradins au-dessus de l'Yonne, avec ses ruelles, ses maisons à pans de bois sculptés et un château Renaissance en haut de la pente. La vigne est mentionnée dès 1082 et revient sur les coteaux : le « vin gris » de la Côte Saint-Jacques est la spécialité locale.",
+    "see": [
+      "La maison de l'Arbre de Jessé, à pans de bois sculptés, rebâtie au XVIe siècle après le grand incendie.",
+      "Le château des Gondi, demeure Renaissance qui domine la ville.",
+      "La porte Saint-Jean, vestige des fortifications de la fin du Xe siècle.",
+      "La chapelle des Ferrand, petit édifice Renaissance à huit côtés, intégré au tribunal."
+    ],
+    "tip": "Pour la vue, montez dans les vignes : la boucle balisée au départ de la gare fait 12 km, avec un belvédère au-dessus de la ville. Le vieux centre est en pente, prévoyez de bonnes chaussures. Les églises Saint-Jean, Saint-Thibault et Saint-André méritent le détour.",
+    "sources": [
+      {
+        "title": "Yonne Tourisme – Randonnée à Joigny",
+        "url": "https://decibelles-data.media.tourinsoft.eu/upload/Joigny.pdf"
+      },
+      {
+        "title": "Wikipédia – Joigny",
+        "url": "https://fr.wikipedia.org/wiki/Joigny"
+      }
+    ]
+  },
+  "laon--aisne": {
+    "why": "On voit la cathédrale de loin, posée sur une butte au milieu de la plaine. La ville haute a gardé presque tous ses remparts, environ 7 km, et l'un des plus grands secteurs sauvegardés de France. Sous les rues, un réseau de galeries et de carrières double la visite.",
+    "see": [
+      "La cathédrale Notre-Dame, gothique du XIIe siècle, et les bœufs sculptés perchés dans ses tours.",
+      "La porte d'Ardon, du XIIIe siècle, avec son lavoir-abreuvoir au pied des remparts.",
+      "La chapelle des Templiers, du XIIe siècle, à nef octogonale, dans l'enceinte du musée.",
+      "Les souterrains de la citadelle, creusés dans la butte, qui se parcourent avec un audioguide."
+    ],
+    "tip": "L'office de tourisme occupe l'ancien Hôtel-Dieu, juste à côté de la cathédrale : commencez par là pour vous renseigner sur les souterrains et la montée à la tour (environ 250 marches). Le funiculaire a fermé en 2016, un bus relie désormais la gare à la ville haute.",
+    "sources": [
+      {
+        "title": "Actu-Juridique – Balade dans Laon",
+        "url": "https://www.actu-juridique.fr/culture/balade-dans-laon/"
+      },
+      {
+        "title": "Wikipédia – Laon",
+        "url": "https://fr.wikipedia.org/wiki/Laon"
+      }
+    ]
+  },
+  "vertus--marne": {
+    "why": "Un bourg de vignerons de la Côte des Blancs où l'eau sort de partout. L'église elle-même est bâtie sur une source et se reflète dans un bassin. Entre les fontaines, la dernière porte des remparts et les caves de champagne, on en fait le tour à pied en une heure.",
+    "see": [
+      "L'église Saint-Martin, construite sur pilotis au-dessus d'une source, avec ses cryptes romanes.",
+      "Le puits Saint-Martin, l'étang au chevet de l'église : c'est le meilleur point de vue.",
+      "La porte Baudet, reste des remparts commencés en 1230 ; on distingue encore le mécanisme de la grille.",
+      "La Grande Fontaine, citée dès 1267, et la chapelle de l'ancien Hôtel-Dieu fondé en 1210."
+    ],
+    "tip": "Le circuit historique compte 17 panneaux et se demande à l'office de tourisme. De mai à septembre, les vignes sont les plus agréables à parcourir. Le mont Aimé, à Bergères-lès-Vertus, offre un beau point de vue tout proche.",
+    "sources": [
+      {
+        "title": "Petites Cités de Caractère – Circuit historique de Vertus",
+        "url": "https://petitescitesdecaractere.com/sites/default/files/user/122/uploads/circuit_historique_francais.pdf"
+      },
+      {
+        "title": "Routard – Vertus",
+        "url": "https://www.routard.com/fr/guide/france/champagne-ardenne/marne/vertus"
+      }
+    ]
+  },
+  "longny-au-perche--orne": {
+    "why": "Un bourg percheron au creux d'une vallée, enrichi par le fer, les moulins et le commerce. La Jambée le traverse, avec ses lavoirs et ses passerelles. On y vient pour une chapelle Renaissance perchée en haut d'un escalier et pour la mairie, posée sur treize arcades.",
+    "see": [
+      "La chapelle Notre-Dame-de-Pitié, Renaissance, au bout de 33 marches, avec des vitraux du début du XVIe siècle.",
+      "L'église Saint-Martin, sa tour carrée Renaissance à statues et ses autels venus de l'abbaye du Val-Dieu.",
+      "L'hôtel de ville du XVIIIe siècle et la halle ouverte par 13 arcades au rez-de-chaussée.",
+      "La villa Jumeau, bâtie en 1866 pour un célèbre fabricant de poupées ; elle se visite aux Journées du patrimoine."
+    ],
+    "tip": "Le marché a lieu le mercredi. Suivez le circuit d'une quinzaine d'étapes, repéré par des marques au sol. Le château est privé. La forêt de Réno-Valdieu, à environ 4 km, a des sentiers balisés, et Mortagne-au-Perche est la suite logique par la D8.",
+    "sources": [
+      {
+        "title": "Routes touristiques – Longny-au-Perche",
+        "url": "https://www.routes-touristiques.com/tourisme/visiter-nos-regions/basse-normandie/orne/visites-et-a-voir/villes-cites-et-villages/longny-au-perche-petite-cite-de-caractere-61.html"
+      },
+      {
+        "title": "Wikipédia – Longny-au-Perche",
+        "url": "https://fr.wikipedia.org/wiki/Longny-au-Perche"
+      }
+    ]
+  },
+  "le-bec-hellouin--eure": {
+    "why": "Quelques rues de maisons à colombages fleuries, un ruisseau, et une abbaye fondée au XIe siècle qui forma Lanfranc puis saint Anselme. Devenue caserne à la Révolution, elle a retrouvé ses moines en 1948. L'ensemble tient dans un vallon vert, protégé comme site classé.",
+    "see": [
+      "L'abbaye Notre-Dame du Bec, dont les bâtiments vont du XIIe au XVIIIe siècle ; visites guidées presque toute l'année.",
+      "La tour Saint-Nicolas, haute silhouette isolée à l'entrée de l'abbaye.",
+      "La boutique des moines, où l'on vend la faïence fabriquée sur place.",
+      "Les maisons à pans de bois du centre, avec leurs ateliers de céramique, de bougies et leurs antiquaires."
+    ],
+    "tip": "Pas de visite guidée de l'abbaye le mardi. Les rues sont étroites : laissez la voiture à l'entrée et finissez à pied. Une voie verte de 42 km, sur l'ancienne voie ferrée, rejoint Évreux, et Bernay est tout indiquée pour la suite de la journée.",
+    "sources": [
+      {
+        "title": "Les Plus Beaux Villages de France – Le Bec-Hellouin",
+        "url": "https://www.les-plus-beaux-villages-de-france.org/en/our-villages/le-bec-hellouin/"
+      },
+      {
+        "title": "Wikipédia – Le Bec-Hellouin",
+        "url": "https://fr.wikipedia.org/wiki/Le_Bec-Hellouin"
+      }
+    ]
+  },
+  "ay--marne": {
+    "why": "Entre la Marne et la montagne de Reims, un bourg de champagne dont le vin plaisait déjà à François Ier. Henri IV se disait volontiers « sire d'Aÿ ». Les venelles du centre racontent aussi la révolte des vignerons de 1911, et les coteaux alentour sont inscrits à l'Unesco.",
+    "see": [
+      "Le pressoir Henri IV, rue Saint-Vincent, derrière l'église : la tradition dit que le roi y faisait presser son vin.",
+      "L'église Saint-Brice, au cœur du vieux bourg.",
+      "Pressoria, ancien centre de pressurage Pommery transformé en parcours sensoriel sur le champagne.",
+      "Le boulevard des anciens remparts, qui ouvre une vue sur le vignoble."
+    ],
+    "tip": "Comptez deux heures pour Pressoria, dégustation comprise. On peut se garer rue Paul-Bert (une trentaine de places). Un an sur deux, le premier week-end de juillet, les fêtes Henri IV animent le bourg. Pour marcher, le circuit du Cubray fait 9,5 km dans les vignes.",
+    "sources": [
+      {
+        "title": "Petites Cités de Caractère – Dépliant d'Aÿ",
+        "url": "https://cdt51.media.tourinsoft.eu/upload/depliant-ay-petite-cite-de-caractere---web.pdf"
+      },
+      {
+        "title": "Tourisme en Champagne – Aÿ",
+        "url": "https://tourisme-en-champagne.com/en/?p=20401"
+      },
+      {
+        "title": "The Good Life France – Aÿ",
+        "url": "https://thegoodlifefrance.com/discover-ay-in-champagne/"
+      },
+      {
+        "title": "Épernay Tourisme – Visite guidée d'Aÿ",
+        "url": "https://www.epernay-tourisme.com/en/produit/visite-guidee-day-champagne-petite-cite-de-caractere"
+      }
+    ]
+  },
+  "cormicy--marne": {
+    "why": "Un bourg du vignoble de Saint-Thierry, au nord de Reims, rasé pendant la Grande Guerre puis redessiné par un seul architecte, Roger Bouvard. Cela lui donne une belle unité des années 1920, posée sur un tracé médiéval et des dizaines de caves et de souterrains.",
+    "see": [
+      "L'église Saint-Cyr-et-Sainte-Julitte, à nef romane et portail gothique du XVe siècle, relevée après 1918.",
+      "L'hôtel de ville, terminé en 1926 ; sa façade porte encore une trentaine d'impacts de balles de 1939-1945.",
+      "La porte de Fismes, ses deux piliers coiffés de boules et les remparts du Midi.",
+      "La nécropole nationale de la Maison Bleue, où reposent plus de 14 000 soldats français."
+    ],
+    "tip": "Le circuit part du 5 place d'Armes. Les souterrains ne se visitent qu'en groupe, sur réservation auprès de l'association locale. À combiner avec Reims et les villages viticoles du massif de Saint-Thierry.",
+    "sources": [
+      {
+        "title": "Petites Cités de Caractère – Dépliant de Cormicy",
+        "url": "https://petitescitesdecaractere.com/sites/default/files/user/122/uploads/depliant_cormicy_pcc_web_a4.pdf"
+      },
+      {
+        "title": "Wikipédia – Cormicy",
+        "url": "https://fr.wikipedia.org/wiki/Cormicy"
+      }
+    ]
+  },
+  "saint-quentin--aisne": {
+    "why": "Détruite à 70 % pendant la Première Guerre mondiale, la ville s'est relevée dans les années 1920 en plein Art déco : il faut marcher le nez en l'air. Au milieu, une immense basilique gothique et un hôtel de ville couvert de sculptures rappellent son passé plus ancien.",
+    "see": [
+      "La basilique gothique, à double transept, avec son labyrinthe au sol ; sa flèche a été remontée en 1975.",
+      "L'hôtel de ville de 1509, ses 173 sculptures, son carillon de 37 cloches et sa salle du conseil Art déco de 1925.",
+      "Les façades Art déco de la rue d'Isle, la poste de la rue de Lyon et l'ancien cinéma Le Carillon.",
+      "Le musée Antoine-Lécuyer, pour les pastels de Maurice Quentin de La Tour, enfant du pays."
+    ],
+    "tip": "Le marché du centre se tient le mercredi et le samedi matin. Le musée Lécuyer ferme le lundi. Les charpentes de la basilique se réservent à l'office de tourisme. Pour souffler, le parc d'Isle et sa réserve naturelle sont tout près du centre.",
+    "sources": [
+      {
+        "title": "Génération Voyage – Visiter Saint-Quentin",
+        "url": "https://generationvoyage.fr/visiter-saint-quentin-faire-voir/"
+      },
+      {
+        "title": "Wikipédia – Saint-Quentin",
+        "url": "https://fr.wikipedia.org/wiki/Saint-Quentin_(Aisne)"
+      }
+    ]
+  },
+  "beaugency--loiret": {
+    "why": "Une petite ville médiévale au bord de la Loire, avec un long pont de pierre, un donjon massif et des ruelles parcourues de ruisseaux. C'est ici qu'un concile annula en 1152 le mariage de Louis VII et d'Aliénor d'Aquitaine. Jeanne d'Arc en chassa les Anglais.",
+    "see": [
+      "Le pont, attesté dès le XIIe siècle et long d'environ 460 m ; la légende dit que le diable y fut payé d'un chat.",
+      "La tour César, donjon du XIe siècle haut de 36 m, à regarder depuis la place Saint-Firmin.",
+      "Le château Dunois, du XVe siècle, qui accueille des expositions d'art numérique.",
+      "L'abbatiale Notre-Dame et le clocher Saint-Firmin, dont le carillon joue trois fois par jour."
+    ],
+    "tip": "Venez en fin de journée : la lumière sur le pont et les quais est la plus belle. Le quartier du Rü, avec ses lavoirs et ses petits canaux, se parcourt sans se presser. Meung-sur-Loire et son château sont à quelques kilomètres, Chambord à une demi-heure.",
+    "sources": [
+      {
+        "title": "Cparici – Beaugency, que voir",
+        "url": "https://cparici.com/beaugency-que-voir-que-faire/"
+      },
+      {
+        "title": "Wikipédia – Beaugency",
+        "url": "https://fr.wikipedia.org/wiki/Beaugency"
+      }
+    ]
+  },
+  "nogent-le-rotrou--eure-et-loir": {
+    "why": "La capitale du Perche, au pied d'un des plus anciens donjons de France. Un escalier de 155 marches descend du château vers des rues à maisons Renaissance. Sully, ministre d'Henri IV, y repose dans la cour de l'hôpital : protestant, il n'avait pas droit à l'église.",
+    "see": [
+      "Le château Saint-Jean et son donjon du XIe siècle, haut d'environ 35 m, qui abrite un musée depuis 1959.",
+      "Le tombeau de Sully et de sa femme, de 1642, dans la cour de l'Hôtel-Dieu fondé en 1182.",
+      "La rue du Paty, bordée de maisons des XVIe et XVIIe siècles.",
+      "L'église Saint-Laurent, des XVe et XVIe siècles, et sa Mise au tombeau."
+    ],
+    "tip": "Le samedi, le marché occupe la place Saint-Pol le matin. Le week-end de l'Ascension, Percheval met à l'honneur le cheval percheron. Le château est en hauteur : montez-y d'abord, puis redescendez à pied par les Marches Saint-Jean.",
+    "sources": [
+      {
+        "title": "Routes touristiques – Nogent-le-Rotrou",
+        "url": "https://www.routes-touristiques.com/tourisme/visiter-nos-regions/centre-val-de-loire/eure-et-loir/visites-et-a-voir/villes-cites-et-villages/nogent-le-rotrou-plus-beaux-detour-de-france.html"
+      },
+      {
+        "title": "Wikipédia – Nogent-le-Rotrou",
+        "url": "https://fr.wikipedia.org/wiki/Nogent-le-Rotrou"
+      }
+    ]
+  },
+  "rogny-les-sept-ecluses--yonne": {
+    "why": "Un escalier d'eau en pleine campagne : sept écluses accolées, lancées sous Henri IV et Sully pour faire passer les bateaux de la Loire à la Seine. Elles ont servi jusqu'en 1887. Désaffectées, elles se longent à pied et dominent un paisible village de canal.",
+    "see": [
+      "Les sept écluses de Hugues Cosnier, commencées au début du XVIIe siècle, qui rattrapent 24 m de dénivelé.",
+      "Le canal actuel, qui contourne la colline par six écluses plus espacées.",
+      "L'église Saint-Loup, du XIIe siècle, dans le haut du bourg.",
+      "Le port de plaisance et le lavoir, au fil de l'eau."
+    ],
+    "tip": "Accès libre à toute heure, avec parking et aire de pique-nique ombragée au pied des écluses. Comptez une demi-heure pour le site, une heure et demie avec le village. Le dernier samedi de juillet, un grand feu d'artifice attire environ 20 000 personnes : venez très tôt ou un autre jour.",
+    "sources": [
+      {
+        "title": "Puisaye Tourisme – Rogny-les-Sept-Écluses",
+        "url": "https://www.puisaye-tourisme.fr/en/destination/villages-de-caractere/rogny/"
+      },
+      {
+        "title": "Wikipédia – Rogny-les-Sept-Écluses",
+        "url": "https://fr.wikipedia.org/wiki/Rogny-les-Sept-Écluses"
+      }
+    ]
+  },
+  "reims--marne": {
+    "why": "La ville des sacres, où presque tous les rois capétiens ont été couronnés. Ravagée en 1914-1918, elle s'est reconstruite dans les années 1920 avec des façades Art déco ornées de vignes et de pommes de pin. Cathédrale, basilique et caves de champagne se combinent facilement dans la journée.",
+    "see": [
+      "La cathédrale Notre-Dame, commencée en 1211 : 2 303 statues, dont l'Ange au sourire, et trois vitraux de Chagall de 1974.",
+      "La basilique Saint-Remi, à la nef du XIe siècle, qui abrite le tombeau de l'évêque de Clovis.",
+      "La bibliothèque Carnegie, de 1928, avec ses mosaïques et un vitrail de Jacques Gruber.",
+      "Le cryptoportique, galerie gallo-romaine sous la place du Forum."
+    ],
+    "tip": "Le palais du Tau, fermé pour travaux, doit rouvrir en 2027 : vérifiez avant de venir. Le samedi matin, passez au marché couvert des halles du Boulingrin. Réservez les tours de la cathédrale (249 marches) et les caves, où il fait frais même en été.",
+    "sources": [
+      {
+        "title": "L'Itinéraire – Que faire à Reims",
+        "url": "https://www.l-itineraire.com/idees-voyage/reims/que-faire-a-reims-les-incontournables"
+      },
+      {
+        "title": "Wikipédia – Cathédrale de Reims",
+        "url": "https://fr.wikipedia.org/wiki/Cathédrale_Notre-Dame_de_Reims"
+      },
+      {
+        "title": "Wikipédia – Reims",
+        "url": "https://fr.wikipedia.org/wiki/Reims"
+      }
+    ]
+  },
+  "bernay--eure": {
+    "why": "Largement épargnée par les bombardements de la Seconde Guerre mondiale, la ville a gardé ses rues de maisons à pans de bois. Elle s'est formée autour d'une abbaye voulue par Judith de Bretagne, duchesse de Normandie, dont l'église romane date du XIe siècle. Une étape calme et très vivante le samedi.",
+    "see": [
+      "L'abbatiale Notre-Dame, commencée vers 1010, et ses chapiteaux sculptés.",
+      "Le musée des Beaux-Arts, dans l'ancien logis de l'abbé, pour ses faïences de Rouen.",
+      "La rue Gaston-Folloppe, dite « rue des antiquaires », bordée de maisons à colombages.",
+      "La basilique Notre-Dame-de-la-Couture, du XVe siècle, et ses vitraux anciens."
+    ],
+    "tip": "Venez le samedi matin pour le grand marché, héritier de ceux accordés à l'abbaye en 1025. Une voie verte part vers Broglie. Le Bec-Hellouin et le château de Beaumesnil (environ 20 km) complètent bien la journée.",
+    "sources": [
+      {
+        "title": "Routard – Bernay",
+        "url": "https://www.routard.com/fr/guide/france/normandie/eure/bernay"
+      },
+      {
+        "title": "Wikipédia – Bernay",
+        "url": "https://fr.wikipedia.org/wiki/Bernay_(Eure)"
+      }
+    ]
+  },
+  "mortagne-au-perche--orne": {
+    "why": "Une ville perchée qui regarde les collines du Perche, avec ses hôtels particuliers, ses ruelles et près de 27 cadrans solaires. Le philosophe Alain y est né. On y vient aussi pour le boudin noir, qui a sa confrérie, son concours international et sa foire.",
+    "see": [
+      "L'église Notre-Dame, gothique flamboyante, bâtie de 1494 à 1535 et connue pour ses vitraux.",
+      "La porte Saint-Denis, seul reste des fortifications, qui abrite le musée percheron.",
+      "La crypte Saint-André, salle gothique du XIIIe siècle, rescapée de la collégiale de Toussaint.",
+      "Le jardin à la française de l'hôtel de ville, pour sa vue dégagée sur la campagne."
+    ],
+    "tip": "Le marché dure toute la journée du samedi, la foire au boudin tombe le troisième week-end de mars. En voiture ancienne, notez le dernier dimanche de septembre : un rassemblement d'autos et de motos anciennes. Le circuit du patrimoine part de l'office de tourisme.",
+    "sources": [
+      {
+        "title": "Routes touristiques – Mortagne-au-Perche",
+        "url": "https://www.routes-touristiques.com/tourisme/visiter-nos-regions/basse-normandie/orne/visites-et-a-voir/villes-cites-et-villages/mortagne-au-perche-petite-cite-de-caractere-61.html"
+      },
+      {
+        "title": "Wikipédia – Mortagne-au-Perche",
+        "url": "https://fr.wikipedia.org/wiki/Mortagne-au-Perche"
+      }
+    ]
+  },
+  "mezilles--yonne": {
+    "why": "Un village de Puisaye au bord du Branlin, entre gués, lavoirs et chemins creux. Il fut à Jacques Cœur avant de passer à Antoine de Chabannes. Rien de spectaculaire, mais une église aux peintures anciennes, une maison de bois du XVIe siècle et un jardin posé entre deux bras de rivière.",
+    "see": [
+      "L'église Saint-Marien, surtout de la fin du XVe siècle, avec sa voûte en bois et une fresque du martyre de saint Blaise.",
+      "La maison de bois du XVIe siècle, à pans de bois, juste derrière l'église.",
+      "Le jardin Ribaudin, du XIXe siècle : canaux, verger, potager, pigeonnier et lavoir.",
+      "Le château du Fort, à l'écart du bourg, avec sa chapelle de 1575 ; il se découvre pendant la randonnée."
+    ],
+    "tip": "Garez-vous à la salle des fêtes, le long de la D965 : c'est le départ d'une boucle facile de 8,8 km par le gué du Moulin Rouge et le château du Fort, boueuse après la pluie. Le deuxième week-end d'août, une grande brocante envahit le village. Saint-Fargeau est la ville voisine.",
+    "sources": [
+      {
+        "title": "Yonne Tourisme – Le Moulin Rouge et le château du Fort",
+        "url": "https://decibelles-data.media.tourinsoft.eu/upload/randonnee-le-moulin-rouge-et-le-chateau-du-fort-2.pdf"
+      },
+      {
+        "title": "Sauvegarde de l'Art français – Mézilles",
+        "url": "https://www.sauvegardeartfrancais.fr/wp/wp-content/uploads/mezilles.pdf"
+      },
+      {
+        "title": "Wikipédia – Mézilles",
+        "url": "https://fr.wikipedia.org/wiki/Mézilles"
+      }
+    ]
+  },
+  "troyes--aube": {
+    "why": "Vu du ciel, le centre a la forme d'un bouchon de champagne. À l'intérieur, des rues entières de maisons à pans de bois, rebâties après l'incendie de 1524, et des églises aux vitraux remarquables. Tout se fait à pied, en flânant d'une cour à l'autre.",
+    "see": [
+      "La ruelle des Chats, si étroite que les toits se touchent presque au-dessus des pavés.",
+      "La cathédrale Saint-Pierre-et-Saint-Paul, à une seule tour, et ses quelque 1 500 m² de vitraux.",
+      "L'église Sainte-Madeleine, la plus ancienne de la ville, et son jubé de pierre sculpté au début du XVIe siècle.",
+      "La Maison de l'outil, dans l'hôtel de Mauroy : plus de 12 000 outils à main."
+    ],
+    "tip": "Un parking souterrain se trouve sous la place de la Libération, à deux pas du centre ancien. Les halles de 1874 sont une bonne adresse pour goûter le chaource. Les musées ferment le lundi pour la plupart. La Cité du vitrail aide à mieux lire les églises.",
+    "sources": [
+      {
+        "title": "Routard – Troyes",
+        "url": "https://www.routard.com/fr/guide/france/champagne-ardenne/aube/troyes"
+      },
+      {
+        "title": "La Souris Globe-trotteuse – Troyes en 1 jour",
+        "url": "https://www.lasourisglobe-trotteuse.fr/troyes-en-1-jour/"
+      },
+      {
+        "title": "Génération Voyage – Visiter Troyes",
+        "url": "https://generationvoyage.fr/visiter-troyes-faire-voir/"
+      },
+      {
+        "title": "Wikipédia – Troyes",
+        "url": "https://fr.wikipedia.org/wiki/Troyes"
+      }
+    ]
+  },
+  "belleme--orne": {
+    "why": "Une ancienne place forte du Perche, que Blanche de Castille vint assiéger avec le jeune Saint Louis. On entre dans la ville close par un porche à deux tours, puis on suit une rue d'hôtels particuliers. Les antiquaires y sont nombreux, et une forêt de vieux chênes commence juste au nord.",
+    "see": [
+      "Le porche, porte fortifiée du XVe siècle, qui servit aussi de grenier à sel.",
+      "La rue Ville-Close et ses hôtels particuliers de l'Ancien Régime.",
+      "L'église Saint-Sauveur, reconstruite à partir de 1675, avec son clocher décalé.",
+      "La forêt domaniale de Bellême, ses chênes centenaires et plus de 1 100 espèces de champignons."
+    ],
+    "tip": "Le marché a lieu le jeudi matin. Début octobre, les journées de mycologie réunissent les amateurs de champignons ; c'est aussi la belle saison en forêt. Un dépliant du parcours historique est disponible à l'office de tourisme, boulevard Bansard-des-Bois.",
+    "sources": [
+      {
+        "title": "Routes touristiques – Bellême",
+        "url": "https://www.routes-touristiques.com/tourisme/visiter-nos-regions/basse-normandie/orne/visites-et-a-voir/villes-cites-et-villages/belleme-petite-cite-de-caractere-61.html"
+      },
+      {
+        "title": "Petites Cités de Caractère – Dépliant de Bellême",
+        "url": "https://cdt61.media.tourinsoft.eu/upload/depliant-pcc-belleme-2024--1-.pdf"
+      },
+      {
+        "title": "Wikipédia – Bellême",
+        "url": "https://fr.wikipedia.org/wiki/Bellême"
+      }
+    ]
+  },
+  "saint-fargeau--yonne": {
+    "why": "Au milieu des bois et des étangs de Puisaye, un château de brique rose à cinq côtés, refait pour la Grande Mademoiselle pendant son exil. Le bourg a gardé son beffroi, ses maisons à pans de bois et une église du XIIIe siècle. Jean d'Ormesson y a situé « Au plaisir de Dieu ».",
+    "see": [
+      "Le château, ses six tours de brique et les aménagements de Le Vau au XVIIe siècle ; on visite jusqu'aux charpentes.",
+      "La tour de l'Horloge, ancienne porte de ville devenue beffroi.",
+      "L'église Saint-Ferréol, de la fin du XIIIe siècle, avec un triptyque du XVe et une Pietà du XVIe.",
+      "Le musée de l'Aventure du son : plus de 1 000 phonographes, radios et instruments mécaniques."
+    ],
+    "tip": "Le château ouvre du printemps au 11 novembre environ ; l'été, un grand spectacle historique s'y joue les vendredis et samedis soir. Le marché est le vendredi. Le chantier médiéval de Guédelon est à une dizaine de kilomètres, et le lac du Bourdon a une plage.",
+    "sources": [
+      {
+        "title": "Routard – Saint-Fargeau",
+        "url": "https://www.routard.com/fr/guide/france/bourgogne/yonne/saint-fargeau"
+      },
+      {
+        "title": "Puisaye Tourisme – Guide touristique 2024",
+        "url": "https://www.puisaye-tourisme.fr/app/uploads/2024/04/guide-touristique-2024-web-ok.pdf"
+      },
+      {
+        "title": "Wikipédia – Saint-Fargeau",
+        "url": "https://fr.wikipedia.org/wiki/Saint-Fargeau_(Yonne)"
+      }
+    ]
+  },
+  "montmirail--sarthe": {
+    "why": "L'un des points les plus hauts de la Sarthe, avec un château qui veille sur le Perche. En 1169, Louis VII et Henri II d'Angleterre s'y rencontrèrent pour réconcilier ce dernier avec Thomas Becket, sans succès. Autour, un petit bourg de brique, de tuffeau et d'enduits à la chaux.",
+    "see": [
+      "Le château, ses souterrains médiévaux, sa façade nord du XVe siècle et les salons Louis XV de la princesse de Conti.",
+      "L'église Notre-Dame-de-l'Assomption, gothique, avec une pietà du XVIe siècle et un vitrail Renaissance.",
+      "Le sentier de Bellevue, qui longe les anciens remparts.",
+      "Le jardin des Remparts, d'inspiration médiévale, en contrebas."
+    ],
+    "tip": "Le parcours fléché part de la place du château et se suit librement toute l'année. Le château ouvre de février à décembre, selon un calendrier variable : vérifiez avant de monter. En août, il accueille une fête médiévale. Mondoubleau se combine bien par les petites routes du Perche.",
+    "sources": [
+      {
+        "title": "Routes touristiques – Montmirail",
+        "url": "https://www.routes-touristiques.com/tourisme/visiter-nos-regions/pays-de-la-loire/sarthe/visites-et-a-voir/villes-cites-et-villages/montmirail-petite-cite-de-caractere.html"
+      },
+      {
+        "title": "En Pays de la Loire – Montmirail",
+        "url": "https://www.enpaysdelaloire.com/visites/autres-monuments-et-patrimoines/montmirail-petite-cite-de-caractere-r"
+      },
+      {
+        "title": "Atlantic Loire Valley – Château de Montmirail",
+        "url": "https://www.atlantic-loire-valley.com/visits/castles/chateau-de-montmirail"
+      },
+      {
+        "title": "Wikipédia – Montmirail",
+        "url": "https://fr.wikipedia.org/wiki/Montmirail_(Sarthe)"
+      }
+    ]
+  },
+  "mondoubleau--loir-et-cher": {
+    "why": "Ici, tout part d'un donjon millénaire surnommé le « Pot-au-Beurre », affaissé en 1818 puis en 1873. Autour, la pierre de roussard, couleur rouille, et les anciennes tanneries du bord de la Grenne donnent son caractère à cette petite cité du Perche vendômois.",
+    "see": [
+      "Le donjon circulaire du XIe siècle, l'un des plus anciens de ce type en France, et les restes de la forteresse.",
+      "La maison dite « du Gouverneur », à pans de bois, du XVe siècle, place du Pâtis.",
+      "Le pont vrillé de la rue Creuse, construit vers 1845 et présenté comme unique en France.",
+      "La porte Vendômoise, ses colombages et ses bornes de roussard, dont l'une est un arbre pétrifié."
+    ],
+    "tip": "Marchés de producteurs le lundi et le samedi. Le mail, planté en 1824, offre une belle vue sur la vallée, et le Chemin Vert permet une marche facile entre les haies. La commanderie d'Arville est toute proche.",
+    "sources": [
+      {
+        "title": "Petites Cités de Caractère – Parcours de Mondoubleau",
+        "url": "https://www.petitescitesdecaractere.com/sites/default/files/mondoubleau_parcours_de_decouverte_2025_versionnumerisee_8pages.pdf"
+      },
+      {
+        "title": "Petites Cités de Caractère – Guide Centre-Val de Loire (Mondoubleau)",
+        "url": "https://www.petitescitesdecaractere.com/sites/default/files/pcc_cvl_guide_regional_v2024_vc.pdf"
+      },
+      {
+        "title": "Wikipédia – Mondoubleau",
+        "url": "https://fr.wikipedia.org/wiki/Mondoubleau"
+      }
+    ]
+  },
+  "ervy-le-chatel--aube": {
+    "why": "Un bourg perché au-dessus de la vallée de l'Armance, où le vitrail est chez lui. On y entre par la seule porte médiévale encore debout dans l'Aube, et l'on tombe sur une halle circulaire en bois qui ne ressemble à aucune autre. L'ancienne prison explique aujourd'hui l'art du verre.",
+    "see": [
+      "La halle circulaire de 1836-1837, à trois niveaux, élevée sur les anciens fossés.",
+      "La porte Saint-Nicolas, du XIIIe siècle, où l'on voit encore la rainure de la herse.",
+      "L'église Saint-Pierre-ès-Liens, du XVIe siècle, et ses vitraux des Sibylles et des Triomphes de Pétrarque.",
+      "La Maison du vitrail d'Armance, dans la prison de 1833, dont une cellule a été conservée."
+    ],
+    "tip": "Commencez par la halle, où se trouve le bureau d'information touristique. Au bout de la promenade du Berle, sous les platanes, la vue s'ouvre sur la vallée. Le premier week-end d'août, le bourg accueille des Médiévales.",
+    "sources": [
+      {
+        "title": "Petites Cités de Caractère – Circuit d'Ervy-le-Châtel",
+        "url": "https://petitescitesdecaractere.com/sites/default/files/user/123/uploads/342858_circuit_decouverte_ervy_le_chatel.pdf"
+      },
+      {
+        "title": "Wikipédia – Ervy-le-Châtel",
+        "url": "https://fr.wikipedia.org/wiki/Ervy-le-Châtel"
+      }
+    ]
+  },
+  "pont-audemer--eure": {
+    "why": "Une ancienne ville de tanneurs où la Risle se divise en bras qui passent au pied des maisons à pans de bois. On la surnomme la « Venise normande » : c'est un peu exagéré, mais les reflets, les venelles et les petits ponts ont beaucoup de charme. Le centre reste commerçant et animé.",
+    "see": [
+      "L'église Saint-Ouen, commencée au XIe siècle et jamais terminée : chœur roman, nef gothique, vitraux anciens et modernes.",
+      "Le bras sud de la Risle, à regarder depuis le pont de la rue Sadi-Carnot.",
+      "Les venelles autour de la rue de la République et de la cour Canel.",
+      "Le musée Alfred-Canel, gratuit, dans la maison d'un érudit qui légua sa bibliothèque à la ville."
+    ],
+    "tip": "Venez un lundi ou un vendredi matin, jours de marché. On se gare place de Verdun ou près de l'église. Goûtez le mirliton, un petit rouleau garni de mousse pralinée. Les canaux se parcourent aussi en kayak, et le Marais Vernier n'est pas loin.",
+    "sources": [
+      {
+        "title": "Ville de Pont-Audemer – Parcours découverte",
+        "url": "https://www.ville-pont-audemer.fr/wp-content/uploads/2019/07/Depliant-ParcoursPontAudemer.pdf"
+      },
+      {
+        "title": "Routard – Pont-Audemer",
+        "url": "https://www.routard.com/fr/guide/france/normandie/eure/pont-audemer"
+      },
+      {
+        "title": "La Souris Globe-trotteuse – Pont-Audemer",
+        "url": "https://www.lasourisglobe-trotteuse.fr/pont-audemer/"
+      }
+    ]
+  },
+  "saint-dye-sur-loire--loir-et-cher": {
+    "why": "Le port de Chambord : c'est ici que l'on débarquait les pierres du château, à quelques kilomètres de là. Le village s'était formé autour du tombeau de l'ermite Déodat, but de pèlerinage au Moyen Âge. Il a gardé ses quais, des tours de rempart et de belles maisons de marchands.",
+    "see": [
+      "L'église des XVe et XVIe siècles, entre gothique et Renaissance, avec le sarcophage de saint Déodat.",
+      "Les quais du port, redécouverts en 1982 puis restaurés, et leurs bateaux traditionnels, les toues.",
+      "L'enceinte du XVIe siècle : il reste cinq tours sur quatorze, dont la tour du Flanc.",
+      "La maison des Trois Marchands et le repère de la crue de 1856, à l'auberge de l'Étoile."
+    ],
+    "tip": "Passez d'abord à la Maison de la Loire, 73 rue Nationale, point d'information installé dans un ancien relais de poste. L'été, on peut naviguer en toue cabanée. Chambord est à environ 5 km : le village fait une halte bien plus calme avant ou après la visite.",
+    "sources": [
+      {
+        "title": "Petites Cités de Caractère – Visite de Saint-Dyé-sur-Loire",
+        "url": "https://petitescitesdecaractere.com/sites/default/files/pcc_cvl_depliant_visite_st_dye_sur_loire_vnc.pdf"
+      },
+      {
+        "title": "Petites Cités de Caractère – Guide Centre-Val de Loire (Saint-Dyé-sur-Loire)",
+        "url": "https://www.petitescitesdecaractere.com/sites/default/files/pcc_cvl_guide_regional_v2024_vc.pdf"
+      },
+      {
+        "title": "Wikipédia – Saint-Dyé-sur-Loire",
+        "url": "https://fr.wikipedia.org/wiki/Saint-Dyé-sur-Loire"
+      }
+    ]
   }
 }
